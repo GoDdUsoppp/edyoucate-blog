@@ -2,7 +2,7 @@
 title: "How to Verify UGC-DEB Recognition Before Online or Distance Degree Admission"
 slug: "verify-ugc-deb-recognition-online-degree"
 description: "A practical checklist for checking online and distance degree recognition, programme mode, session and university details before admission."
-image: "uploads/verify-ugc-deb-recognition-online-degree.webp"
+image: "uploads/verify-ugc-deb-recognition-online-degree.jpg"
 image_alt: "How to Verify UGC-DEB Recognition Before Online or Distance Degree Admission"
 author: "The edYOUcate Team"
 date: "2026-11-18"
