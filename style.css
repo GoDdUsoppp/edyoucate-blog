@@ -3229,9 +3229,9 @@ select.form-control option {
 .footer-whatsapp-card {
     width: 100%;
     background: #0f172a;
-    border-radius: 2rem;
+    border-radius: 1.75rem;
     padding: 1.75rem 1.25rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     position: relative;
     overflow: hidden;
@@ -3274,14 +3274,14 @@ select.form-control option {
 
 .footer-wa-tag {
     display: inline-block;
-    background: #1a2e24;
-    color: #25d366;
+    background: rgba(220, 38, 38, 0.22);
+    color: #ffffff;
     font-size: 0.72rem;
     font-weight: 800;
     padding: 0.35rem 0.85rem;
     border-radius: var(--radius-full);
     margin-bottom: 1rem;
-    border: 1px solid rgba(37, 211, 102, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.45);
     letter-spacing: 0.05em;
 }
 
@@ -3295,7 +3295,7 @@ select.form-control option {
 }
 
 .wa-text-green {
-    color: #25d366;
+    color: #ef4444;
 }
 
 .footer-wa-desc {
@@ -3357,7 +3357,7 @@ select.form-control option {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #25d366;
+    background-color: #ef4444;
     flex-shrink: 0;
 }
 
@@ -3410,9 +3410,9 @@ select.form-control option {
     margin-left: 0;
 }
 
-.footer-avatar.bg-blue { background-color: #2563eb; }
-.footer-avatar.bg-green { background-color: #16a34a; }
-.footer-avatar.bg-red { background-color: #dc2626; }
+.footer-avatar.bg-blue { background-color: #dc2626; color: #ffffff; }
+.footer-avatar.bg-green { background-color: #1e293b; color: #ffffff; }
+.footer-avatar.bg-red { background-color: #ffffff; color: #0f172a; }
 
 .footer-avatar-text {
     font-size: 0.75rem;
@@ -3421,11 +3421,11 @@ select.form-control option {
 }
 
 .footer-wa-btn {
-    background-color: #25d366;
-    color: #0b1120;
+    background-color: #dc2626;
+    color: #ffffff;
     font-weight: 800;
     padding: 0.85rem 1.5rem;
-    border-radius: var(--radius-md);
+    border-radius: 0.75rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3434,6 +3434,7 @@ select.form-control option {
     transition: all 0.2s ease;
     width: 100%;
     min-height: 48px;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
 }
 
 @media (min-width: 640px) {
@@ -3443,9 +3444,10 @@ select.form-control option {
 }
 
 .footer-wa-btn:hover {
-    background-color: #20bd5a;
-    transform: scale(1.03);
-    color: #000;
+    background-color: #b91c1c;
+    transform: translateY(-1px) scale(1.02);
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(220, 38, 38, 0.45);
 }
 
 .footer-wa-btn i {
@@ -3459,10 +3461,10 @@ select.form-control option {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.025);
     border-radius: 1.25rem;
     padding: 1.75rem 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     width: 100%;
 }
 
@@ -3474,12 +3476,13 @@ select.form-control option {
 
 .footer-wa-qr-img-box {
     background: #ffffff;
-    padding: 0.75rem;
-    border-radius: 0.85rem;
+    padding: 0.85rem;
+    border-radius: 1rem;
     margin-bottom: 1.15rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 4px 0 #dc2626;
 }
 
 .footer-wa-qr-img {
@@ -3490,10 +3493,13 @@ select.form-control option {
 }
 
 .footer-wa-qr-prompt {
-    color: #25d366;
+    color: #ef4444;
     font-size: 0.875rem;
     font-weight: 700;
-    margin-bottom: 1.25rem;
+    width: 100%;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     text-align: center;
 }
 
