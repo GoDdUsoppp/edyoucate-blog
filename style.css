@@ -482,8 +482,6 @@ img {
     position: relative;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
     background: #ffffff;
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-sm);
@@ -491,20 +489,43 @@ img {
     min-width: 0;
 }
 
-.hero-bg-img {
+.hero-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.hero-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+.hero-media-stage {
     position: relative;
     width: 100%;
-    height: auto;
     aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f8fafc;
+    z-index: 0;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     object-position: center;
     display: block;
-    z-index: 0;
 }
 
 .hero-card {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 100%;
     min-width: 0;
     max-width: 100%;
@@ -514,6 +535,67 @@ img {
     flex-direction: column;
     justify-content: center;
     border-top: 1px solid var(--color-border);
+}
+
+.hero-bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.15rem;
+}
+
+.hero-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    color: var(--color-blue-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.hero-nav-btn:hover {
+    border-color: var(--color-blue);
+    color: var(--color-blue);
+    background: var(--color-banner-bg);
+    transform: translateY(-1px);
+}
+
+.hero-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #cbd5e1;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-dot:hover {
+    background: #94a3b8;
+}
+
+.hero-dot.active {
+    width: 24px;
+    background: var(--color-blue);
 }
 
 .badge {
@@ -530,8 +612,9 @@ img {
     align-self: flex-start;
 }
 
-.hero-card h1 {
-    font-size: clamp(1.85rem, 5vw + 0.6rem, 3.75rem);
+.hero-card h1,
+.hero-card .hero-slide-title {
+    font-size: clamp(1.65rem, 2.6vw + 0.6rem, 2.75rem);
     font-weight: 900;
     line-height: 1.15;
     letter-spacing: -0.03em;
@@ -608,33 +691,38 @@ img {
     }
 
     .hero-image-wrapper {
+        border-radius: var(--radius-xl);
+        border: none;
+        box-shadow: var(--shadow-md);
+        background: #f8fafc;
+    }
+
+    .hero-slide {
         min-height: 520px;
         flex-direction: row;
         align-items: stretch;
         justify-content: flex-end;
-        border-radius: var(--radius-xl);
-        border: none;
-        box-shadow: var(--shadow-md);
-        display: flex;
-        padding: 0;
-        background: #f8fafc url('uploads/WhatsApp%20Image%202026-10-22%20at%2021.02.43.jpeg') right center / cover no-repeat;
+        background: #f8fafc;
     }
 
-    .hero-bg-img {
+    .hero-media-stage {
         position: absolute;
         inset: 0;
         height: 100%;
         width: 100%;
+        aspect-ratio: auto;
+    }
+
+    .hero-bg-img {
         object-fit: contain;
         object-position: left center;
-        aspect-ratio: auto;
     }
 
     .hero-card {
         width: 50%;
         min-width: 380px;
         max-width: 680px;
-        background: rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.9);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         padding: 3.5rem 3.5rem 3rem;
@@ -678,8 +766,6 @@ img {
     }
 
     .hero-bg-img {
-        height: auto;
-        aspect-ratio: 16 / 9;
         object-fit: contain;
         object-position: left center;
     }
@@ -2227,7 +2313,8 @@ img {
         padding: 1.25rem 0.85rem;
     }
 
-    .hero-card h1 {
+    .hero-card h1,
+    .hero-card .hero-slide-title {
         font-size: 1.75rem;
     }
 

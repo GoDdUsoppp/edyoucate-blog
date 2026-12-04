@@ -279,9 +279,54 @@ async function build() {
 
   // 4. Update Homepage (index.html)
   // Strictly chronological newest-to-oldest pipeline:
+  // - posts[0]: Initial Hero post (client-side script rotates through newest posts automatically)
   // - posts[0]: Newest post takes the big left card
   // - posts[1..3]: Next 3 posts move down through the right side list
   // - posts[4..end]: Oldest posts flow into the More Stories archive grid
+  function formatHeroTitle(title) {
+    const colonIdx = title.indexOf(':');
+    if (colonIdx !== -1 && colonIdx < title.length - 1) {
+      const firstPart = title.slice(0, colonIdx + 1);
+      const secondPart = title.slice(colonIdx + 1).trim();
+      return `${firstPart} <span class="highlight-blue">${secondPart}</span>`;
+    }
+    const words = title.trim().split(/\s+/);
+    if (words.length > 3) {
+      const splitAt = words.length - 2;
+      return `${words.slice(0, splitAt).join(' ')} <span class="highlight-blue">${words.slice(splitAt).join(' ')}</span>`;
+    }
+    return title;
+  }
+
+  const heroPosts = posts.slice(0, Math.min(5, posts.length));
+  const heroSlidesHtml = heroPosts.map((heroPost, idx) => {
+    const titleTag = idx === 0 ? 'h1' : 'h2';
+    const titleClass = idx === 0 ? '' : ' class="hero-slide-title"';
+    return `
+                    <div class="hero-slide">
+                        <div class="hero-media-stage">
+                            <img src="${encodeURI(heroPost.image)}" alt="${heroPost.image_alt || heroPost.title}" class="hero-bg-img">
+                        </div>
+                        <div class="hero-card">
+                            <div class="badge">FEATURED / ${heroPost.category.toUpperCase()}</div>
+                            <${titleTag}${titleClass}>${formatHeroTitle(heroPost.title)}</${titleTag}>
+                            <p>${heroPost.description}</p>
+                            <div class="hero-card-footer">
+                                <div class="meta">
+                                    <span class="author">BY ${(heroPost.author || 'THE EDYOUCATE TEAM').toUpperCase()}</span>
+                                    <span class="date">${formatDate(heroPost.date)} &bull; ${heroPost.read_time || '11 MIN READ'}</span>
+                                </div>
+                                <a href="${heroPost.slug}.html" class="btn-dark">READ GUIDE <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                            </div>
+                        </div>
+                    </div>`;
+  }).join('\n');
+
+  const heroSectionHtml = `
+                <div class="hero-track" id="heroTrack">
+${heroSlidesHtml}
+                </div>`;
+
   const featuredLarge = posts[0];
   const sidePosts = posts.slice(1, 4);
   const archivePosts = posts.slice(4);
@@ -333,12 +378,14 @@ async function build() {
     description: p.description,
     image: p.image,
     image_alt: p.image_alt || p.title,
+    author: p.author || 'The edYOUcate Team',
     category: p.category,
     date: formatDate(p.date),
     read_time: p.read_time || '11 MIN READ'
   })));
 
   let updatedIndex = indexTpl
+    .replace('<!-- INJECT:HERO_SECTION -->', heroSectionHtml)
     .replace('<!-- INJECT:FEATURED_LARGE -->', featuredLargeHtml)
     .replace('<!-- INJECT:FEATURED_LIST -->', sidePostsHtml)
     .replace('<!-- INJECT:STORIES_GRID -->', gridPostsHtml)

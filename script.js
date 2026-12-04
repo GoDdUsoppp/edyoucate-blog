@@ -124,6 +124,185 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Failed to parse allPostsData:', e);
         }
 
+        // Dynamic Horizontal Hero Carousel (auto-populated from latest posts)
+        const heroSlider = document.getElementById('heroSlider');
+        const heroTrack = document.getElementById('heroTrack');
+        const heroDotsEl = document.getElementById('heroDots');
+        const heroPrevBtn = document.getElementById('heroPrevBtn');
+        const heroNextBtn = document.getElementById('heroNextBtn');
+        const heroBottomNav = document.getElementById('heroSliderControls');
+
+        if (heroSlider && heroTrack) {
+            const heroSlides = heroTrack.querySelectorAll('.hero-slide');
+            const totalSlides = heroSlides.length;
+            let currentHeroIdx = 0;
+            let visualIdx = 1;
+            let heroTimer = null;
+            let snapFallbackTimer = null;
+            const HERO_INTERVAL_MS = 5000;
+
+            function setTrackPosition(idx, animate) {
+                if (!animate) {
+                    heroTrack.style.transition = 'none';
+                    heroTrack.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+                    void heroTrack.offsetWidth;
+                    heroTrack.style.transition = '';
+                } else {
+                    heroTrack.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+                }
+            }
+
+            function prepareClone(slideEl) {
+                const clone = slideEl.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                const h1 = clone.querySelector('h1');
+                if (h1) {
+                    const h2 = document.createElement('h2');
+                    h2.className = 'hero-slide-title';
+                    h2.innerHTML = h1.innerHTML;
+                    h1.replaceWith(h2);
+                }
+                clone.querySelectorAll('a, button').forEach(el => {
+                    el.setAttribute('tabindex', '-1');
+                });
+                return clone;
+            }
+
+            if (totalSlides > 1) {
+                const firstClone = prepareClone(heroSlides[0]);
+                const lastClone = prepareClone(heroSlides[totalSlides - 1]);
+                heroTrack.insertBefore(lastClone, heroSlides[0]);
+                heroTrack.appendChild(firstClone);
+                setTrackPosition(visualIdx, false);
+            }
+
+            function updateHeroDots() {
+                if (!heroDotsEl) return;
+                const dots = heroDotsEl.querySelectorAll('.hero-dot');
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === currentHeroIdx);
+                    dot.setAttribute('aria-current', idx === currentHeroIdx ? 'true' : 'false');
+                });
+            }
+
+            function snapIfAtBoundary() {
+                if (snapFallbackTimer) {
+                    clearTimeout(snapFallbackTimer);
+                    snapFallbackTimer = null;
+                }
+                if (totalSlides <= 1) return;
+                if (visualIdx >= totalSlides + 1) {
+                    visualIdx = 1;
+                    setTrackPosition(visualIdx, false);
+                } else if (visualIdx <= 0) {
+                    visualIdx = totalSlides;
+                    setTrackPosition(visualIdx, false);
+                }
+            }
+
+            function stepHeroSlide(delta) {
+                if (totalSlides <= 1) return;
+                snapIfAtBoundary();
+                visualIdx += delta;
+                currentHeroIdx = (visualIdx - 1 + totalSlides) % totalSlides;
+                updateHeroDots();
+                setTrackPosition(visualIdx, true);
+
+                if (visualIdx === 0 || visualIdx === totalSlides + 1) {
+                    snapFallbackTimer = setTimeout(snapIfAtBoundary, 720);
+                }
+            }
+
+            function goToRealSlide(realIndex) {
+                if (totalSlides <= 1) return;
+                snapIfAtBoundary();
+                currentHeroIdx = (realIndex + totalSlides) % totalSlides;
+                visualIdx = currentHeroIdx + 1;
+                updateHeroDots();
+                setTrackPosition(visualIdx, true);
+            }
+
+            heroTrack.addEventListener('transitionend', (e) => {
+                if (e.target === heroTrack && e.propertyName === 'transform') {
+                    snapIfAtBoundary();
+                }
+            });
+
+            function startHeroAutoplay() {
+                stopHeroAutoplay();
+                if (totalSlides <= 1) return;
+                heroTimer = setInterval(() => {
+                    stepHeroSlide(1);
+                }, HERO_INTERVAL_MS);
+            }
+
+            function stopHeroAutoplay() {
+                if (heroTimer) {
+                    clearInterval(heroTimer);
+                    heroTimer = null;
+                }
+            }
+
+            if (heroDotsEl && totalSlides > 1) {
+                heroDotsEl.innerHTML = Array.from(heroSlides).map((slide, idx) => {
+                    const headingEl = slide.querySelector('h1, h2');
+                    const label = headingEl ? headingEl.textContent.trim() : `Slide ${idx + 1}`;
+                    return `<button type="button" class="hero-dot${idx === 0 ? ' active' : ''}" data-slide="${idx}" aria-label="Show featured story ${idx + 1}: ${escapeHtml(label)}"></button>`;
+                }).join('');
+
+                heroDotsEl.querySelectorAll('.hero-dot').forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        const idx = parseInt(dot.getAttribute('data-slide'), 10);
+                        if (idx === currentHeroIdx) return;
+                        goToRealSlide(idx);
+                        startHeroAutoplay();
+                    });
+                });
+            }
+
+            if (heroPrevBtn) {
+                heroPrevBtn.addEventListener('click', () => {
+                    stepHeroSlide(-1);
+                    startHeroAutoplay();
+                });
+            }
+
+            if (heroNextBtn) {
+                heroNextBtn.addEventListener('click', () => {
+                    stepHeroSlide(1);
+                    startHeroAutoplay();
+                });
+            }
+
+            // Touch swipe support for mobile/tablet
+            let touchStartX = 0;
+            heroSlider.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            heroSlider.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 45) {
+                    stepHeroSlide(diff > 0 ? 1 : -1);
+                    startHeroAutoplay();
+                }
+            }, { passive: true });
+
+            const heroSectionArea = heroSlider.parentElement;
+            if (heroSectionArea) {
+                heroSectionArea.addEventListener('mouseenter', stopHeroAutoplay);
+                heroSectionArea.addEventListener('mouseleave', startHeroAutoplay);
+                heroSectionArea.addEventListener('focusin', stopHeroAutoplay);
+                heroSectionArea.addEventListener('focusout', startHeroAutoplay);
+            }
+
+            if (heroBottomNav && totalSlides <= 1) {
+                heroBottomNav.style.display = 'none';
+            }
+
+            startHeroAutoplay();
+        }
+
         const filterBtns = document.querySelectorAll('.filter-btn');
         const featuredGridLayout = document.getElementById('featuredGridLayout');
         const storiesGrid = document.getElementById('storiesGrid') || document.querySelector('.stories-grid');
