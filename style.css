@@ -1788,6 +1788,46 @@ img {
     scroll-margin-top: 100px;
 }
 
+.story-text ul,
+.story-text ol {
+    margin: 0 0 1.5rem 1.45rem;
+    color: var(--color-text-main);
+    font-size: 1.02rem;
+    line-height: 1.75;
+}
+
+.story-text li {
+    margin-bottom: 0.55rem;
+}
+
+.story-text table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0 2rem;
+    font-size: 0.96rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.story-text th,
+.story-text td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.story-text th {
+    background: #f8fafc;
+    color: var(--color-blue-dark);
+    font-weight: 700;
+}
+
+.story-text tr:last-child td {
+    border-bottom: none;
+}
+
 .story-references-heading {
     display: flex;
     align-items: center;
