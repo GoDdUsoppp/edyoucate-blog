@@ -838,7 +838,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'open_schooling': {
             name: 'Open Schooling',
             label: 'Select Open Schooling Program',
-            icon: '<i class="fa-solid fa-graduation-cap"></i>',
+            icon: '<i class="fa-solid fa-graduation-cap fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></i>',
             btnText: 'Get Free Expert Counselling on WhatsApp',
             courses: [
                 { val: 'Class 10th (Secondary) Admission & Coaching', text: 'Class 10th (Secondary) Admission & Coaching' },
@@ -852,7 +852,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'online_distance': {
             name: 'Online Distance',
             label: 'Select Degree / Course Level',
-            icon: '<i class="fa-solid fa-building-columns"></i>',
+            icon: '<i class="fa-solid fa-building-columns fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><polygon points="12 2 20 7 4 7"/></svg></i>',
             btnText: 'Get Free Expert Counselling on WhatsApp',
             courses: [
                 { val: "Bachelor's Degree (BBA / BCA / B.Com / BA / B.Sc)", text: "Bachelor's Degree (BBA / BCA / B.Com / BA / B.Sc)" },
@@ -866,7 +866,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'eng_med_admission': {
             name: 'Engineering and Medical Admission',
             label: 'Select Admission Stream / Quota',
-            icon: '<i class="fa-solid fa-user-doctor"></i>',
+            icon: '<i class="fa-solid fa-user-doctor fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M12 15v4M10 17h4"/></svg></i>',
             btnText: 'Get Free Expert Counselling on WhatsApp',
             courses: [
                 { val: 'Engineering Admission (B.Tech / BE - Top Colleges)', text: 'Engineering Admission (B.Tech / BE - Top Colleges)' },
@@ -880,7 +880,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'career_counseling': {
             name: 'Career Counseling',
             label: 'Select Career Counseling Service',
-            icon: '<i class="fa-solid fa-compass"></i>',
+            icon: '<i class="fa-solid fa-compass fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></i>',
             btnText: 'Get Free Expert Counselling on WhatsApp',
             courses: [
                 { val: 'Post-10th Stream Selection Guidance', text: 'Post-10th Stream Selection Guidance' },
@@ -894,7 +894,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'dmit_report': {
             name: 'DMIT Report',
             label: 'Select DMIT Assessment Type',
-            icon: '<i class="fa-solid fa-brain"></i>',
+            icon: '<i class="fa-solid fa-brain fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.04z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.04z"/></svg></i>',
             btnText: 'Get Free Expert Counselling on WhatsApp',
             courses: [
                 { val: 'Comprehensive DMIT Brain Mapping Analysis', text: 'Comprehensive DMIT Brain Mapping Analysis' },
@@ -997,7 +997,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 li.setAttribute('data-value', course.val);
                 li.setAttribute('role', 'option');
                 li.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
-                li.innerHTML = `<span class="option-text">${course.text}</span><span class="option-check"><i class="fa-solid fa-check"></i></span>`;
+                li.innerHTML = `<span class="option-text">${course.text}</span><span class="option-check"><i class="fa-solid fa-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i></span>`;
 
                 li.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -1169,7 +1169,7 @@ Please connect with me with complete details and admission guidance. Thank you!`
             const submitBtn = consultForm.querySelector('.consult-submit-btn');
             if (submitBtn) {
                 const originalHtml = submitBtn.innerHTML;
-                submitBtn.innerHTML = '<span class="btn-wa-icon"><i class="fa-solid fa-check"></i></span><span class="btn-text-content"><span class="btn-main-text">Opening WhatsApp...</span><span class="btn-sub-text">Redirecting to counselor</span></span>';
+                submitBtn.innerHTML = '<span class="btn-wa-icon"><i class="fa-solid fa-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i></span><span class="btn-text-content"><span class="btn-main-text">Opening WhatsApp...</span><span class="btn-sub-text">Redirecting to counselor</span></span>';
                 submitBtn.disabled = true;
                 setTimeout(() => {
                     submitBtn.innerHTML = originalHtml;

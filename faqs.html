@@ -1035,7 +1035,15 @@
 }
     </script>
 
-    <!-- Google Consent Mode v2 Defaults -->
+        <link rel="preload" href="style.css" as="style">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
+
+    <!-- Google Consent Mode v2 Defaults + Deferred Tag Loaders -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -1052,27 +1060,7 @@
         });
         window.__edyoucateConsentGranted = granted;
       })();
-    </script>
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-NWKTMC3H');</script>
-    <!-- End Google Tag Manager -->
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KL6Z62VFJ0"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-KL6Z62VFJ0');
-    </script>
-
-    <!-- Consent-gated Meta Pixel & Microsoft Clarity -->
-    <script>
       window.__loadOptionalAnalytics = function() {
         if (window.__optionalAnalyticsLoaded) return;
         window.__optionalAnalyticsLoaded = true;
@@ -1093,17 +1081,40 @@
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "zm8wny0kmf");
       };
-      if (window.__edyoucateConsentGranted) {
-        window.__loadOptionalAnalytics();
+
+      function __loadCoreTags() {
+        if (window.__coreTagsLoaded) return;
+        window.__coreTagsLoaded = true;
+        window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        var gtm = document.createElement('script');
+        gtm.async = true;
+        gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NWKTMC3H';
+        document.head.appendChild(gtm);
+
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-KL6Z62VFJ0';
+        document.head.appendChild(ga);
+        gtag('js', new Date());
+        gtag('config', 'G-KL6Z62VFJ0');
+
+        if (window.__edyoucateConsentGranted) {
+          window.__loadOptionalAnalytics();
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        setTimeout(__loadCoreTags, 50);
+      } else {
+        window.addEventListener('load', function() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(__loadCoreTags, { timeout: 1500 });
+          } else {
+            setTimeout(__loadCoreTags, 200);
+          }
+        });
       }
     </script>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
@@ -1179,7 +1190,7 @@
                 <div class="faq-consult-grid">
                     <div class="faq-column">
                     <div class="faq-header-block">
-                        <span class="section-tag-pill"><i class="fa-solid fa-circle-question"></i> COMPREHENSIVE
+                        <span class="section-tag-pill"><i class="fa-solid fa-circle-question fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></i> COMPREHENSIVE
                             KNOWLEDGE BASE</span>
                         <h2>Everything You Need to Know</h2>
                         <p>120 verified answers on NIOS 10th &amp; 12th admission, ODE exams, UGC-DEB online degrees,
@@ -1187,30 +1198,21 @@
 
                         <!-- Quick Jump Category Tabs -->
                         <div class="faq-category-pills" role="tablist" aria-label="FAQ Categories">
-                            <button type="button" class="faq-pill-btn active" data-target="all"><i
-                                    class="fa-solid fa-layer-group"></i> All FAQs</button>
-                            <button type="button" class="faq-pill-btn" data-target="faq-sec-a"><i
-                                    class="fa-solid fa-building-columns"></i> Brand &amp; Surat</button>
-                            <button type="button" class="faq-pill-btn" data-target="faq-sec-b"><i
-                                    class="fa-solid fa-graduation-cap"></i> NIOS 10th</button>
-                            <button type="button" class="faq-pill-btn" data-target="faq-sec-c"><i
-                                    class="fa-solid fa-award"></i> NIOS 12th</button>
-                            <button type="button" class="faq-pill-btn" data-target="faq-sec-d"><i
-                                    class="fa-solid fa-stopwatch-20"></i> On-Demand</button>
-                            <button type="button" class="faq-pill-btn" data-target="faq-sec-e"><i
-                                    class="fa-solid fa-pen-ruler"></i> TMA &amp; Practical</button>
-                            <button type="button" class="faq-pill-btn" data-target="faq-sec-f"><i
-                                    class="fa-solid fa-laptop-file"></i> Online &amp; Distance</button>
-                            <button type="button" class="faq-pill-btn" data-target="faq-sec-g"><i
-                                    class="fa-solid fa-compass"></i> Career &amp; Med/Eng</button>
-                            <button type="button" class="faq-pill-btn" data-target="faq-sec-h"><i
-                                    class="fa-solid fa-user-shield"></i> Parents &amp; Support</button>
+                            <button type="button" class="faq-pill-btn active" data-target="all"><i class="fa-solid fa-layer-group fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></i> All FAQs</button>
+                            <button type="button" class="faq-pill-btn" data-target="faq-sec-a"><i class="fa-solid fa-building-columns fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><polygon points="12 2 20 7 4 7"/></svg></i> Brand &amp; Surat</button>
+                            <button type="button" class="faq-pill-btn" data-target="faq-sec-b"><i class="fa-solid fa-graduation-cap fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></i> NIOS 10th</button>
+                            <button type="button" class="faq-pill-btn" data-target="faq-sec-c"><i class="fa-solid fa-award fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></i> NIOS 12th</button>
+                            <button type="button" class="faq-pill-btn" data-target="faq-sec-d"><i class="fa-solid fa-stopwatch-20 fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></i> On-Demand</button>
+                            <button type="button" class="faq-pill-btn" data-target="faq-sec-e"><i class="fa-solid fa-pen-ruler fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></i> TMA &amp; Practical</button>
+                            <button type="button" class="faq-pill-btn" data-target="faq-sec-f"><i class="fa-solid fa-laptop-file fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></i> Online &amp; Distance</button>
+                            <button type="button" class="faq-pill-btn" data-target="faq-sec-g"><i class="fa-solid fa-compass fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></i> Career &amp; Med/Eng</button>
+                            <button type="button" class="faq-pill-btn" data-target="faq-sec-h"><i class="fa-solid fa-user-shield fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/></svg></i> Parents &amp; Support</button>
                         </div>
 
                         <!-- Live Search Input -->
                         <div class="faq-search-box">
                             <div class="faq-search-input-wrapper">
-                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <i class="fa-solid fa-magnifying-glass search-icon fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></i>
                                 <input type="text" id="faqSearchInput" class="faq-live-input"
                                     placeholder="Search FAQs (e.g. NEET, TMA, UGC, failed Class 10...)"
                                     aria-label="Search FAQs">
@@ -1233,7 +1235,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is edYOUcate &ndash; A Great Place For
                                             Education?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1247,7 +1249,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Where can I find NIOS admission guidance in
                                             Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1261,7 +1263,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide NIOS Class 10 and Class 12
                                             admission assistance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1274,7 +1276,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Is edYOUcate an official NIOS government centre?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1289,7 +1291,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate help students who failed board
                                             examinations?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1302,7 +1304,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students with low marks consult edYOUcate?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1315,7 +1317,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate help school dropout students?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1329,7 +1331,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Which education consultancy in Surat offers NIOS
                                             On-Demand Exam guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1343,7 +1345,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate offer career counselling after Class
                                             10?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1356,7 +1358,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide career guidance after Class
                                             12?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1369,7 +1371,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can parents visit edYOUcate for educational
                                             counselling?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1383,7 +1385,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide online and distance education
                                             guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1397,7 +1399,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate assist with online MBA admission
                                             guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1410,7 +1412,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide engineering admission
                                             counselling?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1423,7 +1425,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide medical and healthcare admission
                                             guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1436,7 +1438,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate serve students outside Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1450,7 +1452,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students from Kamrej seek guidance from
                                             edYOUcate?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1462,7 +1464,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students from Ahmedabad consult edYOUcate?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1476,7 +1478,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Why should students consult an education counsellor
                                             before choosing NIOS?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1490,7 +1492,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">How can students contact edYOUcate for admission
                                             guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1513,7 +1515,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is NIOS Class 10?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1527,7 +1529,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can a student who failed Class 10 apply for
                                             NIOS?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1540,7 +1542,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is the minimum age for NIOS Class 10
                                             admission?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1554,7 +1556,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What documents are required for NIOS Class 10
                                             admission?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1568,7 +1570,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can school dropout students complete Class 10 through
                                             NIOS?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1580,7 +1582,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Is NIOS Class 10 a recognised qualification?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1593,7 +1595,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students select subjects in NIOS Class 10?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1606,7 +1608,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Is mathematics compulsory for every NIOS Class 10
                                             student?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1620,7 +1622,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can Gujarati-medium students pursue NIOS Class
                                             10?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1633,7 +1635,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students prepare for NIOS Class 10 while
                                             working?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1646,7 +1648,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate help with NIOS Class 10 subject
                                             selection?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1659,7 +1661,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students transfer previous board credits to NIOS
                                             Class 10?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1672,7 +1674,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">How long does NIOS Class 10 admission remain
                                             valid?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1685,7 +1687,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide NIOS Class 10 examination
                                             preparation guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1699,7 +1701,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Where can I get NIOS Class 10 admission guidance in
                                             Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1722,7 +1724,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is NIOS Class 12?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1736,7 +1738,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can a student who failed Class 12 apply for
                                             NIOS?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1750,7 +1752,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is the eligibility for NIOS Class 12
                                             admission?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1764,7 +1766,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students choose Science subjects in NIOS Class
                                             12?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1778,7 +1780,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students study Commerce subjects through
                                             NIOS?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1791,7 +1793,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students choose Arts subjects in NIOS Class
                                             12?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1804,7 +1806,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does NIOS offer a fixed Science, Commerce or Arts
                                             stream?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1818,7 +1820,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can NIOS Class 12 students apply for university
                                             admission?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1831,7 +1833,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can NIOS students apply for NEET?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1844,7 +1846,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can NIOS students apply for JEE?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1858,7 +1860,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Is a two-year gap required between Class 10 and NIOS
                                             Class 12?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1872,7 +1874,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can a student change subjects when joining NIOS Class
                                             12?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1886,7 +1888,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate help with NIOS Class 12 admission
                                             documentation?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1899,7 +1901,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide guidance for NIOS Class 12
                                             practical subjects?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1912,7 +1914,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Where can I get NIOS Class 12 admission guidance in
                                             Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1934,7 +1936,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is the NIOS On-Demand Examination?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1948,7 +1950,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students who failed Class 10 or 12 appear for NIOS
                                             On-Demand Exams?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1962,7 +1964,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Is NIOS On-Demand Examination available throughout the
                                             year?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1976,7 +1978,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">How can students register for NIOS On-Demand
                                             Exams?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -1990,7 +1992,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate help with NIOS On-Demand Exam
                                             registration?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2003,7 +2005,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students choose their NIOS On-Demand Exam
                                             date?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2017,7 +2019,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students appear for only one subject through NIOS
                                             ODE?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2030,7 +2032,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Are NIOS On-Demand Exams easier than public
                                             examinations?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2043,7 +2045,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Is the NIOS On-Demand Examination certificate
                                             valid?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2057,7 +2059,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students improve their marks through NIOS
                                             ODE?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2070,7 +2072,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does NIOS ODE include practical examinations?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2084,7 +2086,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">How are NIOS On-Demand Examination results
                                             declared?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2097,7 +2099,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students use NIOS ODE results for college
                                             admission?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2111,7 +2113,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate guarantee passing marks in NIOS
                                             ODE?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2125,7 +2127,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Where can I get NIOS On-Demand Examination guidance in
                                             Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2148,7 +2150,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is TMA in NIOS?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2160,7 +2162,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Is TMA compulsory for all NIOS students?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2172,7 +2174,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide NIOS TMA guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2185,7 +2187,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can edYOUcate complete TMA assignments on behalf of
                                             students?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2198,7 +2200,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">How can students submit NIOS TMA assignments?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2211,7 +2213,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What happens if a student misses the NIOS TMA
                                             deadline?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2224,7 +2226,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does NIOS Class 10 have practical examinations?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2236,7 +2238,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does NIOS Class 12 have practical examinations?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2249,7 +2251,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide NIOS practical examination
                                             guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2262,7 +2264,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">How can students download their NIOS hall
                                             ticket?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2276,7 +2278,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What should students check on their NIOS hall
                                             ticket?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2288,7 +2290,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can NIOS examination centres change?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2302,7 +2304,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate help students understand NIOS
                                             examination timetables?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2315,7 +2317,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students request rechecking or re-evaluation of
                                             NIOS results?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2328,7 +2330,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide support from NIOS admission to
                                             examination?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2351,7 +2353,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is online degree education?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2364,7 +2366,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is distance education?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2377,7 +2379,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Are all online degrees recognised by UGC?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2391,7 +2393,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">How can students verify an online university's
                                             recognition?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2405,7 +2407,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide online degree admission guidance
                                             in Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2418,7 +2420,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can working professionals pursue online degrees?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2431,7 +2433,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students pursue an online MBA?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2445,7 +2447,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate help students compare online MBA
                                             universities?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2458,7 +2460,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students pursue an online BBA?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2470,7 +2472,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students pursue an online BCA?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2483,7 +2485,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students pursue an online BCom degree?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2495,7 +2497,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students pursue an online BA degree?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2507,7 +2509,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students pursue an online MCA?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2520,7 +2522,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Are online and distance degrees accepted for government
                                             jobs?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2534,7 +2536,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students pursue an online degree while
                                             employed?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2548,7 +2550,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Are online degree examinations conducted from
                                             home?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2561,7 +2563,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate help students understand online degree
                                             fees?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2574,7 +2576,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate guarantee placement after an online
                                             degree?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2588,7 +2590,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students with NIOS Class 12 qualifications apply
                                             for online undergraduate programmes?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2602,7 +2604,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Where can I get online and distance education
                                             counselling in Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2625,7 +2627,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">What is career counselling?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2639,7 +2641,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide career counselling after Class
                                             10?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2652,7 +2654,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide career counselling after Class
                                             12?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2665,7 +2667,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can edYOUcate help students choose between Science,
                                             Commerce and Arts?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2678,7 +2680,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide engineering admission guidance
                                             in Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2690,7 +2692,7 @@
                                 <div class="faq-item">
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students get guidance about BTech admission?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2703,7 +2705,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide medical admission
                                             guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2717,7 +2719,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students get guidance about nursing and pharmacy
                                             courses?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2731,7 +2733,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can NIOS students pursue engineering or medical
                                             education?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2745,7 +2747,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Where can students get career and professional course
                                             guidance in Surat?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2769,7 +2771,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Why is educational counselling important for students
                                             who failed examinations?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2783,7 +2785,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can parents attend counselling sessions with their
                                             children?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2796,7 +2798,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate provide personalised educational
                                             guidance?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2809,7 +2811,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can students seek guidance before paying NIOS admission
                                             fees?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2823,7 +2825,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate charge counselling or service
                                             fees?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2836,7 +2838,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Are NIOS admission fees and consultancy service charges
                                             the same?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2850,7 +2852,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Can edYOUcate help students understand admission
                                             documents?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2863,7 +2865,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Does edYOUcate guarantee admission to a particular
                                             university?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2877,7 +2879,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">How can parents verify NIOS admission
                                             information?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2891,7 +2893,7 @@
                                     <button class="faq-question-btn" aria-expanded="false">
                                         <span class="faq-q-text">Why should students compare education consultancy
                                             services before admission?</span>
-                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+                                        <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                     </button>
                                     <div class="faq-answer-collapse">
                                         <div class="faq-answer-inner">
@@ -2912,7 +2914,7 @@
                         <div class="consultation-card">
                             <div class="consult-header">
                                 <div class="consult-badge-row">
-                                    <span class="consult-badge"><i class="fa-brands fa-whatsapp"></i> Instant WhatsApp Guidance</span>
+                                    <span class="consult-badge"><i class="fa-brands fa-whatsapp fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg></i> Instant WhatsApp Guidance</span>
                                 </div>
                                 <h3 class="consult-title">Get Free Expert Guidance</h3>
                                 <p class="consult-desc">Select your service below to receive direct guidance and counselling on WhatsApp.</p>
@@ -2923,9 +2925,9 @@
                                     <label for="consultService">Select Service <span class="required-star">*</span></label>
                                     <div class="custom-select-container" id="serviceDropdownContainer">
                                         <button type="button" class="custom-select-trigger" id="serviceDropdownTrigger" aria-haspopup="listbox" aria-expanded="false">
-                                            <span class="custom-select-prefix-icon"><i class="fa-solid fa-list-check"></i></span>
+                                            <span class="custom-select-prefix-icon"><i class="fa-solid fa-list-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h9"/><path d="M11 12h9"/><path d="M11 18h9"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/><polyline points="3 18 4 19 6 17"/></svg></i></span>
                                             <span class="custom-select-label" id="serviceSelectedLabel">Open Schooling</span>
-                                            <span class="custom-select-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                                            <span class="custom-select-chevron"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                         </button>
                                         <select id="consultService" name="service" class="sr-only" tabindex="-1" required>
                                             <option value="open_schooling" selected>Open Schooling</option>
@@ -2935,11 +2937,11 @@
                                             <option value="dmit_report">DMIT Report</option>
                                         </select>
                                         <ul class="custom-select-options-list" id="serviceOptionsList" role="listbox">
-                                            <li class="custom-select-option active" data-value="open_schooling" role="option" aria-selected="true"><span class="option-text">Open Schooling</span><span class="option-check"><i class="fa-solid fa-check"></i></span></li>
-                                            <li class="custom-select-option" data-value="online_distance" role="option" aria-selected="false"><span class="option-text">Online Distance</span><span class="option-check"><i class="fa-solid fa-check"></i></span></li>
-                                            <li class="custom-select-option" data-value="eng_med_admission" role="option" aria-selected="false"><span class="option-text">Engineering and Medical Admission</span><span class="option-check"><i class="fa-solid fa-check"></i></span></li>
-                                            <li class="custom-select-option" data-value="career_counseling" role="option" aria-selected="false"><span class="option-text">Career Counseling</span><span class="option-check"><i class="fa-solid fa-check"></i></span></li>
-                                            <li class="custom-select-option" data-value="dmit_report" role="option" aria-selected="false"><span class="option-text">DMIT Report</span><span class="option-check"><i class="fa-solid fa-check"></i></span></li>
+                                            <li class="custom-select-option active" data-value="open_schooling" role="option" aria-selected="true"><span class="option-text">Open Schooling</span><span class="option-check"><i class="fa-solid fa-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i></span></li>
+                                            <li class="custom-select-option" data-value="online_distance" role="option" aria-selected="false"><span class="option-text">Online Distance</span><span class="option-check"><i class="fa-solid fa-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i></span></li>
+                                            <li class="custom-select-option" data-value="eng_med_admission" role="option" aria-selected="false"><span class="option-text">Engineering and Medical Admission</span><span class="option-check"><i class="fa-solid fa-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i></span></li>
+                                            <li class="custom-select-option" data-value="career_counseling" role="option" aria-selected="false"><span class="option-text">Career Counseling</span><span class="option-check"><i class="fa-solid fa-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i></span></li>
+                                            <li class="custom-select-option" data-value="dmit_report" role="option" aria-selected="false"><span class="option-text">DMIT Report</span><span class="option-check"><i class="fa-solid fa-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i></span></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2948,9 +2950,9 @@
                                     <label for="consultRequirement" id="requirementLabel">Select Program / Requirement <span class="required-star">*</span></label>
                                     <div class="custom-select-container" id="requirementDropdownContainer">
                                         <button type="button" class="custom-select-trigger" id="requirementDropdownTrigger" aria-haspopup="listbox" aria-expanded="false">
-                                            <span class="custom-select-prefix-icon" id="requirementPrefixIcon"><i class="fa-solid fa-graduation-cap"></i></span>
+                                            <span class="custom-select-prefix-icon" id="requirementPrefixIcon"><i class="fa-solid fa-graduation-cap fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></i></span>
                                             <span class="custom-select-label" id="requirementSelectedLabel">Class 10th (Secondary) Admission &amp; Coaching</span>
-                                            <span class="custom-select-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                                            <span class="custom-select-chevron"><i class="fa-solid fa-chevron-down fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></i></span>
                                         </button>
                                         <select id="consultRequirement" name="requirement" class="sr-only" tabindex="-1" required></select>
                                         <ul class="custom-select-options-list" id="requirementOptionsList" role="listbox"></ul>
@@ -2961,14 +2963,14 @@
                                     <div class="form-group">
                                         <label for="consultName">Your Full Name <span class="required-star">*</span></label>
                                         <div class="input-icon-wrapper">
-                                            <span class="input-prefix-icon"><i class="fa-solid fa-user"></i></span>
+                                            <span class="input-prefix-icon"><i class="fa-solid fa-user fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i></span>
                                             <input type="text" id="consultName" name="name" class="form-control with-icon" placeholder="e.g. Rahul Sharma" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label for="consultPhone">WhatsApp Number <span class="required-star">*</span></label>
                                         <div class="input-icon-wrapper">
-                                            <span class="input-prefix-icon icon-wa"><i class="fa-brands fa-whatsapp"></i></span>
+                                            <span class="input-prefix-icon icon-wa"><i class="fa-brands fa-whatsapp fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg></i></span>
                                             <input type="tel" id="consultPhone" name="phone" class="form-control with-icon" placeholder="e.g. 98XXXXXXXX" required>
                                         </div>
                                     </div>
@@ -2977,7 +2979,7 @@
                                 <div class="form-group">
                                     <label for="consultCity">Your City / State</label>
                                     <div class="input-icon-wrapper">
-                                        <span class="input-prefix-icon"><i class="fa-solid fa-location-dot"></i></span>
+                                        <span class="input-prefix-icon"><i class="fa-solid fa-location-dot fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i></span>
                                         <input type="text" id="consultCity" name="city" class="form-control with-icon" placeholder="e.g. Surat, Mumbai, Delhi">
                                     </div>
                                 </div>
@@ -2990,18 +2992,18 @@
                                 </div>
 
                                 <button type="submit" class="consult-submit-btn" id="consultSubmitBtn">
-                                    <span class="btn-wa-icon"><i class="fa-brands fa-whatsapp"></i></span>
+                                    <span class="btn-wa-icon"><i class="fa-brands fa-whatsapp fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg></i></span>
                                     <span class="btn-text-content">
                                         <span class="btn-main-text" id="btnMainText">Get Free Expert Counselling on WhatsApp</span>
                                         <span class="btn-sub-text">Personalized Guidance &bull; Quick Assistance</span>
                                     </span>
-                                    <i class="fa-solid fa-arrow-right btn-arrow-icon"></i>
+                                    <i class="fa-solid fa-arrow-right btn-arrow-icon fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
                                 </button>
 
                                 <div class="consult-footer-meta">
-                                    <span><i class="fa-solid fa-shield-halved"></i> Privacy Protected</span>
+                                    <span><i class="fa-solid fa-shield-halved fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i> Privacy Protected</span>
                                     <span class="meta-dot">-</span>
-                                    <span><i class="fa-solid fa-circle-check"></i> Independent Education Guidance</span>
+                                    <span><i class="fa-solid fa-circle-check fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></i> Independent Education Guidance</span>
                                 </div>
                                 <p class="consult-disclosure">edYOUcate provides independent educational counselling; official authorities and universities determine admission, recognition and examination rules.</p>
                             </form>
@@ -3060,7 +3062,7 @@
 
                                 <a href="https://whatsapp.com/channel/0029Va6AaecHVvThA8mhvO3O" target="_blank"
                                     rel="noopener noreferrer" class="footer-wa-btn">
-                                    <i class="fa-brands fa-whatsapp"></i> Join WhatsApp Channel
+                                    <i class="fa-brands fa-whatsapp fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg></i> Join WhatsApp Channel
                                 </a>
                             </div>
                         </div>
@@ -3095,54 +3097,54 @@
             <div class="footer-columns-grid">
                 <div class="footer-col-brand">
                     <a href="/" class="footer-brand-header" aria-label="The edYOUcate Blog">
-                        <div class="footer-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="footer-logo-icon"><i class="fa-solid fa-graduation-cap fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></i></div>
                         <span class="footer-brand-title">ed<span>YOU</span>cate</span>
                     </a>
                     <p class="footer-brand-text">
                         The edYOUcate Blog provides independent educational guides on NIOS Open Schooling, UGC-DEB online &amp; distance degrees, and career planning.
                     </p>
                     <div class="footer-social-icons">
-                        <a href="https://www.facebook.com/edyoucategroup" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-btn hover-fb"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/edyoucate_group" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-btn hover-insta"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://wa.me/918866230077" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="footer-social-btn hover-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/edyoucategroup" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-btn hover-fb"><i class="fa-brands fa-facebook-f fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></i></a>
+                        <a href="https://www.instagram.com/edyoucate_group" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-btn hover-insta"><i class="fa-brands fa-instagram fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></i></a>
+                        <a href="https://wa.me/918866230077" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="footer-social-btn hover-wa"><i class="fa-brands fa-whatsapp fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg></i></a>
                     </div>
                 </div>
                 <div class="footer-col-links">
                     <h4 class="footer-col-title">Quick Links</h4>
                     <ul class="footer-nav-list">
-                        <li><a href="/"><i class="fa-solid fa-angle-right"></i> Home</a></li>
-                        <li><a href="/#stories"><i class="fa-solid fa-angle-right"></i> All Stories</a></li>
-                        <li><a href="nios.html"><i class="fa-solid fa-angle-right"></i> NIOS Open Schooling</a></li>
-                        <li><a href="distance-learning.html"><i class="fa-solid fa-angle-right"></i> Distance Learning</a></li>
-                        <li><a href="faqs.html"><i class="fa-solid fa-angle-right"></i> FAQs Knowledge Base</a></li>
-                        <li><a href="privacy-policy.html"><i class="fa-solid fa-angle-right"></i> Privacy &amp; Policies</a></li>
+                        <li><a href="/"><i class="fa-solid fa-angle-right fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></i> Home</a></li>
+                        <li><a href="/#stories"><i class="fa-solid fa-angle-right fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></i> All Stories</a></li>
+                        <li><a href="nios.html"><i class="fa-solid fa-angle-right fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></i> NIOS Open Schooling</a></li>
+                        <li><a href="distance-learning.html"><i class="fa-solid fa-angle-right fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></i> Distance Learning</a></li>
+                        <li><a href="faqs.html"><i class="fa-solid fa-angle-right fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></i> FAQs Knowledge Base</a></li>
+                        <li><a href="privacy-policy.html"><i class="fa-solid fa-angle-right fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></i> Privacy &amp; Policies</a></li>
                     </ul>
                 </div>
                 <div class="footer-col-offices">
                     <h4 class="footer-col-title">Our Offices</h4>
                     <div class="footer-offices-stack">
                         <div class="footer-office-item">
-                            <div class="footer-office-icon icon-red"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="footer-office-icon icon-red"><i class="fa-solid fa-location-dot fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i></div>
                             <div class="footer-office-details">
                                 <h5 class="footer-office-name">Head Office</h5>
                                 <p class="footer-office-address">C-1 Purnima Society, Near Kotak House, Ghod Dod Road, Surat - 395007</p>
                                 <div class="footer-office-contacts">
-                                    <a href="tel:+918866230077" class="footer-contact-link contact-phone"><i class="fa-solid fa-phone"></i> +91 8866230077</a>
-                                    <a href="mailto:info@edyoucate.in" class="footer-contact-link contact-email"><i class="fa-solid fa-envelope"></i> info@edyoucate.in</a>
+                                    <a href="tel:+918866230077" class="footer-contact-link contact-phone"><i class="fa-solid fa-phone fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i> +91 8866230077</a>
+                                    <a href="mailto:info@edyoucate.in" class="footer-contact-link contact-email"><i class="fa-solid fa-envelope fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></i> info@edyoucate.in</a>
                                 </div>
-                                <a href="https://maps.app.goo.gl/oRPEFrDHeb4Z3Age9?g_st=aw" target="_blank" rel="noopener noreferrer" class="footer-directions-link"><i class="fa-solid fa-diamond-turn-right"></i> Get Directions</a>
+                                <a href="https://maps.app.goo.gl/oRPEFrDHeb4Z3Age9?g_st=aw" target="_blank" rel="noopener noreferrer" class="footer-directions-link"><i class="fa-solid fa-diamond-turn-right fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 12l10 10 10-10L12 2z"/><path d="M9 14v-2a2 2 0 0 1 2-2h4"/><polyline points="13 8 15 10 13 12"/></svg></i> Get Directions</a>
                             </div>
                         </div>
                         <div class="footer-office-item">
-                            <div class="footer-office-icon icon-gold"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div class="footer-office-icon icon-gold"><i class="fa-solid fa-map-location-dot fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></i></div>
                             <div class="footer-office-details">
                                 <h5 class="footer-office-name">Branch Office</h5>
                                 <p class="footer-office-address">441, 4th Floor Kashi Plaza, Kamrej Char Rasta, Kamrej, Surat - 394180</p>
                                 <div class="footer-office-contacts">
-                                    <a href="tel:+918866230088" class="footer-contact-link contact-phone"><i class="fa-solid fa-phone"></i> +91 8866230088</a>
-                                    <a href="mailto:info@edyoucate.in" class="footer-contact-link contact-email"><i class="fa-solid fa-envelope"></i> info@edyoucate.in</a>
+                                    <a href="tel:+918866230088" class="footer-contact-link contact-phone"><i class="fa-solid fa-phone fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i> +91 8866230088</a>
+                                    <a href="mailto:info@edyoucate.in" class="footer-contact-link contact-email"><i class="fa-solid fa-envelope fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></i> info@edyoucate.in</a>
                                 </div>
-                                <a href="https://maps.app.goo.gl/X7Ag2g1hBkKX4fK68?g_st=aw" target="_blank" rel="noopener noreferrer" class="footer-directions-link"><i class="fa-solid fa-diamond-turn-right"></i> Get Directions</a>
+                                <a href="https://maps.app.goo.gl/X7Ag2g1hBkKX4fK68?g_st=aw" target="_blank" rel="noopener noreferrer" class="footer-directions-link"><i class="fa-solid fa-diamond-turn-right fa-svg-host" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 12l10 10 10-10L12 2z"/><path d="M9 14v-2a2 2 0 0 1 2-2h4"/><polyline points="13 8 15 10 13 12"/></svg></i> Get Directions</a>
                             </div>
                         </div>
                     </div>
@@ -3163,7 +3165,7 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>

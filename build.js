@@ -66,6 +66,18 @@ function getImageMetadata(relPath) {
   return null;
 }
 
+function replaceInlineFaIcons(html) {
+  const map = {
+    'fa-arrow-up-right-from-square': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    'fa-bookmark': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>'
+  };
+  return html.replace(/<i\s+class="([^"]*fa-(?:solid|brands|regular)[^"]*)"([^>]*)><\/i>/g, (match, cls, rest) => {
+    const iconName = cls.split(/\s+/).find(c => map[c]);
+    if (!iconName) return match;
+    return `<i class="${cls} fa-svg-host"${rest} aria-hidden="true">${map[iconName]}</i>`;
+  });
+}
+
 function formatEdition(dateStr) {
   if (!dateStr) return 'LATEST EDITION';
   const months = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
@@ -259,7 +271,7 @@ async function build() {
 
   // 3. Generate Individual Blog Pages
   for (const post of posts) {
-    const renderedBody = await renderMarkdown(post.content);
+    const renderedBody = replaceInlineFaIcons(await renderMarkdown(post.content));
     const { html: finalBody, desktopTocHtml, mobileTocHtml } = processHeadingsAndTOC(renderedBody);
 
     const canonicalUrl = `${SITE_URL}/${post.slug}.html`;

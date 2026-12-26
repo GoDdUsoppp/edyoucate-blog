@@ -4391,5 +4391,21 @@ select.form-control option {
     font-weight: 700;
 }
 
+.fa-svg-host {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-style: normal;
+    line-height: 1;
+}
+
+.fa-svg-host svg {
+    width: 1em;
+    height: 1em;
+    display: block;
+    flex-shrink: 0;
+}
+
+
 
 
