@@ -10,7 +10,7 @@
   ],
   "headers": [
     {
-      "source": "/(uploads|NIOS%20Photos|NIOS Photos)/(.*)",
+      "source": "/(uploads|og|NIOS%20Photos|NIOS Photos)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
