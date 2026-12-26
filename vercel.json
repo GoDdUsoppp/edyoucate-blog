@@ -10,7 +10,7 @@
   ],
   "headers": [
     {
-      "source": "/(uploads|og|NIOS%20Photos|NIOS Photos)/(.*)",
+      "source": "/uploads/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "source": "/(logo\\.png|qr-code\\.png|favicon\\.(svg|png|ico))",
+      "source": "/og/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -28,7 +28,34 @@
       ]
     },
     {
-      "source": "/(style\\.css|script\\.js)",
+      "source": "/logo.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/qr-code.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/style.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/script.js",
       "headers": [
         {
           "key": "Cache-Control",
