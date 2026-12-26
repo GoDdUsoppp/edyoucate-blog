@@ -3,6 +3,7 @@ title: "NIOS Public Examination vs On-Demand Examination: What Students Should K
 slug: "nios-public-exam-vs-on-demand-exam"
 description: "Understand how NIOS public and on-demand exams differ, what to verify before registration and how to plan your next examination responsibly."
 image: "uploads/nios-public-exam-vs-on-demand-exam.webp"
+og_image: "uploads/og/nios-public-exam-vs-on-demand-exam.jpg"
 image_alt: "NIOS Public Examination vs On-Demand Examination: What Students Should Know"
 author: "The edYOUcate Team"
 date: "2026-11-15"

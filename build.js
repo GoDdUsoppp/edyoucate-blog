@@ -277,15 +277,17 @@ async function build() {
     const canonicalUrl = `${SITE_URL}/${post.slug}.html`;
     const seoTitle = post.seo_title || `${post.title} | edYOUcate`;
     const seoDesc = post.seo_description || post.description;
-    const ogImage = post.image.startsWith('http') ? post.image : `${SITE_URL}/${encodeURI(post.image)}`;
+    const ogImageRel = post.og_image || post.image;
+    const ogImage = ogImageRel.startsWith('http') ? ogImageRel : `${SITE_URL}/${encodeURI(ogImageRel)}`;
+    const ogImgMeta = post.og_image ? getImageMetadata(ogImageRel) : post.imgMeta;
     const imageAlt = post.image_alt || post.title;
     const publishedDate = post.date || '2026-10-18';
     const modifiedDate = post.modified_date || publishedDate;
     const catSlug = post.category.toLowerCase().includes('distance') ? 'distance-learning.html' : 'nios.html';
     const catUrl = `${SITE_URL}/${catSlug}`;
 
-    const ogImageMetaTags = post.imgMeta
-      ? `\n    <meta property="og:image:type" content="${post.imgMeta.type}">\n    <meta property="og:image:width" content="${post.imgMeta.width}">\n    <meta property="og:image:height" content="${post.imgMeta.height}">`
+    const ogImageMetaTags = ogImgMeta
+      ? `\n    <meta property="og:image:type" content="${ogImgMeta.type}">\n    <meta property="og:image:width" content="${ogImgMeta.width}">\n    <meta property="og:image:height" content="${ogImgMeta.height}">`
       : '';
 
     const ogTags = `
@@ -307,12 +309,12 @@ async function build() {
     <meta name="twitter:image" content="${ogImage}">
     <meta name="twitter:image:alt" content="${escapeAttr(imageAlt)}">`;
 
-    const imageLd = post.imgMeta
+    const imageLd = ogImgMeta
       ? {
           "@type": "ImageObject",
           "url": ogImage,
-          "width": post.imgMeta.width,
-          "height": post.imgMeta.height
+          "width": ogImgMeta.width,
+          "height": ogImgMeta.height
         }
       : ogImage;
 

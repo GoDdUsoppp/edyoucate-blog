@@ -3,6 +3,7 @@ title: "Online BCA Admission in India: Eligibility, Recognition and Career Plann
 slug: "online-bca-admission-india-guide"
 description: "Explore online BCA admission in India, eligibility, UGC-DEB checks, curriculum, fees and future study options with practical guidance from edYOUcate."
 image: "uploads/online-bca-admission-india-guide.webp"
+og_image: "uploads/og/online-bca-admission-india-guide.jpg"
 image_alt: "Online BCA Admission in India: Eligibility, Recognition and Career Planning"
 author: "The edYOUcate Team"
 date: "2026-11-11"
