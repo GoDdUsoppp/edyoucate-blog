@@ -9,6 +9,71 @@ const __dirname = path.dirname(__filename);
 
 const SITE_URL = 'https://blog.edyoucate.in';
 
+function escapeAttr(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function getImageMetadata(relPath) {
+  if (!relPath || relPath.startsWith('http')) return null;
+  const fullPath = path.join(__dirname, relPath);
+  if (!fs.existsSync(fullPath)) return null;
+  try {
+    const buf = fs.readFileSync(fullPath);
+    if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47) {
+      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), type: 'image/png' };
+    }
+    if (buf[0] === 0xFF && buf[1] === 0xD8) {
+      let i = 2;
+      while (i < buf.length) {
+        if (buf[i] !== 0xFF) { i++; continue; }
+        const marker = buf[i + 1];
+        if (marker === 0xC0 || marker === 0xC1 || marker === 0xC2) {
+          return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7), type: 'image/jpeg' };
+        }
+        const len = buf.readUInt16BE(i + 2);
+        i += 2 + len;
+      }
+    }
+    if (buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+      const chunk = buf.toString('ascii', 12, 16);
+      if (chunk === 'VP8 ') {
+        return { width: buf.readUInt16LE(26) & 0x3FFF, height: buf.readUInt16LE(28) & 0x3FFF, type: 'image/webp' };
+      }
+      if (chunk === 'VP8L') {
+        const b0 = buf[21], b1 = buf[22], b2 = buf[23], b3 = buf[24];
+        return {
+          width: ((b1 & 0x3F) << 8 | b0) + 1,
+          height: ((b3 & 0xF) << 10 | b2 << 2 | (b1 & 0xC0) >> 6) + 1,
+          type: 'image/webp'
+        };
+      }
+      if (chunk === 'VP8X') {
+        return {
+          width: (buf[24] | (buf[25] << 8) | (buf[26] << 16)) + 1,
+          height: (buf[27] | (buf[28] << 8) | (buf[29] << 16)) + 1,
+          type: 'image/webp'
+        };
+      }
+    }
+  } catch (e) {
+    // Ignore unreadable headers
+  }
+  return null;
+}
+
+function formatEdition(dateStr) {
+  if (!dateStr) return 'LATEST EDITION';
+  const months = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return 'LATEST EDITION';
+  return `${months[d.getUTCMonth()]} ${d.getUTCFullYear()} EDITION`;
+}
+
 // Helper to format date: "2026-10-18" -> "OCT 18, 2026"
 function formatDate(dateStr) {
   if (!dateStr) return 'OCT 2026';
@@ -169,10 +234,15 @@ async function build() {
       continue;
     }
 
+    const imgMeta = getImageMetadata(data.image);
+    const dimAttrs = imgMeta ? ` width="${imgMeta.width}" height="${imgMeta.height}"` : '';
+
     posts.push({
       ...data,
       content,
       filename: file,
+      imgMeta,
+      dimAttrs,
       dateObj: new Date(data.date || '2026-01-01')
     });
   }
@@ -196,48 +266,116 @@ async function build() {
     const seoTitle = post.seo_title || `${post.title} | edYOUcate`;
     const seoDesc = post.seo_description || post.description;
     const ogImage = post.image.startsWith('http') ? post.image : `${SITE_URL}/${encodeURI(post.image)}`;
+    const imageAlt = post.image_alt || post.title;
+    const publishedDate = post.date || '2026-10-18';
+    const modifiedDate = post.modified_date || publishedDate;
+    const catSlug = post.category.toLowerCase().includes('distance') ? 'distance-learning.html' : 'nios.html';
+    const catUrl = `${SITE_URL}/${catSlug}`;
+
+    const ogImageMetaTags = post.imgMeta
+      ? `\n    <meta property="og:image:type" content="${post.imgMeta.type}">\n    <meta property="og:image:width" content="${post.imgMeta.width}">\n    <meta property="og:image:height" content="${post.imgMeta.height}">`
+      : '';
 
     const ogTags = `
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="edYOUcate Blog">
     <meta property="og:locale" content="en_IN">
-    <meta property="og:title" content="${seoTitle}">
-    <meta property="og:description" content="${seoDesc}">
+    <meta property="og:title" content="${escapeAttr(seoTitle)}">
+    <meta property="og:description" content="${escapeAttr(seoDesc)}">
     <meta property="og:image" content="${ogImage}">
+    <meta property="og:image:secure_url" content="${ogImage}">${ogImageMetaTags}
+    <meta property="og:image:alt" content="${escapeAttr(imageAlt)}">
     <meta property="og:url" content="${canonicalUrl}">
+    <meta property="article:published_time" content="${publishedDate}">
+    <meta property="article:modified_time" content="${modifiedDate}">
+    <meta property="article:section" content="${escapeAttr(post.category)}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${seoTitle}">
-    <meta name="twitter:description" content="${seoDesc}">
-    <meta name="twitter:image" content="${ogImage}">`;
+    <meta name="twitter:title" content="${escapeAttr(seoTitle)}">
+    <meta name="twitter:description" content="${escapeAttr(seoDesc)}">
+    <meta name="twitter:image" content="${ogImage}">
+    <meta name="twitter:image:alt" content="${escapeAttr(imageAlt)}">`;
+
+    const imageLd = post.imgMeta
+      ? {
+          "@type": "ImageObject",
+          "url": ogImage,
+          "width": post.imgMeta.width,
+          "height": post.imgMeta.height
+        }
+      : ogImage;
+
+    const jsonLdObj = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": `${canonicalUrl}#article`,
+          "headline": post.title,
+          "description": post.description,
+          "image": imageLd,
+          "datePublished": publishedDate,
+          "dateModified": modifiedDate,
+          "inLanguage": "en-IN",
+          "author": {
+            "@type": "Organization",
+            "name": post.author || "The edYOUcate Team",
+            "url": "https://www.edyoucate.in/"
+          },
+          "publisher": {
+            "@id": "https://www.edyoucate.in/#organization"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": canonicalUrl
+          },
+          "isPartOf": {
+            "@id": `${SITE_URL}/#blog`
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": `${SITE_URL}/`
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": post.category,
+              "item": catUrl
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": post.title,
+              "item": canonicalUrl
+            }
+          ]
+        }
+      ]
+    };
 
     const jsonLd = `
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": ${JSON.stringify(post.title)},
-      "description": ${JSON.stringify(post.description)},
-      "image": ${JSON.stringify(ogImage)},
-      "datePublished": "${post.date || '2026-10-18'}",
-      "dateModified": "${post.date || '2026-10-18'}",
-      "author": {
-        "@type": "Organization",
-        "name": ${JSON.stringify(post.author || 'The edYOUcate Team')}
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "edYOUcate",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "${SITE_URL}/logo.png"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "${canonicalUrl}"
-      }
-    }
+    ${JSON.stringify(jsonLdObj, null, 2)}
     </script>`;
+
+    const breadcrumbHtml = `<nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                <a href="${catSlug}">${escapeAttr(post.category)}</a>
+                <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                <span aria-current="page">${escapeAttr(post.title)}</span>
+            </nav>`;
+
+    const dateModifiedLabel = post.modified_date && post.modified_date !== post.date
+      ? ` &bull; UPDATED ${formatDate(post.modified_date)}`
+      : '';
+
+    const coverImageHtml = `<img src="${encodeURI(post.image)}" alt="${escapeAttr(imageAlt)}"${post.dimAttrs} fetchpriority="high">`;
 
     // Related stories in same category
     const relatedPosts = posts
@@ -246,7 +384,7 @@ async function build() {
 
     const relatedStoriesHtml = relatedPosts.map(rel => `
                 <a href="${rel.slug}.html" class="sidebar-story-card">
-                    <img src="${encodeURI(rel.image)}" alt="${rel.image_alt || rel.title}">
+                    <img src="${encodeURI(rel.image)}" alt="${escapeAttr(rel.image_alt || rel.title)}"${rel.dimAttrs} loading="lazy">
                     <div class="sidebar-story-content">
                         <h4>${rel.title}</h4>
                         <span class="sidebar-story-meta">${formatDate(rel.date)}</span>
@@ -254,19 +392,24 @@ async function build() {
                 </a>`).join('\n');
 
     let outputHtml = articleTpl
-      .replace(/{{SEO_TITLE}}/g, seoTitle)
-      .replace(/{{SEO_DESCRIPTION}}/g, seoDesc)
+      .replace(/{{SEO_TITLE}}/g, escapeAttr(seoTitle))
+      .replace(/{{SEO_DESCRIPTION}}/g, escapeAttr(seoDesc))
       .replace(/{{CANONICAL_URL}}/g, canonicalUrl)
+      .replace(/{{CANONICAL_URL_ENCODED}}/g, encodeURIComponent(canonicalUrl))
+      .replace(/{{TITLE_ENCODED}}/g, encodeURIComponent(post.title))
       .replace(/{{OG_TAGS}}/g, ogTags)
       .replace(/{{JSON_LD}}/g, jsonLd)
+      .replace(/{{BREADCRUMB}}/g, breadcrumbHtml)
       .replace(/{{CATEGORY}}/g, post.category.toUpperCase())
       .replace(/{{READ_TIME}}/g, post.read_time || '11 MIN READ')
       .replace(/{{TITLE}}/g, post.title)
       .replace(/{{SUBTITLE}}/g, post.description)
       .replace(/{{AUTHOR}}/g, (post.author || 'THE EDYOUCATE TEAM').toUpperCase())
       .replace(/{{DATE_FORMATTED}}/g, formatDate(post.date))
+      .replace(/{{DATE_MODIFIED_LABEL}}/g, dateModifiedLabel)
+      .replace(/{{COVER_IMAGE}}/g, coverImageHtml)
       .replace(/{{IMAGE}}/g, encodeURI(post.image))
-      .replace(/{{IMAGE_ALT}}/g, post.image_alt || post.title)
+      .replace(/{{IMAGE_ALT}}/g, escapeAttr(imageAlt))
       .replace(/{{TOC_DESKTOP}}/g, desktopTocHtml)
       .replace(/{{TOC_MOBILE}}/g, mobileTocHtml)
       .replace(/{{CONTENT}}/g, finalBody)
@@ -279,7 +422,7 @@ async function build() {
 
   // 4. Update Homepage (index.html)
   // Strictly chronological newest-to-oldest pipeline:
-  // - posts[0]: Initial Hero post (client-side script rotates through newest posts automatically)
+  // - Hero carousel cards always use H2 (the page has a stable site-topic H1 masthead)
   // - posts[0]: Newest post takes the big left card
   // - posts[1..3]: Next 3 posts move down through the right side list
   // - posts[4..end]: Oldest posts flow into the More Stories archive grid
@@ -300,16 +443,17 @@ async function build() {
 
   const heroPosts = posts.slice(0, Math.min(5, posts.length));
   const heroSlidesHtml = heroPosts.map((heroPost, idx) => {
-    const titleTag = idx === 0 ? 'h1' : 'h2';
-    const titleClass = idx === 0 ? '' : ' class="hero-slide-title"';
+    const imgAttrs = idx === 0
+      ? `${heroPost.dimAttrs} fetchpriority="high"`
+      : `${heroPost.dimAttrs} loading="lazy"`;
     return `
                     <div class="hero-slide">
                         <div class="hero-media-stage">
-                            <img src="${encodeURI(heroPost.image)}" alt="${heroPost.image_alt || heroPost.title}" class="hero-bg-img">
+                            <img src="${encodeURI(heroPost.image)}" alt="${escapeAttr(heroPost.image_alt || heroPost.title)}" class="hero-bg-img"${imgAttrs}>
                         </div>
                         <div class="hero-card">
                             <div class="badge">FEATURED / ${heroPost.category.toUpperCase()}</div>
-                            <${titleTag}${titleClass}>${formatHeroTitle(heroPost.title)}</${titleTag}>
+                            <h2 class="hero-slide-title">${formatHeroTitle(heroPost.title)}</h2>
                             <p>${heroPost.description}</p>
                             <div class="hero-card-footer">
                                 <div class="meta">
@@ -336,7 +480,7 @@ ${heroSlidesHtml}
                 <article class="featured-large-card">
                     <div class="card-image">
                         <div class="card-badge">${featuredLarge.category.toUpperCase()}</div>
-                        <img src="${encodeURI(featuredLarge.image)}" alt="${featuredLarge.image_alt || featuredLarge.title}">
+                        <img src="${encodeURI(featuredLarge.image)}" alt="${escapeAttr(featuredLarge.image_alt || featuredLarge.title)}"${featuredLarge.dimAttrs} loading="lazy">
                     </div>
                     <div class="card-content">
                         <h3><a href="${featuredLarge.slug}.html">${featuredLarge.title} <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></h3>
@@ -349,7 +493,7 @@ ${heroSlidesHtml}
                     <article class="small-list-card">
                         <div class="small-card-image">
                             <div class="card-badge">${post.category.toUpperCase()}</div>
-                            <img src="${encodeURI(post.image)}" alt="${post.image_alt || post.title}">
+                            <img src="${encodeURI(post.image)}" alt="${escapeAttr(post.image_alt || post.title)}"${post.dimAttrs} loading="lazy">
                         </div>
                         <div class="small-card-content">
                             <span class="small-card-eyebrow">${post.category.toUpperCase()}</span>
@@ -363,7 +507,7 @@ ${heroSlidesHtml}
                 <article class="story-card">
                     <div class="card-image">
                         <div class="card-badge">${post.category.toUpperCase()}</div>
-                        <img src="${encodeURI(post.image)}" alt="${post.image_alt || post.title}">
+                        <img src="${encodeURI(post.image)}" alt="${escapeAttr(post.image_alt || post.title)}"${post.dimAttrs} loading="lazy">
                     </div>
                     <div class="card-content">
                         <h3><a href="${post.slug}.html">${post.title} <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></h3>
@@ -378,14 +522,19 @@ ${heroSlidesHtml}
     description: p.description,
     image: p.image,
     image_alt: p.image_alt || p.title,
+    image_width: p.imgMeta ? p.imgMeta.width : null,
+    image_height: p.imgMeta ? p.imgMeta.height : null,
     author: p.author || 'The edYOUcate Team',
     category: p.category,
     date: formatDate(p.date),
     read_time: p.read_time || '11 MIN READ'
   })));
 
+  const latestEdition = formatEdition(posts[0]?.date);
+
   let updatedIndex = indexTpl
     .replace('<!-- INJECT:HERO_SECTION -->', heroSectionHtml)
+    .replace('<!-- INJECT:LATEST_EDITION -->', latestEdition)
     .replace('<!-- INJECT:FEATURED_LARGE -->', featuredLargeHtml)
     .replace('<!-- INJECT:FEATURED_LIST -->', sidePostsHtml)
     .replace('<!-- INJECT:STORIES_GRID -->', gridPostsHtml)
@@ -397,10 +546,10 @@ ${heroSlidesHtml}
 
   // 5. Update NIOS Category Page
   const niosPosts = posts.filter(p => p.category.toLowerCase() === 'nios');
-  const niosGridHtml = niosPosts.map(post => `
+  const niosGridHtml = niosPosts.map((post, idx) => `
                     <article class="cat-card" data-date="${post.date}">
                         <div class="cat-image">
-                            <img src="${encodeURI(post.image)}" alt="${post.image_alt || post.title}">
+                            <img src="${encodeURI(post.image)}" alt="${escapeAttr(post.image_alt || post.title)}"${post.dimAttrs}${idx > 2 ? ' loading="lazy"' : ' fetchpriority="high"'}>
                         </div>
                         <div class="cat-meta-row">
                             <span class="cat-read-time">${post.read_time || '11 MIN READ'}</span>
@@ -415,10 +564,10 @@ ${heroSlidesHtml}
 
   // 6. Update Distance Learning Category Page
   const distPosts = posts.filter(p => p.category.toLowerCase().includes('distance'));
-  const distGridHtml = distPosts.map(post => `
+  const distGridHtml = distPosts.map((post, idx) => `
                     <article class="cat-card" data-date="${post.date}">
                         <div class="cat-image">
-                            <img src="${encodeURI(post.image)}" alt="${post.image_alt || post.title}">
+                            <img src="${encodeURI(post.image)}" alt="${escapeAttr(post.image_alt || post.title)}"${post.dimAttrs}${idx > 2 ? ' loading="lazy"' : ' fetchpriority="high"'}>
                         </div>
                         <div class="cat-meta-row">
                             <span class="cat-eyebrow">DISTANCE LEARNING</span>
@@ -432,33 +581,37 @@ ${heroSlidesHtml}
   fs.writeFileSync(path.join(__dirname, 'distance-learning.html'), updatedDist, 'utf-8');
   console.log('✅ Generated category page: distance-learning.html');
 
-  // 7. Generate sitemap.xml
+  // 7. Generate sitemap.xml with truthful lastmod dates
   const today = new Date().toISOString().split('T')[0];
+  const latestHomeMod = posts[0]?.modified_date || posts[0]?.date || today;
+  const latestNiosMod = niosPosts[0]?.modified_date || niosPosts[0]?.date || latestHomeMod;
+  const latestDistMod = distPosts[0]?.modified_date || distPosts[0]?.date || latestHomeMod;
+
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${SITE_URL}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>${latestHomeMod}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/nios.html</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>${latestNiosMod}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/distance-learning.html</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>${latestDistMod}</lastmod>
+  </url>
+  <url>
+    <loc>${SITE_URL}/faqs.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>${SITE_URL}/privacy-policy.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 ${posts.map(p => `  <url>
     <loc>${SITE_URL}/${p.slug}.html</loc>
-    <lastmod>${p.date || today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>${p.modified_date || p.date || today}</lastmod>
   </url>`).join('\n')}
 </urlset>
 `;

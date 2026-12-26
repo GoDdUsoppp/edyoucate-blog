@@ -28,6 +28,8 @@ The edYOUcate Blog (https://blog.edyoucate.in) is the official educational publi
 
 - [NIOS Open Schooling](https://blog.edyoucate.in/nios.html): Complete category hub for all NIOS board guides, schedules, and admission resources.
 - [Distance & Online Learning](https://blog.edyoucate.in/distance-learning.html): Complete category hub for degree programs, university accreditation, and executive learning.
+- [120-Question FAQ Knowledge Base](https://blog.edyoucate.in/faqs.html): Searchable central FAQ hub for NIOS, ODE, TMA, UGC-DEB online degrees, and career guidance.
+- [Privacy Policy, Terms & Editorial Standards](https://blog.edyoucate.in/privacy-policy.html): Privacy controls, independent consultancy disclosure, and editorial correction policy.
 
 ## Contact & Consultation
 

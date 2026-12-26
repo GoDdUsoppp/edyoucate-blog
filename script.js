@@ -101,14 +101,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const navAnchors = document.querySelectorAll('.main-nav a, .mobile-nav-link');
     navAnchors.forEach(anchor => {
         const href = anchor.getAttribute('href');
-        if (!href) return;
+        if (!href || href.startsWith('http') || href.startsWith('#')) return;
         const cleanHref = href.toLowerCase().split('#')[0];
         if (cleanHref && cleanHref !== 'index.html' && cleanHref !== '/' && currentPath.endsWith(cleanHref)) {
             anchor.classList.add('active');
-        } else if ((cleanHref === 'index.html' || cleanHref === '') && (currentPath.endsWith('index.html') || currentPath.endsWith('/') || currentPath === '')) {
-            if (anchor.textContent.trim().toUpperCase() === 'STORIES' || anchor.textContent.trim().toLowerCase().includes('all stories')) {
-                anchor.classList.add('active');
-            }
         }
     });
 
@@ -330,6 +326,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 .replace(/"/g, '&quot;');
         }
 
+        function getDimAttrs(post) {
+            return (post.image_width && post.image_height)
+                ? ` width="${post.image_width}" height="${post.image_height}"`
+                : '';
+        }
+
         function createLargeCardHtml(post) {
             const encodedImg = encodeURI(post.image);
             const category = (post.category || '').toUpperCase();
@@ -337,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <article class="featured-large-card">
                     <div class="card-image">
                         <div class="card-badge">${escapeHtml(category)}</div>
-                        <img src="${encodedImg}" alt="${escapeHtml(post.image_alt || post.title)}">
+                        <img src="${encodedImg}" alt="${escapeHtml(post.image_alt || post.title)}"${getDimAttrs(post)} loading="lazy">
                     </div>
                     <div class="card-content">
                         <h3><a href="${post.slug}.html">${escapeHtml(post.title)} <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></h3>
@@ -352,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <article class="small-list-card">
                     <div class="small-card-image">
                         <div class="card-badge">${escapeHtml((post.category || '').toUpperCase())}</div>
-                        <img src="${encodeURI(post.image)}" alt="${escapeHtml(post.image_alt || post.title)}">
+                        <img src="${encodeURI(post.image)}" alt="${escapeHtml(post.image_alt || post.title)}"${getDimAttrs(post)} loading="lazy">
                     </div>
                     <div class="small-card-content">
                         <span class="small-card-eyebrow">${escapeHtml((post.category || '').toUpperCase())}</span>
@@ -368,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <article class="story-card">
                     <div class="card-image">
                         <div class="card-badge">${escapeHtml((post.category || '').toUpperCase())}</div>
-                        <img src="${encodeURI(post.image)}" alt="${escapeHtml(post.image_alt || post.title)}">
+                        <img src="${encodeURI(post.image)}" alt="${escapeHtml(post.image_alt || post.title)}"${getDimAttrs(post)} loading="lazy">
                     </div>
                     <div class="card-content">
                         <h3><a href="${post.slug}.html">${escapeHtml(post.title)} <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></h3>
@@ -1078,20 +1080,39 @@ document.addEventListener('DOMContentLoaded', () => {
     // Default initialization based on current page URL
     const pageUrl = window.location.pathname.toLowerCase();
     let initialService = 'open_schooling';
-    if (pageUrl.includes('distance-learning')) {
+    if (pageUrl.includes('distance-learning') || pageUrl.includes('online-degree') || pageUrl.includes('graduation-while-working') || pageUrl.includes('ugc') || pageUrl.includes('online-mba') || pageUrl.includes('online-bba') || pageUrl.includes('online-bca')) {
         initialService = 'online_distance';
     } else if (serviceSelect && serviceSelect.value) {
         initialService = serviceSelect.value;
     }
     updateServiceRequirements(initialService);
 
+    let formStarted = false;
+    function emitAnalyticsEvent(eventName, params) {
+        if (typeof gtag === 'function') {
+            gtag('event', eventName, {
+                site_host: window.location.hostname,
+                page_path: window.location.pathname,
+                ...params
+            });
+        }
+    }
+
     if (consultForm) {
+        consultForm.addEventListener('focusin', () => {
+            if (!formStarted) {
+                formStarted = true;
+                emitAnalyticsEvent('form_start', { form_id: 'consultationForm' });
+            }
+        });
+
         consultForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
             const nameInput = document.getElementById('consultName');
             const phoneInput = document.getElementById('consultPhone');
             const cityInput = document.getElementById('consultCity');
+            const consentInput = document.getElementById('consultConsent');
 
             const name = nameInput ? nameInput.value.trim() : '';
             const phone = phoneInput ? phoneInput.value.trim() : '';
@@ -1104,11 +1125,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const city = cityInput && cityInput.value.trim() ? cityInput.value.trim() : 'Surat';
 
             if (!name || !phone) {
+                emitAnalyticsEvent('form_error', { error_type: 'missing_contact', service: serviceLabel });
                 alert('Please enter your Name and WhatsApp number.');
                 return;
             }
 
-            // Construct crisp, professionally formatted WhatsApp message
+            if (consentInput && !consentInput.checked) {
+                emitAnalyticsEvent('form_error', { error_type: 'missing_consent', service: serviceLabel });
+                alert('Please confirm your consent to receive counselling details on WhatsApp and accept the Privacy Policy.');
+                consentInput.focus();
+                return;
+            }
+
             const waText =
                 `👋 *Hello EDYOUCATE Team!*
 I would like a consultation from your blog:
@@ -1119,29 +1147,25 @@ I would like a consultation from your blog:
 🎯 *Requirement / Program:* ${requirement}
 📍 *City / Location:* ${city}
 
-Please connect with me with complete details, fee structure, and admission guidance. Thank you!`;
+Please connect with me with complete details and admission guidance. Thank you!`;
 
             const waUrl = `https://wa.me/918866230077?text=${encodeURIComponent(waText)}`;
 
-            // Track lead event in Google Analytics and Meta Pixel
-            if (typeof gtag === 'function') {
-                gtag('event', 'generate_lead', {
-                    service: serviceLabel,
-                    requirement: requirement,
-                    location: city
-                });
-            }
-            if (typeof fbq === 'function') {
+            // Track non-PII lead event only after validation passes
+            emitAnalyticsEvent('generate_lead', {
+                service: serviceLabel,
+                requirement: requirement
+            });
+
+            if (window.__edyoucateConsentGranted && typeof fbq === 'function') {
                 fbq('track', 'Lead', {
                     content_name: serviceLabel,
                     content_category: requirement
                 });
             }
 
-            // Open WhatsApp in new tab
-            window.open(waUrl, '_blank');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-            // Provide visual feedback
             const submitBtn = consultForm.querySelector('.consult-submit-btn');
             if (submitBtn) {
                 const originalHtml = submitBtn.innerHTML;
@@ -1153,6 +1177,91 @@ Please connect with me with complete details, fee structure, and admission guida
                 }, 3500);
             }
         });
+    }
+
+    // Track outbound WhatsApp and phone intent clicks (PII-free)
+    document.addEventListener('click', (e) => {
+        const anchor = e.target.closest('a[href]');
+        if (!anchor) return;
+        const href = anchor.getAttribute('href') || '';
+        if (href.startsWith('https://wa.me/') || href.startsWith('https://whatsapp.com/')) {
+            emitAnalyticsEvent('whatsapp_click', {
+                link_target: href.includes('whatsapp.com/channel') ? 'channel' : 'direct_chat'
+            });
+        } else if (href.startsWith('tel:')) {
+            const office = href.includes('8866230088') ? 'kamrej' : 'surat';
+            emitAnalyticsEvent('click_to_call', { office });
+        }
+    });
+
+    // =========================================================================
+    // 8. Privacy & Cookie Consent Banner (Google Consent Mode v2 + Optional Tags)
+    // =========================================================================
+    const CONSENT_KEY = 'edyoucate_consent_v1';
+
+    function applyConsentChoice(choice) {
+        const granted = choice === 'granted';
+        try {
+            localStorage.setItem(CONSENT_KEY, choice);
+        } catch (err) {
+            // Ignore storage restrictions
+        }
+        window.__edyoucateConsentGranted = granted;
+        if (typeof gtag === 'function') {
+            gtag('consent', 'update', {
+                ad_storage: granted ? 'granted' : 'denied',
+                ad_user_data: granted ? 'granted' : 'denied',
+                ad_personalization: granted ? 'granted' : 'denied',
+                analytics_storage: granted ? 'granted' : 'denied'
+            });
+        }
+        if (granted && typeof window.__loadOptionalAnalytics === 'function') {
+            window.__loadOptionalAnalytics();
+        }
+    }
+
+    function showConsentBanner() {
+        let banner = document.getElementById('cookieConsentBanner');
+        if (!banner) {
+            banner = document.createElement('div');
+            banner.id = 'cookieConsentBanner';
+            banner.className = 'cookie-consent-banner';
+            banner.setAttribute('role', 'dialog');
+            banner.setAttribute('aria-label', 'Cookie and privacy preferences');
+            banner.innerHTML = `
+                <div class="cookie-consent-content">
+                    <p>We use essential site features and optional analytics cookies to improve our educational guides. Choose whether to enable analytics &amp; measurement tags. <a href="privacy-policy.html">Privacy Policy</a></p>
+                    <div class="cookie-consent-actions">
+                        <button type="button" class="consent-btn-secondary" id="consentRejectBtn">Essential Only</button>
+                        <button type="button" class="consent-btn-primary" id="consentAcceptBtn">Accept Analytics</button>
+                    </div>
+                </div>`;
+            document.body.appendChild(banner);
+
+            document.getElementById('consentAcceptBtn').addEventListener('click', () => {
+                applyConsentChoice('granted');
+                banner.remove();
+            });
+            document.getElementById('consentRejectBtn').addEventListener('click', () => {
+                applyConsentChoice('denied');
+                banner.remove();
+            });
+        }
+    }
+
+    let savedConsent = null;
+    try {
+        savedConsent = localStorage.getItem(CONSENT_KEY);
+    } catch (err) {
+        savedConsent = null;
+    }
+    if (!savedConsent) {
+        showConsentBanner();
+    }
+
+    const manageConsentBtn = document.getElementById('manageConsentBtn');
+    if (manageConsentBtn) {
+        manageConsentBtn.addEventListener('click', showConsentBanner);
     }
 });
 

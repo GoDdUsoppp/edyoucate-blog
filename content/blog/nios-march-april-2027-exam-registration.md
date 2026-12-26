@@ -1,17 +1,18 @@
 ---
-title: "NIOS March-April 2027 Exam Registration Open: Check Last Date, Fees and How to Apply"
+title: "NIOS March-April 2027 Exam Registration: Late-Fee Dates, Fees and How to Apply"
 slug: "nios-march-april-2027-exam-registration"
-description: "NIOS March-April 2027 exam registration is open. Check the December 20 deadline, exam fees, eligibility and online registration process."
+description: "Regular NIOS March-April 2027 exam registration closed on December 20, 2026. Check late-fee dates (Dec 21-31 & Jan 1-10), exam fees and online steps."
 image: "uploads/nios-march-april-2027-exam-registration.jpg"
-image_alt: "NIOS Class 10 and 12 March-April 2027 examination registration and fee payment deadline"
+image_alt: "NIOS Class 10 and 12 March-April 2027 examination registration and late-fee schedule"
 author: "The edYOUcate Team"
 date: "2026-12-05"
+modified_date: "2026-12-26"
 category: "NIOS"
 featured: false
 status: "published"
 read_time: "10 MIN READ"
-seo_title: "NIOS Exam Registration 2027: Last Date, Fees & Apply"
-seo_description: "NIOS March-April 2027 exam registration is open. Check the December 20 deadline, exam fees, eligibility and online registration process."
+seo_title: "NIOS Exam Registration 2027: Late-Fee Dates & Fees"
+seo_description: "Regular NIOS March-April 2027 exam registration closed on December 20, 2026. Check current late-fee dates (Dec 21-31 and Jan 1-10), fees and application steps."
 tags:
   - "NIOS Exam 2027"
   - "NIOS Exam Registration 2027"
@@ -19,21 +20,21 @@ tags:
   - "NIOS Exam Fees 2027"
 ---
 
-The National Institute of Open Schooling (NIOS) has announced the examination registration and fee payment schedule for the March-April 2027 public examinations for Class 10 and Class 12 students. According to Notification No. 78/2026, dated November 18, 2026, eligible learners can register from November 21, 2026. The deadline without a late fee is December 20, 2026. Students should check their examination eligibility, enrolled subjects and academic requirements before completing registration.
+The National Institute of Open Schooling (NIOS) announced the examination registration and fee payment schedule for the March-April 2027 public examinations for Class 10 and Class 12 students under Notification No. 78/2026 (dated November 18, 2026). **Update (December 26, 2026):** The regular-fee window (November 21 to December 20, 2026) has now **closed**. Eligible learners registering between **December 21 and December 31, 2026** must pay the applicable late fee, while a consolidated late-fee window runs from **January 1 to January 10, 2027**. Always confirm active portal status on [sdmis.nios.ac.in](https://sdmis.nios.ac.in/) before submitting fees.
 
 
-## NIOS Exam Registration 2027: Quick Answer
+## NIOS Exam Registration 2027: Current Status
 
-Eligible NIOS Class 10 and Class 12 learners should register by December 20, 2026 to avoid late fees. The regular examination fee is ₹300 per subject, with an additional ₹150 for subjects involving practical examinations.
+Regular registration without a late fee closed on **December 20, 2026**. As of **December 26, 2026**, eligible NIOS Class 10 and Class 12 learners can register during the late-fee period through **December 31, 2026** (regular ₹300 per subject + ₹150 practical fee where applicable + ₹150 per subject late fee), or during **January 1–10, 2027** with a consolidated late fee of ₹1,600 per learner.
 
 
 ## Important registration dates
 
-| Registration period | Fee details |
-| --- | --- |
-| 21 Nov – 20 Dec 2026 | Regular examination fee |
-| 21–31 Dec 2026 | Additional ₹150 per subject |
-| 1–10 Jan 2027 | Consolidated late fee of ₹1,600 per learner |
+| Registration period | Status (as of Dec 26, 2026) | Fee details |
+| --- | --- | --- |
+| 21 Nov – 20 Dec 2026 | Closed (expired) | Regular examination fee |
+| 21–31 Dec 2026 | Active window | Additional ₹150 per subject late fee |
+| 1–10 Jan 2027 | Upcoming window | Consolidated late fee of ₹1,600 per learner |
 
 These dates apply to eligible categories specified in Notification No. 78/2026. A separate fee payment schedule will be announced for learners registered for September-October 2026 examinations after their results are declared.
 
@@ -101,7 +102,7 @@ Looking for NIOS guidance in Surat, Gujarat? edYOUcate provides independent educ
 
 ## Key takeaways
 
-- Regular registration closes December 20, 2026 for eligible categories.
+- Regular registration (without late fee) closed on December 20, 2026; check current late-fee deadlines on the official NIOS portal.
 - Late registration carries additional fees.
 - Check subject eligibility and the two-year gap rule.
 - Follow official notifications for the latest changes.
