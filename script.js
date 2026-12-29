@@ -1452,7 +1452,7 @@ Please connect with me with complete details and admission guidance. Thank you!`
         });
     }
 
-    function showConsentBanner() {
+    function showConsentBanner(openPreferences = false) {
         const existing = document.getElementById('cookieConsentBanner');
         if (existing) existing.remove();
         const saved = getSavedConsent();
@@ -1464,31 +1464,48 @@ Please connect with me with complete details and admission guidance. Thank you!`
         banner.setAttribute('aria-label', 'Cookie and privacy preferences');
         banner.innerHTML = `
             <div class="cookie-consent-content">
-                <div>
-                    <p>Choose your privacy preferences. Essential storage keeps site features working; optional Analytics (GA4 &amp; Clarity) and Marketing (Meta Pixel) remain off unless enabled. <a href="/privacy-policy.html">Privacy Policy</a></p>
+                <div class="cookie-consent-top">
+                    <p>We use essential cookies to keep the site working and optional cookies with your consent. <a href="/privacy-policy.html">Privacy Policy</a></p>
+                    <div class="cookie-consent-actions">
+                        <button type="button" class="consent-link-btn" id="consentCustomizeBtn" aria-expanded="${openPreferences ? 'true' : 'false'}" aria-controls="cookieConsentDetails">Manage preferences</button>
+                        <button type="button" class="consent-btn-secondary" id="consentRejectBtn">Reject optional</button>
+                        <button type="button" class="consent-btn-primary" id="consentAcceptAllBtn">Accept all</button>
+                    </div>
                 </div>
-                <div class="cookie-consent-options">
-                    <span class="consent-essential-pill">Essential: Always Active</span>
-                    <label class="consent-toggle-label">
-                        <input type="checkbox" id="consentAnalyticsToggle" ${saved.analytics ? 'checked' : ''}>
-                        <span><strong>Analytics</strong> (GA4 &amp; Clarity)</span>
-                    </label>
-                    <label class="consent-toggle-label">
-                        <input type="checkbox" id="consentMarketingToggle" ${saved.marketing ? 'checked' : ''}>
-                        <span><strong>Marketing</strong> (Meta Pixel)</span>
-                    </label>
-                </div>
-                <div class="cookie-consent-actions">
-                    <button type="button" class="consent-btn-secondary" id="consentRejectBtn">Essential Only</button>
-                    <button type="button" class="consent-btn-secondary" id="consentSaveBtn">Save Preferences</button>
-                    <button type="button" class="consent-btn-secondary" id="consentAcceptBtn">Accept Analytics</button>
-                    <button type="button" class="consent-btn-primary" id="consentAcceptAllBtn">Accept All</button>
+                <div class="cookie-consent-details" id="cookieConsentDetails" ${openPreferences ? '' : 'hidden'}>
+                    <div class="cookie-consent-options">
+                        <span class="consent-essential-pill">Essential: Always active</span>
+                        <label class="consent-toggle-label">
+                            <input type="checkbox" id="consentAnalyticsToggle" ${saved.analytics ? 'checked' : ''}>
+                            <span><strong>Analytics</strong> (GA4 &amp; Clarity)</span>
+                        </label>
+                        <label class="consent-toggle-label">
+                            <input type="checkbox" id="consentMarketingToggle" ${saved.marketing ? 'checked' : ''}>
+                            <span><strong>Marketing</strong> (Meta Pixel)</span>
+                        </label>
+                    </div>
+                    <div class="cookie-consent-save-row">
+                        <button type="button" class="consent-btn-primary" id="consentSaveBtn">Save preferences</button>
+                    </div>
                 </div>
             </div>`;
         document.body.appendChild(banner);
 
+        const customizeBtn = document.getElementById('consentCustomizeBtn');
+        const detailsEl = document.getElementById('cookieConsentDetails');
         const analyticsToggle = document.getElementById('consentAnalyticsToggle');
         const marketingToggle = document.getElementById('consentMarketingToggle');
+
+        customizeBtn.addEventListener('click', () => {
+            const willOpen = detailsEl.hasAttribute('hidden');
+            if (willOpen) {
+                detailsEl.removeAttribute('hidden');
+                customizeBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                detailsEl.setAttribute('hidden', '');
+                customizeBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
 
         document.getElementById('consentRejectBtn').addEventListener('click', () => {
             applyConsentPreferences({ analytics: false, marketing: false });
@@ -1501,10 +1518,6 @@ Please connect with me with complete details and admission guidance. Thank you!`
             });
             banner.remove();
         });
-        document.getElementById('consentAcceptBtn').addEventListener('click', () => {
-            applyConsentPreferences({ analytics: true, marketing: false });
-            banner.remove();
-        });
         document.getElementById('consentAcceptAllBtn').addEventListener('click', () => {
             applyConsentPreferences({ analytics: true, marketing: true });
             banner.remove();
@@ -1513,12 +1526,12 @@ Please connect with me with complete details and admission guidance. Thank you!`
 
     const initialConsent = getSavedConsent();
     if (!initialConsent.hasSaved) {
-        showConsentBanner();
+        showConsentBanner(false);
     }
 
     const manageConsentBtn = document.getElementById('manageConsentBtn');
     if (manageConsentBtn) {
-        manageConsentBtn.addEventListener('click', showConsentBanner);
+        manageConsentBtn.addEventListener('click', () => showConsentBanner(true));
     }
 });
 
