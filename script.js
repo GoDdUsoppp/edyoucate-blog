@@ -1378,6 +1378,12 @@ Please connect with me with complete details and admission guidance. Thank you!`
                 analytics_storage: granted ? 'granted' : 'denied'
             });
         }
+        if (typeof window.clarity === 'function') {
+            window.clarity('consentv2', {
+                ad_Storage: granted ? 'granted' : 'denied',
+                analytics_Storage: granted ? 'granted' : 'denied'
+            });
+        }
         if (granted && typeof window.__loadOptionalAnalytics === 'function') {
             window.__loadOptionalAnalytics();
         }

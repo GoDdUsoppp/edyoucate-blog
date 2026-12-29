@@ -82,6 +82,11 @@
           'wait_for_update': 500
         });
         window.__edyoucateConsentGranted = granted;
+        window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments);};
+        window.clarity('consentv2', {
+          'ad_Storage': granted ? 'granted' : 'denied',
+          'analytics_Storage': granted ? 'granted' : 'denied'
+        });
       })();
 
       window.__loadOptionalAnalytics = function() {
@@ -97,12 +102,6 @@
         'https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '402878592104160');
         fbq('track', 'PageView');
-
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "zm8wny0kmf");
       };
 
       function __loadCoreTags() {
@@ -626,6 +625,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261229e" defer></script>
+    <script src="script.js?v=20261229g" defer></script>
 </body>
 </html>
