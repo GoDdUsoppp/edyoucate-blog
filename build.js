@@ -8,6 +8,130 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const SITE_URL = 'https://blog.edyoucate.in';
+const ARTICLES_PER_PAGE = 12;
+
+function normalizeIsoDate(val, fallback = '2026-01-01') {
+  if (!val) return fallback;
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return val.toISOString().split('T')[0];
+  }
+  const s = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const parsed = new Date(s);
+  return !isNaN(parsed.getTime()) ? parsed.toISOString().split('T')[0] : fallback;
+}
+
+function toRootUrl(relPath) {
+  if (!relPath) return '/';
+  if (/^https?:\/\//i.test(relPath)) return relPath;
+  return relPath.startsWith('/') ? relPath : `/${relPath}`;
+}
+
+function renderPagination({ currentPage, totalPages, pageUrl, ariaLabel }) {
+  if (totalPages <= 1) {
+    return { headLinks: '', navHtml: '' };
+  }
+
+  const prevUrl = currentPage > 1 ? pageUrl(currentPage - 1) : null;
+  const nextUrl = currentPage < totalPages ? pageUrl(currentPage + 1) : null;
+  const headParts = [];
+  if (prevUrl) headParts.push(`    <link rel="prev" href="${SITE_URL}${prevUrl}">`);
+  if (nextUrl) headParts.push(`    <link rel="next" href="${SITE_URL}${nextUrl}">`);
+
+  const items = [];
+  if (prevUrl) {
+    items.push(
+      `<li><a class="page-link page-prev" href="${prevUrl}" rel="prev" aria-label="Previous page">&larr; Previous</a></li>`
+    );
+  } else {
+    items.push(
+      `<li><span class="page-link page-prev is-disabled" aria-disabled="true">&larr; Previous</span></li>`
+    );
+  }
+
+  for (let p = 1; p <= totalPages; p++) {
+    const url = pageUrl(p);
+    if (p === currentPage) {
+      items.push(
+        `<li><a class="page-link is-active" href="${url}" aria-current="page" aria-label="Page ${p}">${p}</a></li>`
+      );
+    } else {
+      const relAttr = p === currentPage - 1 ? ' rel="prev"' : p === currentPage + 1 ? ' rel="next"' : '';
+      items.push(
+        `<li><a class="page-link" href="${url}"${relAttr} aria-label="Page ${p}">${p}</a></li>`
+      );
+    }
+  }
+
+  if (nextUrl) {
+    items.push(
+      `<li><a class="page-link page-next" href="${nextUrl}" rel="next" aria-label="Next page">Next &rarr;</a></li>`
+    );
+  } else {
+    items.push(
+      `<li><span class="page-link page-next is-disabled" aria-disabled="true">Next &rarr;</span></li>`
+    );
+  }
+
+  const navHtml = `
+                <nav class="pagination-nav" aria-label="${escapeAttr(ariaLabel)}">
+                    <ul class="pagination-list">
+                        ${items.join('\n                        ')}
+                    </ul>
+                    <p class="pagination-status-text">Page ${currentPage} of ${totalPages}</p>
+                </nav>`;
+
+  return { headLinks: headParts.join('\n'), navHtml };
+}
+
+function buildCollectionJsonLd({ canonicalUrl, title, description, breadcrumbs }) {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        inLanguage: 'en-IN',
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+    ],
+  };
+  return `<script type="application/ld+json">\n    ${JSON.stringify(ld, null, 2)}\n    </script>`;
+}
+
+function renderCatCard(post, idx, { showEyebrow = true, showDate = false } = {}) {
+  const eyebrow = showEyebrow
+    ? `\n                            <span class="cat-eyebrow">${escapeAttr(post.category.toUpperCase())}</span>`
+    : '';
+  const readTimeLabel = showDate
+    ? `${formatDate(post.date)} &bull; ${escapeAttr(post.read_time || '11 MIN READ')}`
+    : escapeAttr(post.read_time || '11 MIN READ');
+
+  return `
+                    <article class="cat-card" data-date="${post.date}">
+                        <div class="cat-image">
+                            <img src="${encodeURI(toRootUrl(post.image))}" alt="${escapeAttr(post.image_alt || post.title)}"${post.dimAttrs}${idx > 2 ? ' loading="lazy"' : ' fetchpriority="high"'}>
+                        </div>
+                        <div class="cat-meta-row">${eyebrow}
+                            <span class="cat-read-time">${readTimeLabel}</span>
+                        </div>
+                        <h3><a href="/${post.slug}.html">${post.title}</a></h3>
+                        <p>${post.description}</p>
+                    </article>`;
+}
 
 function escapeAttr(str) {
   if (!str) return '';
@@ -249,8 +373,12 @@ async function build() {
     const imgMeta = getImageMetadata(data.image);
     const dimAttrs = imgMeta ? ` width="${imgMeta.width}" height="${imgMeta.height}"` : '';
 
+    const normalizedDate = normalizeIsoDate(data.date, '2026-01-01');
+    const normalizedModifiedDate = data.modified_date ? normalizeIsoDate(data.modified_date, normalizedDate) : '';
     posts.push({
       ...data,
+      date: normalizedDate,
+      modified_date: normalizedModifiedDate || undefined,
       content,
       filename: file,
       imgMeta,
@@ -268,6 +396,12 @@ async function build() {
   const indexTpl = fs.readFileSync(path.join(templatesDir, 'index.html'), 'utf-8');
   const niosTpl = fs.readFileSync(path.join(templatesDir, 'nios.html'), 'utf-8');
   const distTpl = fs.readFileSync(path.join(templatesDir, 'distance-learning.html'), 'utf-8');
+  const archiveTpl = fs.readFileSync(path.join(templatesDir, 'archive.html'), 'utf-8');
+
+  // Remove stale generated pagination directories before regenerating
+  for (const dir of ['archive', 'nios', 'distance-learning']) {
+    fs.rmSync(path.join(__dirname, dir), { recursive: true, force: true });
+  }
 
   // 3. Generate Individual Blog Pages
   for (const post of posts) {
@@ -544,11 +678,8 @@ ${heroSlidesHtml}
     read_time: p.read_time || '11 MIN READ'
   })));
 
-  const latestEdition = formatEdition(posts[0]?.date);
-
   let updatedIndex = indexTpl
     .replace('<!-- INJECT:HERO_SECTION -->', heroSectionHtml)
-    .replace('<!-- INJECT:LATEST_EDITION -->', latestEdition)
     .replace('<!-- INJECT:FEATURED_LARGE -->', featuredLargeHtml)
     .replace('<!-- INJECT:FEATURED_LIST -->', sidePostsHtml)
     .replace('<!-- INJECT:STORIES_GRID -->', gridPostsHtml)
@@ -558,79 +689,255 @@ ${heroSlidesHtml}
   fs.writeFileSync(path.join(__dirname, 'index.html'), updatedIndex, 'utf-8');
   console.log('✅ Generated homepage: index.html');
 
-  // 5. Update NIOS Category Page
-  const niosPosts = posts.filter(p => p.category.toLowerCase() === 'nios');
-  const niosGridHtml = niosPosts.map((post, idx) => `
-                    <article class="cat-card" data-date="${post.date}">
-                        <div class="cat-image">
-                            <img src="${encodeURI(post.image)}" alt="${escapeAttr(post.image_alt || post.title)}"${post.dimAttrs}${idx > 2 ? ' loading="lazy"' : ' fetchpriority="high"'}>
-                        </div>
-                        <div class="cat-meta-row">
-                            <span class="cat-read-time">${post.read_time || '11 MIN READ'}</span>
-                        </div>
-                        <h3><a href="${post.slug}.html">${post.title}</a></h3>
-                        <p>${post.description}</p>
-                    </article>`).join('\n');
-
-  let updatedNios = niosTpl.replace('<!-- INJECT:NIOS_GRID -->', niosGridHtml);
-  fs.writeFileSync(path.join(__dirname, 'nios.html'), updatedNios, 'utf-8');
-  console.log('✅ Generated category page: nios.html');
-
-  // 6. Update Distance Learning Category Page
-  const distPosts = posts.filter(p => p.category.toLowerCase().includes('distance'));
-  const distGridHtml = distPosts.map((post, idx) => `
-                    <article class="cat-card" data-date="${post.date}">
-                        <div class="cat-image">
-                            <img src="${encodeURI(post.image)}" alt="${escapeAttr(post.image_alt || post.title)}"${post.dimAttrs}${idx > 2 ? ' loading="lazy"' : ' fetchpriority="high"'}>
-                        </div>
-                        <div class="cat-meta-row">
-                            <span class="cat-eyebrow">DISTANCE LEARNING</span>
-                            <span class="cat-read-time">${post.read_time || '12 MIN READ'}</span>
-                        </div>
-                        <h3><a href="${post.slug}.html">${post.title}</a></h3>
-                        <p>${post.description}</p>
-                    </article>`).join('\n');
-
-  let updatedDist = distTpl.replace('<!-- INJECT:DISTANCE_GRID -->', distGridHtml);
-  fs.writeFileSync(path.join(__dirname, 'distance-learning.html'), updatedDist, 'utf-8');
-  console.log('✅ Generated category page: distance-learning.html');
-
-  // 7. Generate sitemap.xml with truthful lastmod dates
   const today = new Date().toISOString().split('T')[0];
+
+  // Shared helper to generate paginated category pages (page 1 keeps legacy .html path; page 2+ at /<dir>/page/<n>/)
+  function generatePaginatedCategory({
+    catPosts,
+    templateHtml,
+    gridPlaceholder,
+    categoryName,
+    categoryLabel,
+    page1Filename,
+    subDirName,
+    baseTitle,
+    baseDesc,
+    page1HeadingHtml,
+    showEyebrow,
+    defaultSubtitle,
+    headingAccentClass,
+  }) {
+    const totalPages = Math.max(1, Math.ceil(catPosts.length / ARTICLES_PER_PAGE));
+    const pageUrl = (p) => (p === 1 ? `/${page1Filename}` : `/${subDirName}/page/${p}/`);
+    const sitemapEntries = [];
+
+    for (let page = 1; page <= totalPages; page++) {
+      const start = (page - 1) * ARTICLES_PER_PAGE;
+      const slice = catPosts.slice(start, start + ARTICLES_PER_PAGE);
+      const startNum = catPosts.length === 0 ? 0 : start + 1;
+      const endNum = start + slice.length;
+      const relUrl = pageUrl(page);
+      const canonicalUrl = `${SITE_URL}${relUrl}`;
+
+      const seoTitle = page === 1
+        ? baseTitle
+        : `${categoryName} — Page ${page} of ${totalPages} | edYOUcate Blog`;
+      const seoDesc = page === 1
+        ? baseDesc
+        : `Page ${page} of ${totalPages} — Explore ${categoryLabel} guides ${startNum} to ${endNum} of ${catPosts.length} on edYOUcate Blog.`;
+
+      const { headLinks, navHtml } = renderPagination({
+        currentPage: page,
+        totalPages,
+        pageUrl,
+        ariaLabel: `${categoryLabel} pagination`,
+      });
+
+      const summaryHtml = catPosts.length > 0
+        ? `<div class="archive-meta-summary"><span>Showing ${startNum}&ndash;${endNum} of ${catPosts.length} ${escapeAttr(categoryLabel)} guides</span><span>Sorted newest to oldest &bull; Page ${page} of ${totalPages}</span></div>`
+        : '';
+
+      const gridHtml = slice.map((post, idx) => renderCatCard(post, idx, { showEyebrow })).join('\n');
+
+      const breadcrumbs = [
+        { name: 'Home', item: `${SITE_URL}/` },
+        { name: categoryLabel, item: `${SITE_URL}/${page1Filename}` },
+      ];
+      if (page > 1) {
+        breadcrumbs.push({ name: `Page ${page}`, item: canonicalUrl });
+      }
+      const jsonLdHtml = buildCollectionJsonLd({
+        canonicalUrl,
+        title: seoTitle,
+        description: seoDesc,
+        breadcrumbs,
+      });
+
+      let html = templateHtml
+        .replace('<!-- INJECT:HEAD_PAGINATION -->', headLinks)
+        .replace('<!-- INJECT:CATEGORY_SUMMARY -->', summaryHtml)
+        .replace(gridPlaceholder, gridHtml)
+        .replace('<!-- INJECT:CATEGORY_PAGINATION -->', navHtml);
+
+      if (page > 1) {
+        const breadcrumbNav = `<a href="/">Home</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <a href="/${page1Filename}">${escapeAttr(categoryLabel)}</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <span class="breadcrumb-current">Page ${page}</span>`;
+        const pagedHeading = `<h1>${escapeAttr(categoryLabel)}<span class="${headingAccentClass}">.</span> <span class="archive-page-pill">Page ${page} of ${totalPages}</span></h1>`;
+
+        html = html
+          .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(seoTitle)}</title>`)
+          .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttr(seoDesc)}">`)
+          .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${canonicalUrl}">`)
+          .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttr(seoTitle)}">`)
+          .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttr(seoDesc)}">`)
+          .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${canonicalUrl}">`)
+          .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escapeAttr(seoTitle)}">`)
+          .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escapeAttr(seoDesc)}">`)
+          .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, jsonLdHtml)
+          .replace(/<nav class="breadcrumb" aria-label="Breadcrumb">[\s\S]*?<\/nav>/, `<nav class="breadcrumb" aria-label="Breadcrumb">\n                    ${breadcrumbNav}\n                </nav>`)
+          .replace(page1HeadingHtml, pagedHeading)
+          .replace(defaultSubtitle, `Page ${page} of ${totalPages} &mdash; ${defaultSubtitle}`);
+      }
+
+      const outPath = page === 1
+        ? path.join(__dirname, page1Filename)
+        : path.join(__dirname, subDirName, 'page', String(page), 'index.html');
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, html, 'utf-8');
+      console.log(`✅ Generated category page: ${page === 1 ? page1Filename : `${subDirName}/page/${page}/index.html`} (${slice.length} articles)`);
+
+      sitemapEntries.push({
+        loc: canonicalUrl,
+        lastmod: slice[0]?.modified_date || slice[0]?.date || today,
+      });
+    }
+
+    return sitemapEntries;
+  }
+
+  // 5. Update NIOS Category Pages (paginated at 12 per page)
+  const niosPosts = posts.filter(p => p.category.toLowerCase() === 'nios');
+  const niosSitemapEntries = generatePaginatedCategory({
+    catPosts: niosPosts,
+    templateHtml: niosTpl,
+    gridPlaceholder: '<!-- INJECT:NIOS_GRID -->',
+    categoryName: 'NIOS Open Schooling Guidance & Admissions',
+    categoryLabel: 'NIOS',
+    page1Filename: 'nios.html',
+    subDirName: 'nios',
+    baseTitle: 'NIOS Open Schooling Guidance & Admissions | edYOUcate Blog',
+    baseDesc: 'Explore NIOS Class 10 and 12 admission pathways, on-demand examinations, subject planning, and credit transfer (TOC) with edYOUcate in Surat.',
+    page1HeadingHtml: '<h1>NIOS<span class="highlight-blue">.</span></h1>',
+    showEyebrow: false,
+    defaultSubtitle: 'Deep dives, curriculum updates, and real academic advice for students navigating National Institute of Open Schooling.',
+    headingAccentClass: 'highlight-blue',
+  });
+
+  // 6. Update Distance Learning Category Pages (paginated at 12 per page)
+  const distPosts = posts.filter(p => p.category.toLowerCase().includes('distance'));
+  const distSitemapEntries = generatePaginatedCategory({
+    catPosts: distPosts,
+    templateHtml: distTpl,
+    gridPlaceholder: '<!-- INJECT:DISTANCE_GRID -->',
+    categoryName: 'Distance & Online Degree Education Guidance',
+    categoryLabel: 'Distance Learning',
+    page1Filename: 'distance-learning.html',
+    subDirName: 'distance-learning',
+    baseTitle: 'Distance & Online Degree Education Guidance | edYOUcate Blog',
+    baseDesc: 'Compare UGC-DEB accredited online degrees, executive MBA courses, eligibility, fee structures, and university selection in Surat with edYOUcate.',
+    page1HeadingHtml: '<h1>Distance Learning<span class="highlight-blue">.</span></h1>',
+    showEyebrow: true,
+    defaultSubtitle: 'Explore our latest stories, insights, and ideas on distance learning without the fluff.',
+    headingAccentClass: 'highlight-blue',
+  });
+
+  // 7. Generate Crawlable Archive Pages (/archive/ and /archive/page/2/ ...)
+  const totalArchivePages = Math.max(1, Math.ceil(posts.length / ARTICLES_PER_PAGE));
+  const archivePageUrl = (p) => (p === 1 ? '/archive/' : `/archive/page/${p}/`);
+  const archiveSitemapEntries = [];
+
+  for (let page = 1; page <= totalArchivePages; page++) {
+    const start = (page - 1) * ARTICLES_PER_PAGE;
+    const slice = posts.slice(start, start + ARTICLES_PER_PAGE);
+    const startNum = posts.length === 0 ? 0 : start + 1;
+    const endNum = start + slice.length;
+    const relUrl = archivePageUrl(page);
+    const canonicalUrl = `${SITE_URL}${relUrl}`;
+
+    const seoTitle = page === 1
+      ? 'All Articles & Education Guides Archive | edYOUcate Blog'
+      : `All Articles Archive — Page ${page} of ${totalArchivePages} | edYOUcate Blog`;
+    const seoDesc = page === 1
+      ? `Browse all ${posts.length} published guides on NIOS Open Schooling, UGC-DEB online and distance degrees, admissions, and career planning by edYOUcate.`
+      : `Page ${page} of ${totalArchivePages} — Articles ${startNum} to ${endNum} of ${posts.length} education guides on NIOS Open Schooling and distance degrees.`;
+
+    const { headLinks, navHtml } = renderPagination({
+      currentPage: page,
+      totalPages: totalArchivePages,
+      pageUrl: archivePageUrl,
+      ariaLabel: 'Article archive pagination',
+    });
+
+    const breadcrumbHtml = page === 1
+      ? `<a href="/">Home</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <span class="breadcrumb-current">All Articles</span>`
+      : `<a href="/">Home</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <a href="/archive/">All Articles</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <span class="breadcrumb-current">Page ${page}</span>`;
+
+    const archiveHeading = page === 1
+      ? 'All Articles<span class="highlight-red">.</span>'
+      : `All Articles<span class="highlight-red">.</span> <span class="archive-page-pill">Page ${page} of ${totalArchivePages}</span>`;
+
+    const archiveSubtitle = page === 1
+      ? `Explore all ${posts.length} published educational guides sorted newest to oldest across NIOS Open Schooling and Distance Learning.`
+      : `Page ${page} of ${totalArchivePages} &mdash; Articles ${startNum} to ${endNum} sorted newest to oldest.`;
+
+    const archiveSummary = `<div class="archive-meta-summary"><span>Showing ${startNum}&ndash;${endNum} of ${posts.length} published articles</span><span>Sorted newest to oldest &bull; Page ${page} of ${totalArchivePages}</span></div>`;
+
+    const breadcrumbs = [
+      { name: 'Home', item: `${SITE_URL}/` },
+      { name: 'All Articles', item: `${SITE_URL}/archive/` },
+    ];
+    if (page > 1) {
+      breadcrumbs.push({ name: `Page ${page}`, item: canonicalUrl });
+    }
+    const jsonLdHtml = buildCollectionJsonLd({
+      canonicalUrl,
+      title: seoTitle,
+      description: seoDesc,
+      breadcrumbs,
+    });
+
+    const gridHtml = slice.map((post, idx) => renderCatCard(post, idx, { showEyebrow: true, showDate: true })).join('\n');
+
+    const archiveHtml = archiveTpl
+      .replace(/{{SEO_TITLE}}/g, escapeAttr(seoTitle))
+      .replace(/{{SEO_DESCRIPTION}}/g, escapeAttr(seoDesc))
+      .replace(/{{CANONICAL_URL}}/g, canonicalUrl)
+      .replace('{{PREV_NEXT_LINKS}}', headLinks)
+      .replace('{{JSON_LD}}', jsonLdHtml)
+      .replace('{{BREADCRUMB}}', breadcrumbHtml)
+      .replace('{{ARCHIVE_HEADING}}', archiveHeading)
+      .replace('{{ARCHIVE_SUBTITLE}}', archiveSubtitle)
+      .replace('{{ARCHIVE_SUMMARY}}', archiveSummary)
+      .replace('{{ARCHIVE_GRID}}', gridHtml)
+      .replace('{{ARCHIVE_PAGINATION}}', navHtml);
+
+    const outPath = page === 1
+      ? path.join(__dirname, 'archive', 'index.html')
+      : path.join(__dirname, 'archive', 'page', String(page), 'index.html');
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, archiveHtml, 'utf-8');
+    console.log(`✅ Generated archive page: ${page === 1 ? 'archive/index.html' : `archive/page/${page}/index.html`} (${slice.length} articles)`);
+
+    archiveSitemapEntries.push({
+      loc: canonicalUrl,
+      lastmod: slice[0]?.modified_date || slice[0]?.date || today,
+    });
+  }
+
+  // 8. Generate sitemap.xml with truthful lastmod dates (including all archive & paginated category URLs)
   const latestHomeMod = posts[0]?.modified_date || posts[0]?.date || today;
-  const latestNiosMod = niosPosts[0]?.modified_date || niosPosts[0]?.date || latestHomeMod;
-  const latestDistMod = distPosts[0]?.modified_date || distPosts[0]?.date || latestHomeMod;
+  const sitemapEntries = [
+    { loc: `${SITE_URL}/`, lastmod: latestHomeMod },
+    ...archiveSitemapEntries,
+    ...niosSitemapEntries,
+    ...distSitemapEntries,
+    { loc: `${SITE_URL}/faqs.html`, lastmod: '2026-12-26' },
+    { loc: `${SITE_URL}/privacy-policy.html`, lastmod: '2026-12-26' },
+    ...posts.map(p => ({
+      loc: `${SITE_URL}/${p.slug}.html`,
+      lastmod: p.modified_date || p.date || today,
+    })),
+  ];
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}/</loc>
-    <lastmod>${latestHomeMod}</lastmod>
-  </url>
-  <url>
-    <loc>${SITE_URL}/nios.html</loc>
-    <lastmod>${latestNiosMod}</lastmod>
-  </url>
-  <url>
-    <loc>${SITE_URL}/distance-learning.html</loc>
-    <lastmod>${latestDistMod}</lastmod>
-  </url>
-  <url>
-    <loc>${SITE_URL}/faqs.html</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>${SITE_URL}/privacy-policy.html</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-${posts.map(p => `  <url>
-    <loc>${SITE_URL}/${p.slug}.html</loc>
-    <lastmod>${p.modified_date || p.date || today}</lastmod>
+${sitemapEntries.map(entry => `  <url>
+    <loc>${entry.loc}</loc>
+    <lastmod>${entry.lastmod}</lastmod>
   </url>`).join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml.trim(), 'utf-8');
-  console.log('✅ Generated sitemap: sitemap.xml');
+  console.log(`✅ Generated sitemap: sitemap.xml (${sitemapEntries.length} URLs)`);
 
   // 8. Generate robots.txt
   const robotsTxt = `User-agent: *

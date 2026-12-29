@@ -103,7 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const href = anchor.getAttribute('href');
         if (!href || href.startsWith('http') || href.startsWith('#')) return;
         const cleanHref = href.toLowerCase().split('#')[0];
-        if (cleanHref && cleanHref !== 'index.html' && cleanHref !== '/' && currentPath.endsWith(cleanHref)) {
+        if (!cleanHref || cleanHref === 'index.html' || cleanHref === '/index.html' || cleanHref === '/') return;
+        const normalizedHref = cleanHref.startsWith('/') ? cleanHref : `/${cleanHref}`;
+        const sectionPrefix = normalizedHref.replace(/\.html$/, '') + '/';
+        if (currentPath === normalizedHref || currentPath.endsWith(normalizedHref) || currentPath.startsWith(sectionPrefix)) {
             anchor.classList.add('active');
         }
     });
@@ -1390,7 +1393,7 @@ Please connect with me with complete details and admission guidance. Thank you!`
             banner.setAttribute('aria-label', 'Cookie and privacy preferences');
             banner.innerHTML = `
                 <div class="cookie-consent-content">
-                    <p>We use essential site features and optional analytics cookies to improve our educational guides. Choose whether to enable analytics &amp; measurement tags. <a href="privacy-policy.html">Privacy Policy</a></p>
+                    <p>We use essential site features and optional analytics cookies to improve our educational guides. Choose whether to enable analytics &amp; measurement tags. <a href="/privacy-policy.html">Privacy Policy</a></p>
                     <div class="cookie-consent-actions">
                         <button type="button" class="consent-btn-secondary" id="consentRejectBtn">Essential Only</button>
                         <button type="button" class="consent-btn-primary" id="consentAcceptBtn">Accept Analytics</button>

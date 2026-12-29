@@ -6,6 +6,41 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/archive/index.html",
+      "destination": "/archive/",
+      "permanent": true
+    },
+    {
+      "source": "/archive/page/1",
+      "destination": "/archive/",
+      "permanent": true
+    },
+    {
+      "source": "/archive/page/1/",
+      "destination": "/archive/",
+      "permanent": true
+    },
+    {
+      "source": "/nios/page/1",
+      "destination": "/nios.html",
+      "permanent": true
+    },
+    {
+      "source": "/nios/page/1/",
+      "destination": "/nios.html",
+      "permanent": true
+    },
+    {
+      "source": "/distance-learning/page/1",
+      "destination": "/distance-learning.html",
+      "permanent": true
+    },
+    {
+      "source": "/distance-learning/page/1/",
+      "destination": "/distance-learning.html",
+      "permanent": true
     }
   ],
   "headers": [
