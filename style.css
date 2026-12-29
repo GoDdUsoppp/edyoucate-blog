@@ -4425,7 +4425,7 @@ select.form-control option {
 }
 
 .cookie-consent-details[hidden] {
-    display: none;
+    display: none !important;
 }
 
 @media (min-width: 768px) {
@@ -4463,6 +4463,11 @@ select.form-control option {
     color: #f8fafc;
     cursor: pointer;
     user-select: none;
+}
+
+.consent-toggle-label.consent-toggle-locked {
+    opacity: 0.8;
+    cursor: default;
 }
 
 .consent-toggle-label input[type="checkbox"] {

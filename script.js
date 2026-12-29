@@ -1462,6 +1462,26 @@ Please connect with me with complete details and admission guidance. Thank you!`
         banner.className = 'cookie-consent-banner';
         banner.setAttribute('role', 'dialog');
         banner.setAttribute('aria-label', 'Cookie and privacy preferences');
+
+        const detailsMarkup = `
+            <div class="cookie-consent-options">
+                <label class="consent-toggle-label consent-toggle-locked">
+                    <input type="checkbox" checked disabled>
+                    <span><strong>Essential</strong> (Always active)</span>
+                </label>
+                <label class="consent-toggle-label">
+                    <input type="checkbox" id="consentAnalyticsToggle" ${saved.analytics ? 'checked' : ''}>
+                    <span><strong>Analytics</strong> (GA4 &amp; Clarity)</span>
+                </label>
+                <label class="consent-toggle-label">
+                    <input type="checkbox" id="consentMarketingToggle" ${saved.marketing ? 'checked' : ''}>
+                    <span><strong>Marketing</strong> (Meta Pixel)</span>
+                </label>
+            </div>
+            <div class="cookie-consent-save-row">
+                <button type="button" class="consent-btn-primary" id="consentSaveBtn">Save preferences</button>
+            </div>`;
+
         banner.innerHTML = `
             <div class="cookie-consent-content">
                 <div class="cookie-consent-top">
@@ -1472,50 +1492,46 @@ Please connect with me with complete details and admission guidance. Thank you!`
                         <button type="button" class="consent-btn-primary" id="consentAcceptAllBtn">Accept all</button>
                     </div>
                 </div>
-                <div class="cookie-consent-details" id="cookieConsentDetails" ${openPreferences ? '' : 'hidden'}>
-                    <div class="cookie-consent-options">
-                        <span class="consent-essential-pill">Essential: Always active</span>
-                        <label class="consent-toggle-label">
-                            <input type="checkbox" id="consentAnalyticsToggle" ${saved.analytics ? 'checked' : ''}>
-                            <span><strong>Analytics</strong> (GA4 &amp; Clarity)</span>
-                        </label>
-                        <label class="consent-toggle-label">
-                            <input type="checkbox" id="consentMarketingToggle" ${saved.marketing ? 'checked' : ''}>
-                            <span><strong>Marketing</strong> (Meta Pixel)</span>
-                        </label>
-                    </div>
-                    <div class="cookie-consent-save-row">
-                        <button type="button" class="consent-btn-primary" id="consentSaveBtn">Save preferences</button>
-                    </div>
-                </div>
+                <div class="cookie-consent-details" id="cookieConsentDetails"${openPreferences ? '' : ' hidden'}></div>
             </div>`;
         document.body.appendChild(banner);
 
         const customizeBtn = document.getElementById('consentCustomizeBtn');
         const detailsEl = document.getElementById('cookieConsentDetails');
-        const analyticsToggle = document.getElementById('consentAnalyticsToggle');
-        const marketingToggle = document.getElementById('consentMarketingToggle');
+
+        function mountPreferencesPanel() {
+            if (!detailsEl.hasChildNodes()) {
+                detailsEl.innerHTML = detailsMarkup;
+                document.getElementById('consentSaveBtn').addEventListener('click', () => {
+                    const analyticsToggle = document.getElementById('consentAnalyticsToggle');
+                    const marketingToggle = document.getElementById('consentMarketingToggle');
+                    applyConsentPreferences({
+                        analytics: !!(analyticsToggle && analyticsToggle.checked),
+                        marketing: !!(marketingToggle && marketingToggle.checked)
+                    });
+                    banner.remove();
+                });
+            }
+            detailsEl.removeAttribute('hidden');
+            customizeBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        if (openPreferences) {
+            mountPreferencesPanel();
+        }
 
         customizeBtn.addEventListener('click', () => {
-            const willOpen = detailsEl.hasAttribute('hidden');
-            if (willOpen) {
-                detailsEl.removeAttribute('hidden');
-                customizeBtn.setAttribute('aria-expanded', 'true');
+            if (detailsEl.hasAttribute('hidden')) {
+                mountPreferencesPanel();
             } else {
                 detailsEl.setAttribute('hidden', '');
+                detailsEl.innerHTML = '';
                 customizeBtn.setAttribute('aria-expanded', 'false');
             }
         });
 
         document.getElementById('consentRejectBtn').addEventListener('click', () => {
             applyConsentPreferences({ analytics: false, marketing: false });
-            banner.remove();
-        });
-        document.getElementById('consentSaveBtn').addEventListener('click', () => {
-            applyConsentPreferences({
-                analytics: !!analyticsToggle.checked,
-                marketing: !!marketingToggle.checked
-            });
             banner.remove();
         });
         document.getElementById('consentAcceptAllBtn').addEventListener('click', () => {
