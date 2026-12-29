@@ -707,8 +707,8 @@ img {
 
     .hero-media-stage {
         position: relative;
-        flex: 0 0 58%;
-        width: 58%;
+        flex: 0 0 60%;
+        width: 60%;
         height: auto;
         aspect-ratio: 16 / 9;
         align-self: stretch;
@@ -719,19 +719,19 @@ img {
     .hero-bg-img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
     }
 
     .hero-card {
-        flex: 1 1 42%;
-        width: 42%;
+        flex: 1 1 40%;
+        width: 40%;
         min-width: 0;
         max-width: none;
         background: #ffffff;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        padding: clamp(1.5rem, 2.2vw, 2.5rem) clamp(1.75rem, 2.5vw, 2.75rem);
+        padding: clamp(1.5rem, 2.2vw, 2.75rem) clamp(1.75rem, 2.4vw, 3rem);
         border-left: 1px solid var(--color-border);
         border-top: none;
         margin-top: 0;
@@ -741,20 +741,21 @@ img {
     }
 
     .badge {
-        margin-bottom: 0.85rem;
+        margin-bottom: clamp(0.75rem, 1.1vw, 1.25rem);
     }
 
     .hero-card h1,
     .hero-card .hero-slide-title {
-        font-size: clamp(1.3rem, 1.75vw, 2.15rem);
-        line-height: 1.15;
-        margin-bottom: 0.65rem;
+        font-size: clamp(1.35rem, 1.9vw, 2.25rem);
+        line-height: 1.14;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.7rem;
     }
 
     .hero-card p {
-        font-size: clamp(0.9rem, 1vw, 1.02rem);
-        line-height: 1.48;
-        margin-bottom: 1.25rem;
+        font-size: clamp(0.92rem, 1.05vw, 1.08rem);
+        line-height: 1.5;
+        margin-bottom: clamp(1.1rem, 1.6vw, 2rem);
     }
 
     .hero-card-footer {
