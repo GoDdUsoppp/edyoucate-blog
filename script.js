@@ -1088,6 +1088,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateServiceRequirements(initialService);
 
     let formStarted = false;
+    let isSubmitting = false;
     function emitAnalyticsEvent(eventName, params) {
         if (typeof gtag === 'function') {
             gtag('event', eventName, {
@@ -1099,6 +1100,150 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (consultForm) {
+        const nameInput = document.getElementById('consultName');
+        const phoneInput = document.getElementById('consultPhone');
+        const cityInput = document.getElementById('consultCity');
+        const consentInput = document.getElementById('consultConsent');
+        const consentLabel = consentInput ? consentInput.closest('.form-consent-label') : null;
+
+        function getOrCreateErrorEl(containerEl, id) {
+            let errEl = document.getElementById(id);
+            if (!errEl && containerEl) {
+                errEl = document.createElement('span');
+                errEl.id = id;
+                errEl.className = 'field-error';
+                errEl.setAttribute('role', 'alert');
+                errEl.setAttribute('aria-live', 'polite');
+                containerEl.appendChild(errEl);
+            }
+            return errEl;
+        }
+
+        function setFieldState(controlEl, errorEl, message, visualEl) {
+            const targetVisual = visualEl || controlEl;
+            if (message) {
+                if (targetVisual) targetVisual.classList.add('is-invalid');
+                if (controlEl) {
+                    controlEl.setAttribute('aria-invalid', 'true');
+                    if (errorEl) controlEl.setAttribute('aria-describedby', errorEl.id);
+                }
+                if (errorEl) {
+                    errorEl.textContent = message;
+                    errorEl.classList.add('visible');
+                }
+                return false;
+            } else {
+                if (targetVisual) targetVisual.classList.remove('is-invalid');
+                if (controlEl) {
+                    controlEl.removeAttribute('aria-invalid');
+                    controlEl.removeAttribute('aria-describedby');
+                }
+                if (errorEl) {
+                    errorEl.textContent = '';
+                    errorEl.classList.remove('visible');
+                }
+                return true;
+            }
+        }
+
+        const serviceErrEl = getOrCreateErrorEl(serviceTrigger?.closest('.form-group'), 'consultServiceError');
+        const reqErrEl = getOrCreateErrorEl(requirementTrigger?.closest('.form-group'), 'consultRequirementError');
+        const nameErrEl = getOrCreateErrorEl(nameInput?.closest('.form-group'), 'consultNameError');
+        const phoneErrEl = getOrCreateErrorEl(phoneInput?.closest('.form-group'), 'consultPhoneError');
+        const cityErrEl = getOrCreateErrorEl(cityInput?.closest('.form-group'), 'consultCityError');
+        const consentErrEl = getOrCreateErrorEl(consentInput?.closest('.form-consent-group'), 'consultConsentError');
+
+        function validateName() {
+            if (!nameInput) return true;
+            const val = nameInput.value.trim();
+            if (!val) {
+                return setFieldState(nameInput, nameErrEl, 'Please enter your full name.');
+            }
+            const hasLetters = /[A-Za-z\u0900-\u097F\u0A80-\u0AFF]/.test(val);
+            const validChars = /^[A-Za-z\u0900-\u097F\u0A80-\u0AFF .'-]{2,80}$/.test(val);
+            if (val.length < 2 || !hasLetters || !validChars) {
+                return setFieldState(nameInput, nameErrEl, 'Enter a valid name (at least 2 letters, no numbers).');
+            }
+            return setFieldState(nameInput, nameErrEl, '');
+        }
+
+        function validatePhone() {
+            if (!phoneInput) return true;
+            const raw = phoneInput.value.trim();
+            if (!raw) {
+                return setFieldState(phoneInput, phoneErrEl, 'Please enter your WhatsApp number.');
+            }
+            const cleaned = raw.replace(/[\s().-]/g, '');
+            let valid = false;
+            if (cleaned.startsWith('+')) {
+                if (cleaned.startsWith('+91')) {
+                    const local = cleaned.slice(3);
+                    valid = /^[6-9]\d{9}$/.test(local) && !/^(.)\1{9}$/.test(local);
+                } else {
+                    valid = /^\+[1-9]\d{7,14}$/.test(cleaned);
+                }
+            } else {
+                let local = cleaned;
+                if (local.startsWith('91') && local.length === 12) local = local.slice(2);
+                else if (local.startsWith('0') && local.length === 11) local = local.slice(1);
+                valid = /^[6-9]\d{9}$/.test(local) && !/^(.)\1{9}$/.test(local);
+            }
+            if (!valid) {
+                return setFieldState(phoneInput, phoneErrEl, 'Enter a valid 10-digit WhatsApp mobile number (e.g. 9876543210).');
+            }
+            return setFieldState(phoneInput, phoneErrEl, '');
+        }
+
+        function validateCity() {
+            if (!cityInput) return true;
+            const val = cityInput.value.trim();
+            if (!val) return setFieldState(cityInput, cityErrEl, '');
+            const hasLetters = /[A-Za-z\u0900-\u097F\u0A80-\u0AFF]/.test(val);
+            const validChars = /^[A-Za-z\u0900-\u097F\u0A80-\u0AFF ,.'-]{2,60}$/.test(val);
+            if (val.length < 2 || !hasLetters || !validChars) {
+                return setFieldState(cityInput, cityErrEl, 'Enter a valid city or state name (letters only).');
+            }
+            return setFieldState(cityInput, cityErrEl, '');
+        }
+
+        function validateConsent() {
+            if (!consentInput) return true;
+            if (!consentInput.checked) {
+                return setFieldState(consentInput, consentErrEl, 'Please confirm your consent and accept the Privacy Policy & Terms.', consentLabel);
+            }
+            return setFieldState(consentInput, consentErrEl, '', consentLabel);
+        }
+
+        function validateServiceAndReq() {
+            const sOk = Boolean(serviceSelect && serviceSelect.value && businessMeta[serviceSelect.value]);
+            const rOk = Boolean(requirementSelect && requirementSelect.value);
+            setFieldState(serviceTrigger, serviceErrEl, sOk ? '' : 'Please select a service.');
+            setFieldState(requirementTrigger, reqErrEl, rOk ? '' : 'Please select a programme or requirement.');
+            return sOk && rOk;
+        }
+
+        if (nameInput) {
+            nameInput.addEventListener('blur', validateName);
+            nameInput.addEventListener('input', () => {
+                if (nameInput.classList.contains('is-invalid')) validateName();
+            });
+        }
+        if (phoneInput) {
+            phoneInput.addEventListener('blur', validatePhone);
+            phoneInput.addEventListener('input', () => {
+                if (phoneInput.classList.contains('is-invalid')) validatePhone();
+            });
+        }
+        if (cityInput) {
+            cityInput.addEventListener('blur', validateCity);
+            cityInput.addEventListener('input', () => {
+                if (cityInput.classList.contains('is-invalid')) validateCity();
+            });
+        }
+        if (consentInput) {
+            consentInput.addEventListener('change', validateConsent);
+        }
+
         consultForm.addEventListener('focusin', () => {
             if (!formStarted) {
                 formStarted = true;
@@ -1108,34 +1253,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
         consultForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            if (isSubmitting) return;
 
-            const nameInput = document.getElementById('consultName');
-            const phoneInput = document.getElementById('consultPhone');
-            const cityInput = document.getElementById('consultCity');
-            const consentInput = document.getElementById('consultConsent');
+            const srOk = validateServiceAndReq();
+            const nOk = validateName();
+            const pOk = validatePhone();
+            const cOk = validateCity();
+            const conOk = validateConsent();
 
-            const name = nameInput ? nameInput.value.trim() : '';
-            const phone = phoneInput ? phoneInput.value.trim() : '';
             const serviceKey = serviceSelect ? serviceSelect.value : 'open_schooling';
             const meta = businessMeta[serviceKey] || businessMeta['open_schooling'];
             const serviceLabel = meta.name;
+
+            if (!srOk || !nOk || !pOk || !cOk || !conOk) {
+                const invalidFields = [];
+                if (!srOk) invalidFields.push('service_requirement');
+                if (!nOk) invalidFields.push('name');
+                if (!pOk) invalidFields.push('phone');
+                if (!cOk) invalidFields.push('city');
+                if (!conOk) invalidFields.push('consent');
+                emitAnalyticsEvent('form_error', {
+                    error_type: invalidFields.join(','),
+                    service: serviceLabel
+                });
+
+                const firstInvalid = !nOk ? nameInput
+                    : !pOk ? phoneInput
+                    : !cOk ? cityInput
+                    : !conOk ? consentInput
+                    : serviceTrigger;
+                if (firstInvalid) firstInvalid.focus();
+                return;
+            }
+
+            isSubmitting = true;
+            const name = nameInput ? nameInput.value.trim() : '';
+            const phone = phoneInput ? phoneInput.value.trim() : '';
             const requirement = requirementSelect && requirementSelect.value
                 ? requirementSelect.value
                 : 'General Inquiry';
             const city = cityInput && cityInput.value.trim() ? cityInput.value.trim() : 'Surat';
-
-            if (!name || !phone) {
-                emitAnalyticsEvent('form_error', { error_type: 'missing_contact', service: serviceLabel });
-                alert('Please enter your Name and WhatsApp number.');
-                return;
-            }
-
-            if (consentInput && !consentInput.checked) {
-                emitAnalyticsEvent('form_error', { error_type: 'missing_consent', service: serviceLabel });
-                alert('Please confirm your consent to receive counselling details on WhatsApp and accept the Privacy Policy.');
-                consentInput.focus();
-                return;
-            }
 
             const waText =
                 `👋 *Hello EDYOUCATE Team!*
@@ -1174,7 +1331,10 @@ Please connect with me with complete details and admission guidance. Thank you!`
                 setTimeout(() => {
                     submitBtn.innerHTML = originalHtml;
                     submitBtn.disabled = false;
+                    isSubmitting = false;
                 }, 3500);
+            } else {
+                isSubmitting = false;
             }
         });
     }
