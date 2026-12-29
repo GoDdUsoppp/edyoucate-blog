@@ -1317,7 +1317,7 @@ Please connect with me with complete details and admission guidance. Thank you!`
                 requirement: requirement
             });
 
-            if (window.__edyoucateConsentGranted && typeof fbq === 'function') {
+            if (window.__edyoucateConsent && window.__edyoucateConsent.marketing && typeof fbq === 'function') {
                 fbq('track', 'Lead', {
                     content_name: serviceLabel,
                     content_category: requirement
@@ -1362,69 +1362,157 @@ Please connect with me with complete details and admission guidance. Thank you!`
     // =========================================================================
     const CONSENT_KEY = 'edyoucate_consent_v1';
 
-    function applyConsentChoice(choice) {
-        const granted = choice === 'granted';
+    function getSavedConsent() {
         try {
-            localStorage.setItem(CONSENT_KEY, choice);
+            const raw = localStorage.getItem(CONSENT_KEY);
+            if (!raw) return { hasSaved: false, analytics: false, marketing: false };
+            if (raw === 'granted') return { hasSaved: true, analytics: true, marketing: false };
+            if (raw === 'denied') return { hasSaved: true, analytics: false, marketing: false };
+            if (raw.charAt(0) === '{') {
+                const parsed = JSON.parse(raw);
+                return {
+                    hasSaved: true,
+                    analytics: parsed && parsed.analytics === true,
+                    marketing: parsed && parsed.marketing === true
+                };
+            }
         } catch (err) {
             // Ignore storage restrictions
         }
-        window.__edyoucateConsentGranted = granted;
+        return { hasSaved: false, analytics: false, marketing: false };
+    }
+
+    function expireCookiesByPrefixes(prefixes) {
+        if (!document.cookie) return;
+        const hostParts = window.location.hostname ? window.location.hostname.split('.') : [];
+        const domains = [''];
+        if (hostParts.length >= 2) {
+            domains.push(window.location.hostname);
+            domains.push('.' + hostParts.slice(-2).join('.'));
+        }
+        const pairs = document.cookie.split(';');
+        for (const pair of pairs) {
+            const name = pair.split('=')[0].trim();
+            if (!name) continue;
+            if (prefixes.some(prefix => name === prefix || name.startsWith(prefix))) {
+                for (const d of domains) {
+                    const domAttr = d ? `; domain=${d}` : '';
+                    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domAttr}`;
+                }
+            }
+        }
+    }
+
+    function applyConsentPreferences(prefs) {
+        const analytics = !!(prefs && prefs.analytics);
+        const marketing = !!(prefs && prefs.marketing);
+        const record = { analytics, marketing, updatedAt: new Date().toISOString() };
+        try {
+            localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
+        } catch (err) {
+            // Ignore storage restrictions
+        }
+        window.__edyoucateConsent = { analytics, marketing };
+
         if (typeof gtag === 'function') {
             gtag('consent', 'update', {
-                ad_storage: granted ? 'granted' : 'denied',
-                ad_user_data: granted ? 'granted' : 'denied',
-                ad_personalization: granted ? 'granted' : 'denied',
-                analytics_storage: granted ? 'granted' : 'denied'
+                ad_storage: marketing ? 'granted' : 'denied',
+                ad_user_data: marketing ? 'granted' : 'denied',
+                ad_personalization: marketing ? 'granted' : 'denied',
+                analytics_storage: analytics ? 'granted' : 'denied'
             });
         }
         if (typeof window.clarity === 'function') {
             window.clarity('consentv2', {
-                ad_Storage: granted ? 'granted' : 'denied',
-                analytics_Storage: granted ? 'granted' : 'denied'
+                ad_Storage: marketing ? 'granted' : 'denied',
+                analytics_Storage: analytics ? 'granted' : 'denied'
             });
         }
-        if (granted && typeof window.__loadOptionalAnalytics === 'function') {
-            window.__loadOptionalAnalytics();
+        if (!analytics) {
+            expireCookiesByPrefixes(['_clck', '_clsk', '_ga', '_gid', '_gat']);
         }
+        if (marketing) {
+            if (typeof window.__loadMarketingTags === 'function' && !window.__marketingTagsLoaded) {
+                window.__loadMarketingTags();
+            } else if (typeof window.fbq === 'function') {
+                window.fbq('consent', 'grant');
+            }
+        } else {
+            if (typeof window.fbq === 'function') {
+                window.fbq('consent', 'revoke');
+            }
+            expireCookiesByPrefixes(['_fbp', '_fbc']);
+        }
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'consent_update',
+            analytics_consent: analytics ? 'granted' : 'denied',
+            marketing_consent: marketing ? 'granted' : 'denied'
+        });
     }
 
     function showConsentBanner() {
-        let banner = document.getElementById('cookieConsentBanner');
-        if (!banner) {
-            banner = document.createElement('div');
-            banner.id = 'cookieConsentBanner';
-            banner.className = 'cookie-consent-banner';
-            banner.setAttribute('role', 'dialog');
-            banner.setAttribute('aria-label', 'Cookie and privacy preferences');
-            banner.innerHTML = `
-                <div class="cookie-consent-content">
-                    <p>We use essential site features and optional analytics cookies to improve our educational guides. Choose whether to enable analytics &amp; measurement tags. <a href="/privacy-policy.html">Privacy Policy</a></p>
-                    <div class="cookie-consent-actions">
-                        <button type="button" class="consent-btn-secondary" id="consentRejectBtn">Essential Only</button>
-                        <button type="button" class="consent-btn-primary" id="consentAcceptBtn">Accept Analytics</button>
-                    </div>
-                </div>`;
-            document.body.appendChild(banner);
+        const existing = document.getElementById('cookieConsentBanner');
+        if (existing) existing.remove();
+        const saved = getSavedConsent();
 
-            document.getElementById('consentAcceptBtn').addEventListener('click', () => {
-                applyConsentChoice('granted');
-                banner.remove();
+        const banner = document.createElement('div');
+        banner.id = 'cookieConsentBanner';
+        banner.className = 'cookie-consent-banner';
+        banner.setAttribute('role', 'dialog');
+        banner.setAttribute('aria-label', 'Cookie and privacy preferences');
+        banner.innerHTML = `
+            <div class="cookie-consent-content">
+                <div>
+                    <p>Choose your privacy preferences. Essential storage keeps site features working; optional Analytics (GA4 &amp; Clarity) and Marketing (Meta Pixel) remain off unless enabled. <a href="/privacy-policy.html">Privacy Policy</a></p>
+                </div>
+                <div class="cookie-consent-options">
+                    <span class="consent-essential-pill">Essential: Always Active</span>
+                    <label class="consent-toggle-label">
+                        <input type="checkbox" id="consentAnalyticsToggle" ${saved.analytics ? 'checked' : ''}>
+                        <span><strong>Analytics</strong> (GA4 &amp; Clarity)</span>
+                    </label>
+                    <label class="consent-toggle-label">
+                        <input type="checkbox" id="consentMarketingToggle" ${saved.marketing ? 'checked' : ''}>
+                        <span><strong>Marketing</strong> (Meta Pixel)</span>
+                    </label>
+                </div>
+                <div class="cookie-consent-actions">
+                    <button type="button" class="consent-btn-secondary" id="consentRejectBtn">Essential Only</button>
+                    <button type="button" class="consent-btn-secondary" id="consentSaveBtn">Save Preferences</button>
+                    <button type="button" class="consent-btn-secondary" id="consentAcceptBtn">Accept Analytics</button>
+                    <button type="button" class="consent-btn-primary" id="consentAcceptAllBtn">Accept All</button>
+                </div>
+            </div>`;
+        document.body.appendChild(banner);
+
+        const analyticsToggle = document.getElementById('consentAnalyticsToggle');
+        const marketingToggle = document.getElementById('consentMarketingToggle');
+
+        document.getElementById('consentRejectBtn').addEventListener('click', () => {
+            applyConsentPreferences({ analytics: false, marketing: false });
+            banner.remove();
+        });
+        document.getElementById('consentSaveBtn').addEventListener('click', () => {
+            applyConsentPreferences({
+                analytics: !!analyticsToggle.checked,
+                marketing: !!marketingToggle.checked
             });
-            document.getElementById('consentRejectBtn').addEventListener('click', () => {
-                applyConsentChoice('denied');
-                banner.remove();
-            });
-        }
+            banner.remove();
+        });
+        document.getElementById('consentAcceptBtn').addEventListener('click', () => {
+            applyConsentPreferences({ analytics: true, marketing: false });
+            banner.remove();
+        });
+        document.getElementById('consentAcceptAllBtn').addEventListener('click', () => {
+            applyConsentPreferences({ analytics: true, marketing: true });
+            banner.remove();
+        });
     }
 
-    let savedConsent = null;
-    try {
-        savedConsent = localStorage.getItem(CONSENT_KEY);
-    } catch (err) {
-        savedConsent = null;
-    }
-    if (!savedConsent) {
+    const initialConsent = getSavedConsent();
+    if (!initialConsent.hasSaved) {
         showConsentBanner();
     }
 

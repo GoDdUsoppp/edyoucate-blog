@@ -97,8 +97,8 @@
 }
     </script>
 
-    <link rel="preload" href="style.css?v=20261229f" as="style">
-    <link rel="stylesheet" href="style.css?v=20261229f">
+    <link rel="preload" href="style.css?v=20261229g" as="style">
+    <link rel="stylesheet" href="style.css?v=20261229g">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
@@ -110,27 +110,36 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       (function() {
-        var consentChoice = null;
-        try { consentChoice = localStorage.getItem('edyoucate_consent_v1'); } catch (e) {}
-        var granted = consentChoice === 'granted';
+        var analyticsGranted = false;
+        var marketingGranted = false;
+        try {
+          var raw = localStorage.getItem('edyoucate_consent_v1');
+          if (raw === 'granted') {
+            analyticsGranted = true;
+          } else if (raw && raw.charAt(0) === '{') {
+            var parsed = JSON.parse(raw);
+            analyticsGranted = !!(parsed && parsed.analytics === true);
+            marketingGranted = !!(parsed && parsed.marketing === true);
+          }
+        } catch (e) {}
         gtag('consent', 'default', {
-          'ad_storage': granted ? 'granted' : 'denied',
-          'ad_user_data': granted ? 'granted' : 'denied',
-          'ad_personalization': granted ? 'granted' : 'denied',
-          'analytics_storage': granted ? 'granted' : 'denied',
+          'ad_storage': marketingGranted ? 'granted' : 'denied',
+          'ad_user_data': marketingGranted ? 'granted' : 'denied',
+          'ad_personalization': marketingGranted ? 'granted' : 'denied',
+          'analytics_storage': analyticsGranted ? 'granted' : 'denied',
           'wait_for_update': 500
         });
-        window.__edyoucateConsentGranted = granted;
+        window.__edyoucateConsent = { analytics: analyticsGranted, marketing: marketingGranted };
         window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments);};
         window.clarity('consentv2', {
-          'ad_Storage': granted ? 'granted' : 'denied',
-          'analytics_Storage': granted ? 'granted' : 'denied'
+          'ad_Storage': marketingGranted ? 'granted' : 'denied',
+          'analytics_Storage': analyticsGranted ? 'granted' : 'denied'
         });
       })();
 
-      window.__loadOptionalAnalytics = function() {
-        if (window.__optionalAnalyticsLoaded) return;
-        window.__optionalAnalyticsLoaded = true;
+      window.__loadMarketingTags = function() {
+        if (window.__marketingTagsLoaded || !(window.__edyoucateConsent && window.__edyoucateConsent.marketing)) return;
+        window.__marketingTagsLoaded = true;
         !function(f,b,e,v,n,t,s)
         {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
         n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -140,6 +149,7 @@
         s.parentNode.insertBefore(t,s)}(window, document,'script',
         'https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '402878592104160');
+        fbq('consent', 'grant');
         fbq('track', 'PageView');
       };
 
@@ -159,8 +169,8 @@
         gtag('js', new Date());
         gtag('config', 'G-KL6Z62VFJ0');
 
-        if (window.__edyoucateConsentGranted) {
-          window.__loadOptionalAnalytics();
+        if (window.__edyoucateConsent && window.__edyoucateConsent.marketing) {
+          window.__loadMarketingTags();
         }
       }
 
@@ -699,6 +709,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261229g" defer></script>
+    <script src="script.js?v=20261229h" defer></script>
 </body>
 </html>

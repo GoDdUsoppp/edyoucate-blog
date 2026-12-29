@@ -4360,27 +4360,55 @@ select.form-control option {
 .cookie-consent-content {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
-}
-
-@media (min-width: 768px) {
-    .cookie-consent-content {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
+    gap: 0.9rem;
 }
 
 .cookie-consent-content p {
     font-size: 0.84rem;
     line-height: 1.5;
     color: #e2e8f0;
+    margin: 0;
 }
 
 .cookie-consent-content a {
     color: #fbbf24;
     text-decoration: underline;
     font-weight: 600;
+}
+
+.cookie-consent-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.1rem;
+    padding: 0.55rem 0.75rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+}
+
+.consent-essential-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    letter-spacing: 0.02em;
+}
+
+.consent-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: #f8fafc;
+    cursor: pointer;
+    user-select: none;
+}
+
+.consent-toggle-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #e60000;
+    cursor: pointer;
 }
 
 .cookie-consent-actions {
@@ -4391,21 +4419,35 @@ select.form-control option {
 }
 
 .consent-btn-secondary {
-    padding: 0.5rem 0.9rem;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
     border-radius: var(--radius-sm);
     border: 1px solid #64748b;
+    background: transparent;
     color: #f8fafc;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 600;
+    cursor: pointer;
+}
+
+.consent-btn-secondary:hover {
+    border-color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .consent-btn-primary {
-    padding: 0.5rem 1rem;
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
     border-radius: var(--radius-sm);
     background: #e60000;
     color: #ffffff;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
+    cursor: pointer;
+}
+
+.consent-btn-primary:hover {
+    background: #c80000;
 }
 
 .fa-svg-host {
