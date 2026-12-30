@@ -64,9 +64,10 @@ content:
           values:
             - NIOS
             - Distance Learning
+            - Career Guidance
         default: NIOS
         required: true
-        description: Category where the article will be grouped.
+        description: Category where the article will be grouped (automatically kept isolated on its category page and included on Homepage & Archive).
 
       - name: tags
         label: Tags

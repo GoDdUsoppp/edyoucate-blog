@@ -387,12 +387,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!allPosts || allPosts.length === 0) return;
 
             const matching = allPosts.filter(post => {
-                const cat = (post.category || '').toUpperCase();
+                const cat = (post.category || '').trim().toLowerCase();
                 let matchesCat = true;
-                if (currentCategoryFilter === 'NIOS') {
-                    matchesCat = cat.includes('NIOS');
-                } else if (currentCategoryFilter === 'DISTANCE LEARNING') {
-                    matchesCat = cat.includes('DISTANCE');
+                if (currentCategoryFilter !== 'ALL STORIES') {
+                    const filterKey = currentCategoryFilter.trim().toLowerCase();
+                    matchesCat = cat === filterKey || (filterKey === 'distance learning' && cat.includes('distance'));
                 }
 
                 const title = (post.title || '').toLowerCase();
@@ -1085,6 +1084,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let initialService = 'open_schooling';
     if (pageUrl.includes('distance-learning') || pageUrl.includes('online-degree') || pageUrl.includes('graduation-while-working') || pageUrl.includes('ugc') || pageUrl.includes('online-mba') || pageUrl.includes('online-bba') || pageUrl.includes('online-bca')) {
         initialService = 'online_distance';
+    } else if (pageUrl.includes('career-guidance') || pageUrl.includes('choosing-career') || pageUrl.includes('career-options')) {
+        initialService = 'career_counseling';
     } else if (serviceSelect && serviceSelect.value) {
         initialService = serviceSelect.value;
     }

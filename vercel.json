@@ -41,6 +41,16 @@
       "source": "/distance-learning/page/1/",
       "destination": "/distance-learning.html",
       "permanent": true
+    },
+    {
+      "source": "/career-guidance/page/1",
+      "destination": "/career-guidance.html",
+      "permanent": true
+    },
+    {
+      "source": "/career-guidance/page/1/",
+      "destination": "/career-guidance.html",
+      "permanent": true
     }
   ],
   "headers": [

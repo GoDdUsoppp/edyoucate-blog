@@ -10,6 +10,104 @@ const __dirname = path.dirname(__filename);
 const SITE_URL = 'https://blog.edyoucate.in';
 const ARTICLES_PER_PAGE = 12;
 
+function slugifyCategory(cat) {
+  return String(cat || 'guides')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'guides';
+}
+
+const CATEGORY_REGISTRY = [
+  {
+    key: 'nios',
+    label: 'NIOS',
+    hubLabel: 'NIOS Guides',
+    name: 'NIOS Open Schooling Guidance & Admissions',
+    page1Filename: 'nios.html',
+    subDirName: 'nios',
+    templateFile: 'nios.html',
+    gridPlaceholder: '<!-- INJECT:NIOS_GRID -->',
+    baseTitle: 'NIOS Open Schooling Guidance & Admissions | edYOUcate Blog',
+    baseDesc: 'Explore NIOS Class 10 and 12 admission pathways, on-demand examinations, subject planning, and credit transfer (TOC) with edYOUcate in Surat.',
+    page1HeadingHtml: '<h1>NIOS<span class="highlight-blue">.</span></h1>',
+    showEyebrow: false,
+    defaultSubtitle: 'Deep dives, curriculum updates, and real academic advice for students navigating National Institute of Open Schooling.',
+    headingAccentClass: 'highlight-blue',
+    ogImage: 'uploads/og/nios-og.jpg',
+    match: (cat) => String(cat || '').trim().toLowerCase() === 'nios',
+  },
+  {
+    key: 'distance-learning',
+    label: 'Distance Learning',
+    hubLabel: 'Distance Learning',
+    name: 'Distance & Online Degree Education Guidance',
+    page1Filename: 'distance-learning.html',
+    subDirName: 'distance-learning',
+    templateFile: 'distance-learning.html',
+    gridPlaceholder: '<!-- INJECT:DISTANCE_GRID -->',
+    baseTitle: 'Distance & Online Degree Education Guidance | edYOUcate Blog',
+    baseDesc: 'Compare UGC-DEB accredited online degrees, executive MBA courses, eligibility, fee structures, and university selection in Surat with edYOUcate.',
+    page1HeadingHtml: '<h1>Distance Learning<span class="highlight-blue">.</span></h1>',
+    showEyebrow: true,
+    defaultSubtitle: 'Explore our latest stories, insights, and ideas on distance learning without the fluff.',
+    headingAccentClass: 'highlight-blue',
+    ogImage: 'uploads/og/distance-learning-og.jpg',
+    match: (cat) => {
+      const c = String(cat || '').trim().toLowerCase();
+      return c === 'distance learning' || c === 'online & distance degrees';
+    },
+  },
+  {
+    key: 'career-guidance',
+    label: 'Career Guidance',
+    hubLabel: 'Career Guidance',
+    name: 'Career Guidance After 10th & 12th',
+    page1Filename: 'career-guidance.html',
+    subDirName: 'career-guidance',
+    templateFile: 'career-guidance.html',
+    gridPlaceholder: '<!-- INJECT:CAREER_GRID -->',
+    baseTitle: 'Career Guidance After 10th & 12th (2027 Guides) | edYOUcate Blog',
+    baseDesc: 'Explore unbiased career guidance after 10th and 12th across Science (PCM/PCB), Commerce, Arts, and diplomas in Surat and across India with edYOUcate.',
+    page1HeadingHtml: '<h1>Career Guidance<span class="highlight-blue">.</span></h1>',
+    showEyebrow: true,
+    defaultSubtitle: 'Clear 2027 career roadmaps for students after Class 10 and Class 12 across Science (PCM/PCB), Commerce, Arts, and skill-based diplomas.',
+    headingAccentClass: 'highlight-blue',
+    ogImage: 'uploads/og/career-guidance-og.jpg',
+    match: (cat) => {
+      const c = String(cat || '').trim().toLowerCase();
+      return c === 'career guidance' || c === 'career';
+    },
+  },
+];
+
+function resolveCategoryConfig(categoryName) {
+  for (const cfg of CATEGORY_REGISTRY) {
+    if (cfg.match(categoryName)) return cfg;
+  }
+  const cleanLabel = String(categoryName || 'Guides').trim() || 'Guides';
+  const slug = slugifyCategory(cleanLabel);
+  return {
+    key: slug,
+    label: cleanLabel,
+    hubLabel: cleanLabel,
+    name: `${cleanLabel} Guides & Articles`,
+    page1Filename: `${slug}.html`,
+    subDirName: slug,
+    templateFile: 'career-guidance.html',
+    gridPlaceholder: '<!-- INJECT:CAREER_GRID -->',
+    baseTitle: `${cleanLabel} Guides & Articles | edYOUcate Blog`,
+    baseDesc: `Explore educational articles and practical guides on ${cleanLabel} by edYOUcate.`,
+    page1HeadingHtml: '<h1>Career Guidance<span class="highlight-blue">.</span></h1>',
+    showEyebrow: true,
+    defaultSubtitle: `Explore practical articles and career insights in ${cleanLabel}.`,
+    headingAccentClass: 'highlight-blue',
+    ogImage: 'uploads/og/home-og.jpg',
+    isDynamic: true,
+    match: (cat) => slugifyCategory(cat) === slug,
+  };
+}
+
 function normalizeIsoDate(val, fallback = '2026-01-01') {
   if (!val) return fallback;
   if (val instanceof Date && !isNaN(val.getTime())) {
@@ -375,15 +473,39 @@ async function build() {
 
     const normalizedDate = normalizeIsoDate(data.date, '2026-01-01');
     const normalizedModifiedDate = data.modified_date ? normalizeIsoDate(data.modified_date, normalizedDate) : '';
+    const categoryCfg = resolveCategoryConfig(data.category);
+
+    // Auto-generate missing 1200x630 JPG OG image from featured image for WhatsApp/X compatibility
+    let resolvedOgImage = data.og_image;
+    const defaultOgRel = `uploads/og/${data.slug}.jpg`;
+    const targetOgRel = resolvedOgImage || defaultOgRel;
+    if (data.image && !/^https?:\/\//i.test(targetOgRel)) {
+      const targetOgAbs = path.join(__dirname, decodeURI(targetOgRel));
+      const srcImgAbs = path.join(__dirname, decodeURI(data.image));
+      if (!fs.existsSync(targetOgAbs) && fs.existsSync(srcImgAbs)) {
+        try {
+          const { default: sharp } = await import('sharp');
+          fs.mkdirSync(path.dirname(targetOgAbs), { recursive: true });
+          await sharp(srcImgAbs).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 88 }).toFile(targetOgAbs);
+          resolvedOgImage = targetOgRel;
+          console.log(`🖼️ Auto-generated OG image: ${targetOgRel}`);
+        } catch (err) {
+          console.warn(`⚠️ Could not auto-generate OG image for ${data.slug}:`, err.message);
+        }
+      }
+    }
+
     posts.push({
       ...data,
+      og_image: resolvedOgImage || data.og_image,
       date: normalizedDate,
       modified_date: normalizedModifiedDate || undefined,
+      categoryCfg,
       content,
       filename: file,
       imgMeta,
       dimAttrs,
-      dateObj: new Date(data.date || '2026-01-01')
+      dateObj: new Date(normalizedDate)
     });
   }
 
@@ -391,21 +513,33 @@ async function build() {
   posts.sort((a, b) => b.dateObj - a.dateObj);
   console.log(`📝 Processed ${posts.length} published articles.`);
 
+  // Build ordered list of active categories (known order first, plus any newly added CMS categories)
+  const activeCategoryMap = new Map();
+  for (const cfg of CATEGORY_REGISTRY) {
+    activeCategoryMap.set(cfg.key, cfg);
+  }
+  for (const p of posts) {
+    if (!activeCategoryMap.has(p.categoryCfg.key)) {
+      activeCategoryMap.set(p.categoryCfg.key, p.categoryCfg);
+    }
+  }
+  const activeCategories = Array.from(activeCategoryMap.values());
+
   // 2. Load Templates
   const articleTpl = fs.readFileSync(path.join(templatesDir, 'article.html'), 'utf-8');
   const indexTpl = fs.readFileSync(path.join(templatesDir, 'index.html'), 'utf-8');
-  const niosTpl = fs.readFileSync(path.join(templatesDir, 'nios.html'), 'utf-8');
-  const distTpl = fs.readFileSync(path.join(templatesDir, 'distance-learning.html'), 'utf-8');
   const archiveTpl = fs.readFileSync(path.join(templatesDir, 'archive.html'), 'utf-8');
 
   // Remove stale generated pagination directories before regenerating
-  for (const dir of ['archive', 'nios', 'distance-learning']) {
+  for (const dir of new Set(['archive', ...activeCategories.map(c => c.subDirName)])) {
     fs.rmSync(path.join(__dirname, dir), { recursive: true, force: true });
   }
 
   // 3. Generate Individual Blog Pages
   for (const post of posts) {
-    const renderedBody = replaceInlineFaIcons(await renderMarkdown(post.content));
+    const rawHtml = await renderMarkdown(post.content);
+    const responsiveTablesHtml = rawHtml.replace(/<table\b[\s\S]*?<\/table>/gi, '<div class="story-table-scroll">$&</div>');
+    const renderedBody = replaceInlineFaIcons(responsiveTablesHtml);
     const { html: finalBody, desktopTocHtml, mobileTocHtml } = processHeadingsAndTOC(renderedBody);
 
     const canonicalUrl = `${SITE_URL}/${post.slug}.html`;
@@ -417,7 +551,8 @@ async function build() {
     const imageAlt = post.image_alt || post.title;
     const publishedDate = post.date || '2026-10-18';
     const modifiedDate = post.modified_date || publishedDate;
-    const catSlug = post.category.toLowerCase().includes('distance') ? 'distance-learning.html' : 'nios.html';
+    const catSlug = post.categoryCfg.page1Filename;
+    const catLabel = post.categoryCfg.label;
     const catUrl = `${SITE_URL}/${catSlug}`;
 
     const ogImageMetaTags = ogImgMeta
@@ -492,7 +627,7 @@ async function build() {
             {
               "@type": "ListItem",
               "position": 2,
-              "name": post.category,
+              "name": catLabel,
               "item": catUrl
             },
             {
@@ -514,7 +649,7 @@ async function build() {
     const breadcrumbHtml = `<nav class="breadcrumb" aria-label="Breadcrumb">
                 <a href="/">Home</a>
                 <span class="breadcrumb-sep" aria-hidden="true">/</span>
-                <a href="${catSlug}">${escapeAttr(post.category)}</a>
+                <a href="${catSlug}">${escapeAttr(catLabel)}</a>
                 <span class="breadcrumb-sep" aria-hidden="true">/</span>
                 <span aria-current="page">${escapeAttr(post.title)}</span>
             </nav>`;
@@ -525,9 +660,9 @@ async function build() {
 
     const coverImageHtml = `<img src="${encodeURI(post.image)}" alt="${escapeAttr(imageAlt)}"${post.dimAttrs} fetchpriority="high">`;
 
-    // Related stories in same category
+    // Related stories strictly isolated to same category
     const relatedPosts = posts
-      .filter(p => p.slug !== post.slug && p.category === post.category)
+      .filter(p => p.slug !== post.slug && p.categoryCfg.key === post.categoryCfg.key)
       .slice(0, 2);
 
     const relatedStoriesHtml = relatedPosts.map(rel => `
@@ -678,8 +813,14 @@ ${heroSlidesHtml}
     read_time: p.read_time || '11 MIN READ'
   })));
 
+  const filterTabsHtml = [
+    '                    <button class="filter-btn active" type="button">ALL STORIES</button>',
+    ...activeCategories.map(cfg => `                    <button class="filter-btn" type="button">${escapeAttr(cfg.label)}</button>`)
+  ].join('\n');
+
   let updatedIndex = indexTpl
     .replace('<!-- INJECT:HERO_SECTION -->', heroSectionHtml)
+    .replace('<!-- INJECT:FILTER_TABS -->', filterTabsHtml)
     .replace('<!-- INJECT:FEATURED_LARGE -->', featuredLargeHtml)
     .replace('<!-- INJECT:FEATURED_LIST -->', sidePostsHtml)
     .replace('<!-- INJECT:STORIES_GRID -->', gridPostsHtml)
@@ -693,6 +834,7 @@ ${heroSlidesHtml}
 
   // Shared helper to generate paginated category pages (page 1 keeps legacy .html path; page 2+ at /<dir>/page/<n>/)
   function generatePaginatedCategory({
+    cfg = {},
     catPosts,
     templateHtml,
     gridPlaceholder,
@@ -759,9 +901,14 @@ ${heroSlidesHtml}
         .replace(gridPlaceholder, gridHtml)
         .replace('<!-- INJECT:CATEGORY_PAGINATION -->', navHtml);
 
-      if (page > 1) {
-        const breadcrumbNav = `<a href="/">Home</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <a href="/${page1Filename}">${escapeAttr(categoryLabel)}</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <span class="breadcrumb-current">Page ${page}</span>`;
-        const pagedHeading = `<h1>${escapeAttr(categoryLabel)}<span class="${headingAccentClass}">.</span> <span class="archive-page-pill">Page ${page} of ${totalPages}</span></h1>`;
+      if (page > 1 || cfg.isDynamic) {
+        const breadcrumbNav = page > 1
+          ? `<a href="/">Home</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <a href="/${page1Filename}">${escapeAttr(categoryLabel)}</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <span class="breadcrumb-current">Page ${page}</span>`
+          : `<a href="/">Home</a>\n                    <span class="breadcrumb-sep" aria-hidden="true">/</span>\n                    <span aria-current="page">${escapeAttr(categoryLabel)}</span>`;
+        const pagedHeading = page > 1
+          ? `<h1>${escapeAttr(categoryLabel)}<span class="${headingAccentClass}">.</span> <span class="archive-page-pill">Page ${page} of ${totalPages}</span></h1>`
+          : `<h1>${escapeAttr(categoryLabel)}<span class="${headingAccentClass}">.</span></h1>`;
+        const subText = page > 1 ? `Page ${page} of ${totalPages} &mdash; ${defaultSubtitle}` : defaultSubtitle;
 
         html = html
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(seoTitle)}</title>`)
@@ -775,7 +922,7 @@ ${heroSlidesHtml}
           .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, jsonLdHtml)
           .replace(/<nav class="breadcrumb" aria-label="Breadcrumb">[\s\S]*?<\/nav>/, `<nav class="breadcrumb" aria-label="Breadcrumb">\n                    ${breadcrumbNav}\n                </nav>`)
           .replace(page1HeadingHtml, pagedHeading)
-          .replace(defaultSubtitle, `Page ${page} of ${totalPages} &mdash; ${defaultSubtitle}`);
+          .replace(/<div class="header-content">([\s\S]*?)<p>[\s\S]*?<\/p>/, `<div class="header-content">$1<p>${subText}</p>`);
       }
 
       const outPath = page === 1
@@ -794,41 +941,29 @@ ${heroSlidesHtml}
     return sitemapEntries;
   }
 
-  // 5. Update NIOS Category Pages (paginated at 12 per page)
-  const niosPosts = posts.filter(p => p.category.toLowerCase() === 'nios');
-  const niosSitemapEntries = generatePaginatedCategory({
-    catPosts: niosPosts,
-    templateHtml: niosTpl,
-    gridPlaceholder: '<!-- INJECT:NIOS_GRID -->',
-    categoryName: 'NIOS Open Schooling Guidance & Admissions',
-    categoryLabel: 'NIOS',
-    page1Filename: 'nios.html',
-    subDirName: 'nios',
-    baseTitle: 'NIOS Open Schooling Guidance & Admissions | edYOUcate Blog',
-    baseDesc: 'Explore NIOS Class 10 and 12 admission pathways, on-demand examinations, subject planning, and credit transfer (TOC) with edYOUcate in Surat.',
-    page1HeadingHtml: '<h1>NIOS<span class="highlight-blue">.</span></h1>',
-    showEyebrow: false,
-    defaultSubtitle: 'Deep dives, curriculum updates, and real academic advice for students navigating National Institute of Open Schooling.',
-    headingAccentClass: 'highlight-blue',
-  });
-
-  // 6. Update Distance Learning Category Pages (paginated at 12 per page)
-  const distPosts = posts.filter(p => p.category.toLowerCase().includes('distance'));
-  const distSitemapEntries = generatePaginatedCategory({
-    catPosts: distPosts,
-    templateHtml: distTpl,
-    gridPlaceholder: '<!-- INJECT:DISTANCE_GRID -->',
-    categoryName: 'Distance & Online Degree Education Guidance',
-    categoryLabel: 'Distance Learning',
-    page1Filename: 'distance-learning.html',
-    subDirName: 'distance-learning',
-    baseTitle: 'Distance & Online Degree Education Guidance | edYOUcate Blog',
-    baseDesc: 'Compare UGC-DEB accredited online degrees, executive MBA courses, eligibility, fee structures, and university selection in Surat with edYOUcate.',
-    page1HeadingHtml: '<h1>Distance Learning<span class="highlight-blue">.</span></h1>',
-    showEyebrow: true,
-    defaultSubtitle: 'Explore our latest stories, insights, and ideas on distance learning without the fluff.',
-    headingAccentClass: 'highlight-blue',
-  });
+  // 5 & 6. Generate Strictly Isolated Paginated Category Pages for all active categories
+  const categorySitemapEntries = [];
+  for (const cfg of activeCategories) {
+    const catPosts = posts.filter(p => p.categoryCfg.key === cfg.key);
+    const tplHtml = fs.readFileSync(path.join(templatesDir, cfg.templateFile), 'utf-8');
+    const entries = generatePaginatedCategory({
+      cfg,
+      catPosts,
+      templateHtml: tplHtml,
+      gridPlaceholder: cfg.gridPlaceholder,
+      categoryName: cfg.name,
+      categoryLabel: cfg.label,
+      page1Filename: cfg.page1Filename,
+      subDirName: cfg.subDirName,
+      baseTitle: cfg.baseTitle,
+      baseDesc: cfg.baseDesc,
+      page1HeadingHtml: cfg.page1HeadingHtml,
+      showEyebrow: cfg.showEyebrow,
+      defaultSubtitle: cfg.defaultSubtitle,
+      headingAccentClass: cfg.headingAccentClass,
+    });
+    categorySitemapEntries.push(...entries);
+  }
 
   // 7. Generate Crawlable Archive Pages (/archive/ and /archive/page/2/ ...)
   const totalArchivePages = Math.max(1, Math.ceil(posts.length / ARTICLES_PER_PAGE));
@@ -887,6 +1022,10 @@ ${heroSlidesHtml}
 
     const gridHtml = slice.map((post, idx) => renderCatCard(post, idx, { showEyebrow: true, showDate: true })).join('\n');
 
+    const archiveTopicPillsHtml = activeCategories
+      .map(cfg => `                        <a href="/${cfg.page1Filename}" class="archive-topic-pill">${escapeAttr(cfg.hubLabel)}</a>`)
+      .join('\n');
+
     const archiveHtml = archiveTpl
       .replace(/{{SEO_TITLE}}/g, escapeAttr(seoTitle))
       .replace(/{{SEO_DESCRIPTION}}/g, escapeAttr(seoDesc))
@@ -894,6 +1033,7 @@ ${heroSlidesHtml}
       .replace('{{PREV_NEXT_LINKS}}', headLinks)
       .replace('{{JSON_LD}}', jsonLdHtml)
       .replace('{{BREADCRUMB}}', breadcrumbHtml)
+      .replace('<!-- INJECT:ARCHIVE_TOPIC_PILLS -->', archiveTopicPillsHtml)
       .replace('{{ARCHIVE_HEADING}}', archiveHeading)
       .replace('{{ARCHIVE_SUBTITLE}}', archiveSubtitle)
       .replace('{{ARCHIVE_SUMMARY}}', archiveSummary)
@@ -918,8 +1058,7 @@ ${heroSlidesHtml}
   const sitemapEntries = [
     { loc: `${SITE_URL}/`, lastmod: latestHomeMod },
     ...archiveSitemapEntries,
-    ...niosSitemapEntries,
-    ...distSitemapEntries,
+    ...categorySitemapEntries,
     { loc: `${SITE_URL}/faqs.html`, lastmod: '2026-12-26' },
     { loc: `${SITE_URL}/privacy-policy.html`, lastmod: '2026-12-26' },
     ...posts.map(p => ({
