@@ -5,7 +5,8 @@
   "main": "build.js",
   "type": "module",
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "indexnow": "node submit-indexnow.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
