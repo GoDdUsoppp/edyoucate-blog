@@ -5,7 +5,7 @@ description: "Learn what NIOS Transfer of Credit means, which records to review,
 image: "uploads/nios-transfer-of-credit-student-guide.webp"
 og_image: "uploads/og/nios-transfer-of-credit-student-guide.jpg"
 image_alt: "NIOS Transfer of Credit (TOC): A Practical Guide for Students"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-16"
 category: "NIOS"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "Transfer of Credit"
   - "NIOS TOC"
   - "Admission Guidance"
+topic_cluster: "NIOS Exams, ODE, TOC & TMA"
 ---
 
 ## What does Transfer of Credit mean?

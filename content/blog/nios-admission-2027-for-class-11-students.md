@@ -5,7 +5,7 @@ description: "Can Class 11 students join NIOS in 2027? Learn about Class 12 admi
 image: "NIOS Photos/nios-admission-2027-for-class-11-students.webp"
 og_image: "uploads/og/nios-admission-2027-for-class-11-students.jpg"
 image_alt: "NIOS Senior Secondary admission guidance for Class 11 students in Surat"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-04"
 category: "NIOS"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "NIOS Class 12 Admission"
   - "Class 11 to NIOS"
   - "NIOS Open Schooling"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 Are you currently studying in Class 11 and considering a more flexible way to complete your school education? The National Institute of Open Schooling (NIOS) offers an alternative pathway for eligible students who want to pursue Senior Secondary education through open schooling. Students who have passed Class 10 from a recognised board may apply if they meet applicable requirements. This option may help learners preparing for competitive examinations or seeking a flexible schedule. However, students and parents must understand admission, subject requirements and examination rules before changing boards.

@@ -5,7 +5,7 @@ description: "A practical checklist for checking online and distance degree reco
 image: "NIOS Photos/verify-ugc-deb-recognition-online-degree.webp"
 og_image: "uploads/og/verify-ugc-deb-recognition-online-degree.jpg"
 image_alt: "How to Verify UGC-DEB Recognition Before Online or Distance Degree Admission"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-18"
 category: "Distance Learning"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "UGC DEB"
   - "Degree Recognition"
   - "Online University"
+topic_cluster: "UGC-DEB Recognition & Costs"
 ---
 
 ## Why recognition checks should come first

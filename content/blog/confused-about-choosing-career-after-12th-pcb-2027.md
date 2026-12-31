@@ -5,7 +5,7 @@ description: "Confused about choosing a career after 12th PCB in 2027? Explore M
 image: "uploads/confused-about-choosing-career-after-12th-pcb-2027.webp"
 og_image: "uploads/og/confused-about-choosing-career-after-12th-pcb-2027.jpg"
 image_alt: "Career Options After 12th PCB - Beyond MBBS - Career Guide 2027"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-27"
 category: "Career Guidance"
 featured: true
@@ -19,6 +19,7 @@ tags:
   - "Education Consultant Near me"
   - "Career guidance and counselling"
   - "PCB career options"
+topic_cluster: "Career Guidance After 10th & 12th"
 ---
 
 For most students who choose Physics, Chemistry, and Biology (PCB) in Class 11 and 12, the dream begins with becoming a doctor. However, when lakhs of students compete for limited government MBBS seats through NEET, many hardworking Biology students feel stressed, stuck, or worried about taking repeated drop years.

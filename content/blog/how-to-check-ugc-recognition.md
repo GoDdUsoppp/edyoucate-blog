@@ -5,7 +5,7 @@ description: "Learn how to verify UGC-DEB recognition for an online degree: chec
 image: "NIOS Photos/how to check ugc recognition for online degrees.webp"
 og_image: "uploads/og/how-to-check-ugc-recognition.jpg"
 image_alt: "How to Check UGC Recognition for Online Degrees"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-10-16"
 category: "Distance Learning"
 featured: false
@@ -16,6 +16,7 @@ seo_description: "Learn how to verify UGC-DEB recognition for an online degree: 
 tags:
   - Distance Learning
   - Education
+topic_cluster: "UGC-DEB Recognition & Costs"
 ---
 
 ## Why Recognition Verification Matters

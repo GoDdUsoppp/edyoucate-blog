@@ -5,7 +5,7 @@ description: "A simple parent checklist for NIOS Class 10 admission in Surat, co
 image: "NIOS Photos/nios-class-10-surat-parents-checklist.webp"
 og_image: "uploads/og/nios-class-10-surat-parents-checklist.jpg"
 image_alt: "NIOS Class 10 Admission in Surat: What Parents Should Check First"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-20"
 category: "NIOS"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "NIOS Class 10"
   - "Surat Admissions"
   - "Parent Guide"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 ## Start with the child, not the admission form

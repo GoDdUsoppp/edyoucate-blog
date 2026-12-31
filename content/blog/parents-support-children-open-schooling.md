@@ -5,7 +5,7 @@ description: "Open School Education Centre in Surat — Help your child build a 
 image: "uploads/parents-support-children-open-schooling.webp"
 og_image: "uploads/og/parents-support-children-open-schooling.jpg"
 image_alt: "Parent Guide to Open Schooling for students and parents in Surat"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-09"
 category: "NIOS"
 featured: false
@@ -20,6 +20,7 @@ tags:
   - "parent support in NIOS"
   - "open schooling study routine"
   - "NIOS learner support"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 Parents can support flexible schooling by building a routine without completing the learner's work. If you are looking for an [Open School Education Centre in Surat](open-school-admission-surat-parents-guide.html), this guide explains the practical checks to make before your next education decision.

@@ -5,7 +5,7 @@ description: "Online Degree Courses in Surat — Estimate weekly study hours, as
 image: "uploads/online-degree-study-time.webp"
 og_image: "uploads/og/online-degree-study-time.jpg"
 image_alt: "Online Degree Study Time for learners in Surat and Kamrej"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-10"
 category: "Distance Learning"
 featured: false
@@ -20,6 +20,7 @@ tags:
   - "online degree duration"
   - "weekly study hours"
   - "flexible learning"
+topic_cluster: "Online & Distance Degree Admissions"
 ---
 
 A flexible degree still requires time for classes, assignments and assessments. If you are looking for [Online Degree Courses in Surat](online-degree-courses-in-surat.html), this guide explains the practical checks to make before your next education decision.

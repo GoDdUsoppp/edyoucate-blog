@@ -5,7 +5,7 @@ description: "Compare online BBA and BCom degrees by curriculum, learning style,
 image: "uploads/online-bba-vs-online-bcom-guide.webp"
 og_image: "uploads/og/online-bba-vs-online-bcom-guide.jpg"
 image_alt: "Online BBA vs Online BCom: Which Degree Fits Your Career Goals?"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-17"
 category: "Distance Learning"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "Online BBA"
   - "Online BCom"
   - "UGC DEB"
+topic_cluster: "Online & Distance Degree Admissions"
 ---
 
 ## Two popular degrees, two different academic emphases

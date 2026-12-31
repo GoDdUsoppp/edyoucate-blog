@@ -5,7 +5,7 @@ description: "Looking for an NIOS admission consultant in Surat? Learn how to co
 image: "NIOS Photos/choose-nios-admission-consultant-surat.webp"
 og_image: "uploads/og/choose-nios-admission-consultant-surat.jpg"
 image_alt: "How to Choose an NIOS Admission Consultant in Surat"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-21"
 category: "NIOS"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "Admission Consultant"
   - "Surat Counselling"
   - "Student Guidance"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 ## What a good consultant should help you understand

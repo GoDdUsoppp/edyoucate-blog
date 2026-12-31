@@ -5,7 +5,7 @@ description: "Distance Education in Surat — Compare tuition, examination charg
 image: "uploads/compare-online-degree-total-cost.webp"
 og_image: "uploads/og/compare-online-degree-total-cost.jpg"
 image_alt: "Compare Online Degree Total Cost for learners in Surat and Kamrej"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-13"
 category: "Distance Learning"
 featured: false
@@ -20,6 +20,7 @@ tags:
   - "online degree fees"
   - "distance education total fees"
   - "university fee comparison"
+topic_cluster: "UGC-DEB Recognition & Costs"
 ---
 
 Compare the full cost of a degree rather than its advertised first instalment. If you are looking for [Distance Education in Surat](distance-education-in-surat.html), this guide explains the practical checks to make before your next education decision.

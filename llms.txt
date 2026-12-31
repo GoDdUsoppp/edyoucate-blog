@@ -1,39 +1,50 @@
-# The edYOUcate Blog
+# edYOUcate Blog
 
-> Curated educational guides, open schooling pathways, and distance learning insights for students and parents in Surat, Gujarat, and across India.
+> Independent educational guides on NIOS Open Schooling, UGC-DEB recognised online & distance degrees, and career guidance after Class 10 and Class 12 by edYOUcate — A Great Place For Education (Surat & Kamrej, Gujarat, India).
 
-The edYOUcate Blog (https://blog.edyoucate.in) is the official educational publication of **edYOUcate – A Great Place For Education**, a premier education consultancy based in Surat, Gujarat. We provide transparent, verified guidance on NIOS open schooling, on-demand examinations, UGC-DEB accredited online degrees, and higher education admissions.
+**Important Disclosure**: edYOUcate is an independent education consultancy. It is not an official NIOS government study centre, examination board, or degree-awarding university. Official admissions, examinations, approvals, and certificates are governed strictly by NIOS and the respective UGC-DEB recognised universities.
 
-## Core Topics & Services
+- **Editorial Authorship**: The edYOUcate Editorial Team
+- **Academic Verification**: edYOUcate Academic Counselling Desk
+- **Editorial Standards & Corrections**: https://blog.edyoucate.in/privacy-policy.html#editorial
 
-- **NIOS Class 10 & 12 Guidance**: Admission procedures, eligibility, stream selection (Stream 1, Stream 2, Stream 3, Stream 4), TMA (Tutor Marked Assignments), and practical exams.
-- **On-Demand Examination (ODE)**: Fast-track board examination support for failed students or improvement candidates without waiting for annual exam cycles.
-- **Credit Transfer (TOC)**: Transfer of credit from failed state or central boards (CBSE, GSEB, ICSE) into the NIOS curriculum.
-- **Online & Distance Degrees**: UGC-DEB approved Bachelor's (BBA, BCA, B.Com, BA) and Master's (MBA, MCA, M.Com, MA) programs for working professionals and adult learners.
-- **Engineering & Medical Admission**: Counseling for JEE, NEET, GUJCET, institutional quotas, and top universities.
-- **Career Counseling & DMIT**: Personalized student roadmaps, stream selection, and dermatoglyphics brain mapping.
+## Connected edYOUcate Properties
 
-## Key Articles & Guides
+- **NIOS Open Schooling Services**: https://www.edyoucate.in/
+  - [NIOS Class 10 Admission](https://www.edyoucate.in/nios-class-10-admission/)
+  - [NIOS Class 12 Admission](https://www.edyoucate.in/nios-class-12-admission/)
+  - [NIOS On-Demand Exam (ODE) & TOC](https://www.edyoucate.in/nios-on-demand-exam/)
+  - [NIOS TMA & Practical Support](https://www.edyoucate.in/nios-student-support/)
+- **Online & Distance Degree Counselling**: https://online.edyoucate.in/
+  - [Undergraduate (UG) Programmes](https://online.edyoucate.in/ug-programmes/) (BBA, BCA, B.Com, BA)
+  - [Postgraduate (PG) Programmes](https://online.edyoucate.in/pg-programmes/) (MBA, MCA, M.Com, MA)
+- **Education & Career Guidance Blog**: https://blog.edyoucate.in/ (43 published guides)
 
-- [NIOS Admission in Surat: A Simple Guide](https://blog.edyoucate.in/nios-admission-surat-guide.html): Step-by-step roadmap for Class 10 and 12 open schooling admissions, documentation checklist, and local support in Surat.
-- [Failed Class 10? How to Continue Your Education Through NIOS](https://blog.edyoucate.in/nios-class-10-after-failure.html): A supportive, practical guide on how students who failed Class 10 board exams can recover their academic year through NIOS Stream 2 and TOC.
-- [NIOS Class 12 Admission Guide](https://blog.edyoucate.in/nios-class-12-admission-guide.html): Everything about Senior Secondary open school admission, subject combinations (Science, Commerce, Arts), and college eligibility.
-- [NIOS Open School Admission Explained](https://blog.edyoucate.in/nios-open-school-admission.html): Comprehensive explanation of the National Institute of Open Schooling, government recognition, equivalence to CBSE/state boards, and flexibility.
-- [Distance Education in Surat: A Student's Guide](https://blog.edyoucate.in/distance-education-in-surat.html): How to evaluate distance and open learning institutions in South Gujarat, eligibility, fee structures, and learning support.
-- [Online Degree Courses in Surat: How to Choose](https://blog.edyoucate.in/online-degree-courses-in-surat.html): Critical criteria for picking accredited online bachelor's and master's programs with exam center flexibility.
-- [Online MBA Admission Guide](https://blog.edyoucate.in/online-mba-admission-guide.html): AICTE and UGC approvals, specialisations, executive MBA options for working executives, and fee ranges.
-- [How to Check UGC-DEB Recognition for Online Degrees](https://blog.edyoucate.in/how-to-check-ugc-recognition.html): Practical tutorial for verifying whether a university and specific distance program are legally approved by the Distance Education Bureau (DEB).
+## Primary Hubs & Archives
 
-## Category Archives
+- [All Articles Archive](https://blog.edyoucate.in/archive/): Chronological paginated index of all 43 published guides.
+- [NIOS Guides](https://blog.edyoucate.in/nios.html): Explore NIOS Class 10 and 12 admission pathways, on-demand examinations, subject planning, and credit transfer (TOC) with edYOUcate in Surat.
+- [Distance Learning](https://blog.edyoucate.in/distance-learning.html): Compare UGC-DEB accredited online degrees, executive MBA courses, eligibility, fee structures, and university selection in Surat with edYOUcate.
+- [Career Guidance](https://blog.edyoucate.in/career-guidance.html): Explore unbiased career guidance after 10th and 12th across Science (PCM/PCB), Commerce, Arts, and diplomas in Surat and across India with edYOUcate.
+- [120-Question FAQ Knowledge Base](https://blog.edyoucate.in/faqs.html): Centralized Q&A hub covering NIOS admissions, ODE, TOC, TMA, UGC-DEB recognition, and career pathways.
 
-- [NIOS Open Schooling](https://blog.edyoucate.in/nios.html): Complete category hub for all NIOS board guides, schedules, and admission resources.
-- [Distance & Online Learning](https://blog.edyoucate.in/distance-learning.html): Complete category hub for degree programs, university accreditation, and executive learning.
-- [120-Question FAQ Knowledge Base](https://blog.edyoucate.in/faqs.html): Searchable central FAQ hub for NIOS, ODE, TMA, UGC-DEB online degrees, and career guidance.
-- [Privacy Policy, Terms & Editorial Standards](https://blog.edyoucate.in/privacy-policy.html): Privacy controls, independent consultancy disclosure, and editorial correction policy.
+## Featured & Recent Guides
 
-## Contact & Consultation
+- [How Parents Can Support Children in Open Schooling](https://blog.edyoucate.in/parents-support-children-open-schooling.html): Open School Education Centre in Surat — Help your child build a study routine, use NIOS resources and manage academic deadlines.
+- [How to Track Your NIOS Admission Application — NIOS Admission in Surat](https://blog.edyoucate.in/track-nios-admission-application.html): NIOS Admission in Surat — Track your NIOS application, resolve queries and check enrolment details after confirmation.
+- [What to Do When Your NIOS Admission Documents Do Not Match — NIOS Admission Guidance in Surat](https://blog.edyoucate.in/nios-admission-document-mismatch.html): NIOS Admission Guidance in Surat — Identify document mismatches, respond to NIOS queries and track authorised corrections.
+- [How to Prepare for Your First NIOS Counselling Session — NIOS Counselling in Surat](https://blog.edyoucate.in/first-nios-counselling-session.html): NIOS Counselling in Surat — Prepare for your first NIOS counselling meeting with academic records, subject questions and a clear plan.
+- [How to Compare the Total Cost of Online Degree Courses — Distance Education in Surat](https://blog.edyoucate.in/compare-online-degree-total-cost.html): Distance Education in Surat — Compare tuition, examination charges, technology costs and refund terms before enrolling.
+- [What to Ask a Distance Education Consultant Before Enrolling — Distance Education Consultant in Surat](https://blog.edyoucate.in/distance-education-consultant-checklist.html): Distance Education Consultant in Surat — Ask the right questions about university recognition, admission, assessments and total fees.
+- [Can You Complete Graduation While Working in Surat? — Online Graduation Courses in Surat](https://blog.edyoucate.in/graduation-while-working-surat.html): Online Graduation Courses in Surat — Compare graduation options, eligibility and study schedules while remaining employed.
+- [How Much Time Do You Need for an Online Degree? — Online Degree Courses in Surat](https://blog.edyoucate.in/online-degree-study-time.html): Online Degree Courses in Surat — Estimate weekly study hours, assignment workload and examination commitments before enrolling.
+- [Confused About Choosing a Career After 10th? Here’s How to Choose the Right Path in 2027](https://blog.edyoucate.in/confused-about-choosing-career-after-10th-2027.html): Confused about choosing a career after 10th in 2027? Get clear career guidance after 10th on Science, Commerce, Arts & Diploma from edYOUcate Surat.
+- [Confused About Choosing a Career After 12th Arts? Here’s How to Choose the Right Path in 2027](https://blog.edyoucate.in/confused-about-choosing-career-after-12th-arts-2027.html): Confused about choosing a career after 12th Arts in 2027? Explore high-paying courses in Law, Design, Psychology & Management with edYOUcate Surat.
+- [Confused About Choosing a Career After 12th Commerce? Here’s How to Choose the Right Path in 2027](https://blog.edyoucate.in/confused-about-choosing-career-after-12th-commerce-2027.html): Confused about choosing a career after 12th Commerce in 2027? Explore CA, CS, FinTech, BBA & global finance courses with edYOUcate Surat & Kamrej.
+- [Confused About Choosing a Career After 12th PCB? Here’s How to Choose the Right Path in 2027](https://blog.edyoucate.in/confused-about-choosing-career-after-12th-pcb-2027.html): Confused about choosing a career after 12th PCB in 2027? Explore MBBS, BAMS, Pharmacy, Physiotherapy & high-salary courses without NEET at edYOUcate.
 
-- **Website**: https://www.edyoucate.in/
-- **Blog**: https://blog.edyoucate.in
-- **Location**: Surat, Gujarat, India
-- **Consultation WhatsApp**: Direct counseling available via website consultation form for personalized academic planning.
+## Offices & Contact
+
+- **Surat Head Office**: C-1 Purnima Society, Near Kotak House, Ghod Dod Road, Surat - 395007 (+91 8866230077)
+- **Kamrej Branch Office**: 441, 4th Floor Kashi Plaza, Kamrej Char Rasta, Kamrej, Surat - 394180 (+91 8866230088)
+- **Email**: info@edyoucate.in

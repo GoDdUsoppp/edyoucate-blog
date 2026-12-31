@@ -119,6 +119,321 @@ function normalizeIsoDate(val, fallback = '2026-01-01') {
   return !isNaN(parsed.getTime()) ? parsed.toISOString().split('T')[0] : fallback;
 }
 
+const DEFAULT_AUTHOR = 'The edYOUcate Editorial Team';
+const DEFAULT_REVIEWER = 'edYOUcate Academic Counselling Desk';
+
+const OFFICIAL_DOMAIN_LABELS = {
+  'sdmis.nios.ac.in': 'NIOS Student Portal (SDMIS)',
+  'nios.ac.in': 'National Institute of Open Schooling (NIOS) Official Portal',
+  'deb.ugc.ac.in': 'UGC Distance Education Bureau (UGC-DEB) Portal',
+  'ugc.gov.in': 'University Grants Commission (UGC)',
+  'ncert.nic.in': 'NCERT Official Portal',
+  'nta.ac.in': 'National Testing Agency (NTA)',
+  'cuet.nta.nic.in': 'CUET (NTA) Official Portal',
+  'aicte-india.org': 'All India Council for Technical Education (AICTE)',
+  'education.gov.in': 'Ministry of Education, Government of India',
+  'icai.org': 'Institute of Chartered Accountants of India (ICAI)',
+  'icsi.edu': 'Institute of Company Secretaries of India (ICSI)',
+  'consortiumofnlus.ac.in': 'Consortium of National Law Universities',
+};
+
+function inferTopicCluster(post) {
+  if (post.topic_cluster) return String(post.topic_cluster).trim();
+  const cat = String(post.category || '').toLowerCase();
+  const slug = String(post.slug || '').toLowerCase();
+  if (cat === 'career guidance' || slug.startsWith('career-')) {
+    return 'Career Guidance After 10th & 12th';
+  }
+  if (cat === 'nios') {
+    if (/(on-demand|ode|toc|transfer-of-credit|tma|practical|exam-registration|public-exam)/.test(slug)) {
+      return 'NIOS Exams, ODE, TOC & TMA';
+    }
+    return 'NIOS Admissions & Eligibility';
+  }
+  if (/(ugc|recognition|cost|consultant)/.test(slug)) {
+    return 'UGC-DEB Recognition & Costs';
+  }
+  return 'Online & Distance Degree Admissions';
+}
+
+function getOfficialDomainLabel(url) {
+  try {
+    const hostname = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+    for (const [domain, label] of Object.entries(OFFICIAL_DOMAIN_LABELS)) {
+      if (hostname === domain || hostname.endsWith('.' + domain)) {
+        return label;
+      }
+    }
+    return hostname;
+  } catch (e) {
+    return '';
+  }
+}
+
+function resolveOfficialReferences(post, bodyHtml) {
+  const seen = new Set();
+  const refs = [];
+
+  const addRef = (url, label) => {
+    if (!url || !/^https:\/\//i.test(url)) return;
+    const cleanUrl = url.replace(/#.*$/, '');
+    if (seen.has(cleanUrl)) return;
+    seen.add(cleanUrl);
+    refs.push({ url: cleanUrl, label: label || getOfficialDomainLabel(cleanUrl) || cleanUrl });
+  };
+
+  if (Array.isArray(post.references)) {
+    for (const item of post.references) {
+      if (item && typeof item === 'object' && item.url) {
+        addRef(String(item.url).trim(), item.label ? String(item.label).trim() : '');
+      } else if (typeof item === 'string') {
+        addRef(item.trim(), '');
+      }
+    }
+  }
+
+  const matches = bodyHtml.matchAll(/href="(https:\/\/[^"]+)"/gi);
+  for (const m of matches) {
+    const u = m[1];
+    try {
+      const host = new URL(u).hostname.replace(/^www\./, '').toLowerCase();
+      if (Object.keys(OFFICIAL_DOMAIN_LABELS).some(d => host === d || host.endsWith('.' + d))) {
+        addRef(u, '');
+      }
+    } catch (e) {
+      // Ignore malformed href
+    }
+  }
+
+  if (refs.length === 0) {
+    const catKey = post.categoryCfg?.key;
+    if (catKey === 'nios') {
+      addRef('https://www.nios.ac.in/', OFFICIAL_DOMAIN_LABELS['nios.ac.in']);
+      addRef('https://sdmis.nios.ac.in/', OFFICIAL_DOMAIN_LABELS['sdmis.nios.ac.in']);
+    } else if (catKey === 'distance-learning') {
+      addRef('https://deb.ugc.ac.in/', OFFICIAL_DOMAIN_LABELS['deb.ugc.ac.in']);
+      addRef('https://www.ugc.gov.in/', OFFICIAL_DOMAIN_LABELS['ugc.gov.in']);
+    } else {
+      addRef('https://www.ugc.gov.in/', OFFICIAL_DOMAIN_LABELS['ugc.gov.in']);
+      addRef('https://www.nta.ac.in/', OFFICIAL_DOMAIN_LABELS['nta.ac.in']);
+      addRef('https://ncert.nic.in/', OFFICIAL_DOMAIN_LABELS['ncert.nic.in']);
+    }
+  }
+
+  return refs.slice(0, 5);
+}
+
+function resolveServiceBridge(post) {
+  const slug = String(post.slug || '').toLowerCase();
+  const catKey = post.categoryCfg?.key;
+
+  if (post.service_url && /^https?:\/\//i.test(post.service_url)) {
+    return {
+      eyebrow: 'RELATED SERVICE PAGE',
+      title: 'Explore Structured Admission & Counselling Support',
+      description: 'Compare eligibility, documents, and timelines on our dedicated guidance page, or review verified answers before applying.',
+      primaryUrl: post.service_url,
+      primaryLabel: 'View Matching Service Guide',
+      secondaryUrl: '/faqs.html',
+      secondaryLabel: 'Browse 120 FAQs',
+    };
+  }
+
+  if (catKey === 'nios') {
+    if (/(on-demand|ode|transfer-of-credit|toc|public-exam-vs-on-demand)/.test(slug)) {
+      return {
+        eyebrow: 'NIOS ON-DEMAND & CREDIT TRANSFER PATHWAY',
+        title: 'Planning NIOS On-Demand Exams (ODE) or Transfer of Credit (TOC)?',
+        description: 'Visit our dedicated NIOS ODE & TOC service page for eligibility frameworks, subject rules, and in-person guidance in Surat and Kamrej.',
+        primaryUrl: 'https://www.edyoucate.in/nios-on-demand-exam/',
+        primaryLabel: 'Explore NIOS ODE & TOC Support',
+        secondaryUrl: '/faqs.html',
+        secondaryLabel: 'Search NIOS FAQs',
+      };
+    }
+    if (/(tma|practical|track|document|subject-selection)/.test(slug)) {
+      return {
+        eyebrow: 'NIOS STUDENT & EXAMINATION SUPPORT',
+        title: 'Need Help With TMA Deadlines, Practicals, or Document Verification?',
+        description: 'Review our NIOS Student Support guide covering Tutor Marked Assignments, practical hall tickets, and document checklist verification.',
+        primaryUrl: 'https://www.edyoucate.in/nios-student-support/',
+        primaryLabel: 'Explore NIOS Student Support',
+        secondaryUrl: '/faqs.html',
+        secondaryLabel: 'Search NIOS FAQs',
+      };
+    }
+    if (/class-10/.test(slug)) {
+      return {
+        eyebrow: 'NIOS CLASS 10 PATHWAY',
+        title: 'Looking for NIOS Class 10 Secondary Admission Guidance?',
+        description: 'Check Class 10 eligibility rules, required documents, and transparent official fee details on our NIOS Class 10 page.',
+        primaryUrl: 'https://www.edyoucate.in/nios-class-10-admission/',
+        primaryLabel: 'NIOS Class 10 Admission Guide',
+        secondaryUrl: '/faqs.html',
+        secondaryLabel: 'Search NIOS FAQs',
+      };
+    }
+    if (/class-12|class-11/.test(slug)) {
+      return {
+        eyebrow: 'NIOS CLASS 12 PATHWAY',
+        title: 'Looking for NIOS Class 12 Senior Secondary Admission Guidance?',
+        description: 'Review the 2-year gap requirement, stream combinations, and Senior Secondary admission checklist on www.edyoucate.in.',
+        primaryUrl: 'https://www.edyoucate.in/nios-class-12-admission/',
+        primaryLabel: 'NIOS Class 12 Admission Guide',
+        secondaryUrl: '/faqs.html',
+        secondaryLabel: 'Search NIOS FAQs',
+      };
+    }
+    return {
+      eyebrow: 'NIOS ADMISSION GUIDANCE IN SURAT & KAMREJ',
+      title: 'Explore Complete NIOS Class 10 & 12 Counselling Services',
+      description: 'Compare NIOS admission cycles, required documents, and independent counselling offices at Ghod Dod Road and Kamrej.',
+      primaryUrl: 'https://www.edyoucate.in/',
+      primaryLabel: 'Visit edYOUcate NIOS Hub',
+      secondaryUrl: '/nios.html',
+      secondaryLabel: 'All NIOS Guides',
+    };
+  }
+
+  if (catKey === 'distance-learning') {
+    if (/mba/.test(slug)) {
+      return {
+        eyebrow: 'UGC-DEB ONLINE & ODL MBA GUIDANCE',
+        title: 'Comparing UGC-DEB Approved Online or Distance MBA Programmes?',
+        description: 'Review MBA eligibility frameworks, duration, exam formats, and official UGC-DEB verification steps on online.edyoucate.in.',
+        primaryUrl: 'https://online.edyoucate.in/online-mba/',
+        primaryLabel: 'Explore Online MBA Guidance',
+        secondaryUrl: '/faqs.html',
+        secondaryLabel: 'Degree FAQs',
+      };
+    }
+    if (/bca/.test(slug)) {
+      return {
+        eyebrow: 'UGC-DEB ONLINE BCA GUIDANCE',
+        title: 'Exploring Online BCA Admission Requirements and Exam Formats?',
+        description: 'View eligibility checks, programme duration, and official UGC-DEB verification steps for Online BCA on online.edyoucate.in.',
+        primaryUrl: 'https://online.edyoucate.in/online-bca/',
+        primaryLabel: 'Explore Online BCA Guidance',
+        secondaryUrl: '/faqs.html',
+        secondaryLabel: 'Degree FAQs',
+      };
+    }
+    if (/bba/.test(slug)) {
+      return {
+        eyebrow: 'UGC-DEB UNDERGRADUATE MANAGEMENT & COMMERCE',
+        title: 'Comparing Online BBA and Online B.Com Pathways?',
+        description: 'Check eligibility criteria, fee comparisons, and university recognition verification on online.edyoucate.in.',
+        primaryUrl: 'https://online.edyoucate.in/online-bba/',
+        primaryLabel: 'Explore Online BBA Guidance',
+        secondaryUrl: 'https://online.edyoucate.in/online-bcom/',
+        secondaryLabel: 'Compare Online B.Com',
+      };
+    }
+    if (/career-guidance-after-class-10/.test(slug)) {
+      return {
+        eyebrow: 'POST-CLASS 10 ACADEMIC & CAREER PATHWAYS',
+        title: 'Need Structured Post-10th Stream or NIOS Open Schooling Clarity?',
+        description: 'Explore 2027 career guides or speak with our independent counsellors in Surat and Kamrej.',
+        primaryUrl: 'https://blog.edyoucate.in/career-guidance.html',
+        primaryLabel: 'Explore Career Guidance Hub',
+        secondaryUrl: 'https://www.edyoucate.in/',
+        secondaryLabel: 'NIOS Open Schooling',
+      };
+    }
+    if (/career-options-after-class-12|graduation-while-working/.test(slug)) {
+      return {
+        eyebrow: 'UNDERGRADUATE ONLINE & ODL PATHWAYS',
+        title: 'Exploring Flexible UG Degree Options (BBA, BCA, B.Com, BA)?',
+        description: 'Compare recognised online and ODL undergraduate programmes tailored for students and working professionals.',
+        primaryUrl: 'https://online.edyoucate.in/ug-programmes/',
+        primaryLabel: 'Explore Online UG Programmes',
+        secondaryUrl: '/career-guidance.html',
+        secondaryLabel: 'Career Guidance Hub',
+      };
+    }
+    return {
+      eyebrow: 'UGC-DEB ONLINE & DISTANCE EDUCATION HUB',
+      title: 'Compare Recognised Online & ODL Degree Programmes',
+      description: 'Explore UGC-DEB verification steps, Online vs ODL comparisons, and transparent fee disclosures for UG & PG degrees.',
+      primaryUrl: 'https://online.edyoucate.in/',
+      primaryLabel: 'Visit online.edyoucate.in',
+      secondaryUrl: '/faqs.html',
+      secondaryLabel: 'Browse 120 FAQs',
+    };
+  }
+
+  // Career Guidance
+  if (/after-10th/.test(slug)) {
+    return {
+      eyebrow: 'CAREER & STREAM COUNSELLING IN SURAT',
+      title: 'Planning Your Next Step After Class 10?',
+      description: 'Need help deciding between regular Class 11 streams or flexible NIOS Senior Secondary schooling? Book an independent counselling session.',
+      primaryUrl: 'https://www.edyoucate.in/contact/surat/',
+      primaryLabel: 'Visit Surat Counselling Centre',
+      secondaryUrl: '/nios.html',
+      secondaryLabel: 'Explore NIOS Pathways',
+    };
+  }
+
+  return {
+    eyebrow: 'POST-12TH DEGREE & CAREER COUNSELLING',
+    title: 'Evaluating Degree Pathways or Work-Friendly Study Formats After 12th?',
+    description: 'Explore flexible UGC-DEB recognised UG degrees alongside regular college or professional prep, or visit our Surat office for unbiased guidance.',
+    primaryUrl: 'https://online.edyoucate.in/ug-programmes/',
+    primaryLabel: 'Explore Online UG Programmes',
+    secondaryUrl: 'https://www.edyoucate.in/contact/surat/',
+    secondaryLabel: 'Surat Counselling Office',
+  };
+}
+
+function renderArticleModules({ post, topicCluster, refs, serviceBridge, bodyHtml }) {
+  const alreadyHasQuickAnswerHeading = /<h2[^>]*>\s*Quick Answer:/i.test(bodyHtml);
+  const summaryText = post.summary ? String(post.summary).trim() : String(post.description || '').trim();
+  const keySummaryBoxHtml = (!alreadyHasQuickAnswerHeading && summaryText)
+    ? `
+            <aside class="article-summary-card" aria-label="Key Article Summary">
+                <div class="article-summary-header">
+                    <span class="article-summary-label">KEY TAKEAWAY</span>
+                    <span class="article-cluster-badge">${escapeAttr(topicCluster)}</span>
+                </div>
+                <p class="article-summary-text">${summaryText}</p>
+            </aside>`
+    : '';
+
+  const sourcesHtml = refs.length > 0
+    ? `
+            <aside class="article-sources-box" aria-label="Official Sources and References">
+                <h3>Official Sources &amp; Verification Portals</h3>
+                <ul class="article-sources-list">
+${refs.map(r => `                    <li><a href="${escapeAttr(r.url)}" target="_blank" rel="noopener noreferrer">${escapeAttr(r.label)}</a></li>`).join('\n')}
+                </ul>
+            </aside>`
+    : '';
+
+  const isPrimaryExternal = /^https?:\/\//i.test(serviceBridge.primaryUrl);
+  const isSecondaryExternal = /^https?:\/\//i.test(serviceBridge.secondaryUrl);
+  const primaryAttrs = isPrimaryExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const secondaryAttrs = isSecondaryExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+
+  const serviceBridgeHtml = `
+            <aside class="article-service-bridge" aria-label="Related edYOUcate Service Page">
+                <div class="service-bridge-copy">
+                    <span class="service-bridge-eyebrow">${escapeAttr(serviceBridge.eyebrow)}</span>
+                    <h3>${serviceBridge.title}</h3>
+                    <p>${serviceBridge.description}</p>
+                </div>
+                <div class="service-bridge-actions">
+                    <a href="${escapeAttr(serviceBridge.primaryUrl)}" class="service-bridge-btn"${primaryAttrs}>${escapeAttr(serviceBridge.primaryLabel)}</a>
+                    <a href="${escapeAttr(serviceBridge.secondaryUrl)}" class="service-bridge-faq-link"${secondaryAttrs}>${escapeAttr(serviceBridge.secondaryLabel)}</a>
+                </div>
+            </aside>`;
+
+  return {
+    keySummaryBoxHtml,
+    articleBottomModulesHtml: `${sourcesHtml}\n${serviceBridgeHtml}`,
+  };
+}
+
 function toRootUrl(relPath) {
   if (!relPath) return '/';
   if (/^https?:\/\//i.test(relPath)) return relPath;
@@ -551,6 +866,18 @@ async function build() {
     const imageAlt = post.image_alt || post.title;
     const publishedDate = post.date || '2026-10-18';
     const modifiedDate = post.modified_date || publishedDate;
+    const authorName = post.author || DEFAULT_AUTHOR;
+    const reviewerName = post.reviewed_by || DEFAULT_REVIEWER;
+    const topicCluster = inferTopicCluster(post);
+    const officialRefs = resolveOfficialReferences(post, finalBody);
+    const serviceBridge = resolveServiceBridge(post);
+    const { keySummaryBoxHtml, articleBottomModulesHtml } = renderArticleModules({
+      post,
+      topicCluster,
+      refs: officialRefs,
+      serviceBridge,
+      bodyHtml: finalBody,
+    });
     const catSlug = post.categoryCfg.page1Filename;
     const catLabel = post.categoryCfg.label;
     const catUrl = `${SITE_URL}/${catSlug}`;
@@ -587,34 +914,57 @@ async function build() {
         }
       : ogImage;
 
+    const blogPostingNode = {
+      "@type": "BlogPosting",
+      "@id": `${canonicalUrl}#article`,
+      "headline": post.title,
+      "description": post.description,
+      "articleSection": post.category,
+      "about": {
+        "@type": "Thing",
+        "name": topicCluster
+      },
+      "image": imageLd,
+      "datePublished": publishedDate,
+      "dateModified": modifiedDate,
+      "inLanguage": "en-IN",
+      "author": {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#editorial-team`,
+        "name": authorName,
+        "url": `${SITE_URL}/privacy-policy.html#editorial`,
+        "parentOrganization": {
+          "@id": "https://www.edyoucate.in/#organization"
+        }
+      },
+      "reviewedBy": {
+        "@type": "Organization",
+        "name": reviewerName,
+        "parentOrganization": {
+          "@id": "https://www.edyoucate.in/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://www.edyoucate.in/#organization"
+      },
+      "publishingPrinciples": `${SITE_URL}/privacy-policy.html#editorial`,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": canonicalUrl
+      },
+      "isPartOf": {
+        "@id": `${SITE_URL}/#blog`
+      }
+    };
+
+    if (officialRefs.length > 0) {
+      blogPostingNode.citation = officialRefs.map(r => r.url);
+    }
+
     const jsonLdObj = {
       "@context": "https://schema.org",
       "@graph": [
-        {
-          "@type": "BlogPosting",
-          "@id": `${canonicalUrl}#article`,
-          "headline": post.title,
-          "description": post.description,
-          "image": imageLd,
-          "datePublished": publishedDate,
-          "dateModified": modifiedDate,
-          "inLanguage": "en-IN",
-          "author": {
-            "@type": "Organization",
-            "name": post.author || "The edYOUcate Team",
-            "url": "https://www.edyoucate.in/"
-          },
-          "publisher": {
-            "@id": "https://www.edyoucate.in/#organization"
-          },
-          "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": canonicalUrl
-          },
-          "isPartOf": {
-            "@id": `${SITE_URL}/#blog`
-          }
-        },
+        blogPostingNode,
         {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -687,16 +1037,20 @@ async function build() {
       .replace(/{{READ_TIME}}/g, post.read_time || '11 MIN READ')
       .replace(/{{TITLE}}/g, post.title)
       .replace(/{{SUBTITLE}}/g, post.description)
-      .replace(/{{AUTHOR}}/g, (post.author || 'THE EDYOUCATE TEAM').toUpperCase())
+      .replace(/{{AUTHOR}}/g, authorName.toUpperCase())
+      .replace(/{{REVIEWED_BY}}/g, reviewerName.toUpperCase())
+      .replace(/{{REVIEWED_BY_LABEL}}/g, escapeAttr(reviewerName))
       .replace(/{{DATE_FORMATTED}}/g, formatDate(post.date))
       .replace(/{{DATE_MODIFIED_LABEL}}/g, dateModifiedLabel)
       .replace(/{{COVER_IMAGE}}/g, coverImageHtml)
+      .replace(/{{KEY_SUMMARY_BOX}}/g, keySummaryBoxHtml)
       .replace(/{{COVER_IMAGE_PRELOAD}}/g, `<link rel="preload" as="image" href="${encodeURI(post.image)}" fetchpriority="high">`)
       .replace(/{{IMAGE}}/g, encodeURI(post.image))
       .replace(/{{IMAGE_ALT}}/g, escapeAttr(imageAlt))
       .replace(/{{TOC_DESKTOP}}/g, desktopTocHtml)
       .replace(/{{TOC_MOBILE}}/g, mobileTocHtml)
       .replace(/{{CONTENT}}/g, finalBody)
+      .replace(/{{ARTICLE_BOTTOM_MODULES}}/g, articleBottomModulesHtml)
       .replace(/{{RELATED_STORIES}}/g, relatedStoriesHtml);
 
     const targetFile = path.join(__dirname, `${post.slug}.html`);
@@ -741,7 +1095,7 @@ async function build() {
                             <p>${heroPost.description}</p>
                             <div class="hero-card-footer">
                                 <div class="meta">
-                                    <span class="author">BY ${(heroPost.author || 'THE EDYOUCATE TEAM').toUpperCase()}</span>
+                                    <span class="author">BY ${(heroPost.author || DEFAULT_AUTHOR).toUpperCase()}</span>
                                     <span class="date">${formatDate(heroPost.date)} &bull; ${heroPost.read_time || '11 MIN READ'}</span>
                                 </div>
                                 <a href="${heroPost.slug}.html" class="btn-dark">READ GUIDE <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
@@ -808,7 +1162,7 @@ ${heroSlidesHtml}
     image_alt: p.image_alt || p.title,
     image_width: p.imgMeta ? p.imgMeta.width : null,
     image_height: p.imgMeta ? p.imgMeta.height : null,
-    author: p.author || 'The edYOUcate Team',
+    author: p.author || DEFAULT_AUTHOR,
     category: p.category,
     date: formatDate(p.date),
     read_time: p.read_time || '11 MIN READ'
@@ -1084,14 +1438,80 @@ ${sitemapEntries.map(entry => `  <url>
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml.trim(), 'utf-8');
   console.log(`✅ Generated sitemap: sitemap.xml (${sitemapEntries.length} URLs)`);
 
-  // 8. Generate robots.txt
-  const robotsTxt = `User-agent: *
+  // 9. Generate robots.txt (AI search crawlers allowed explicitly; model training crawlers unchanged pending owner approval)
+  const robotsTxt = `User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Model training bots (e.g., GPTBot, Google-Extended, CCBot) remain governed
+# by the default policy below until explicit owner approval is confirmed.
+User-agent: *
 Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
   fs.writeFileSync(path.join(__dirname, 'robots.txt'), robotsTxt, 'utf-8');
   console.log('✅ Generated robots.txt');
+
+  // 10. Generate dynamic llms.txt (machine-readable index for LLMs; optional discovery aid)
+  const llmsCategoryList = activeCategories
+    .map(cfg => `- [${cfg.hubLabel}](${SITE_URL}/${cfg.page1Filename}): ${cfg.baseDesc}`)
+    .join('\n');
+
+  const topPillarPosts = [
+    ...posts.filter(p => p.categoryCfg.key === 'nios').slice(0, 4),
+    ...posts.filter(p => p.categoryCfg.key === 'distance-learning').slice(0, 4),
+    ...posts.filter(p => p.categoryCfg.key === 'career-guidance').slice(0, 4),
+  ];
+  const llmsGuidesList = topPillarPosts
+    .map(p => `- [${p.title}](${SITE_URL}/${p.slug}.html): ${p.description}`)
+    .join('\n');
+
+  const llmsTxt = `# edYOUcate Blog
+
+> Independent educational guides on NIOS Open Schooling, UGC-DEB recognised online & distance degrees, and career guidance after Class 10 and Class 12 by edYOUcate — A Great Place For Education (Surat & Kamrej, Gujarat, India).
+
+**Important Disclosure**: edYOUcate is an independent education consultancy. It is not an official NIOS government study centre, examination board, or degree-awarding university. Official admissions, examinations, approvals, and certificates are governed strictly by NIOS and the respective UGC-DEB recognised universities.
+
+- **Editorial Authorship**: ${DEFAULT_AUTHOR}
+- **Academic Verification**: ${DEFAULT_REVIEWER}
+- **Editorial Standards & Corrections**: ${SITE_URL}/privacy-policy.html#editorial
+
+## Connected edYOUcate Properties
+
+- **NIOS Open Schooling Services**: https://www.edyoucate.in/
+  - [NIOS Class 10 Admission](https://www.edyoucate.in/nios-class-10-admission/)
+  - [NIOS Class 12 Admission](https://www.edyoucate.in/nios-class-12-admission/)
+  - [NIOS On-Demand Exam (ODE) & TOC](https://www.edyoucate.in/nios-on-demand-exam/)
+  - [NIOS TMA & Practical Support](https://www.edyoucate.in/nios-student-support/)
+- **Online & Distance Degree Counselling**: https://online.edyoucate.in/
+  - [Undergraduate (UG) Programmes](https://online.edyoucate.in/ug-programmes/) (BBA, BCA, B.Com, BA)
+  - [Postgraduate (PG) Programmes](https://online.edyoucate.in/pg-programmes/) (MBA, MCA, M.Com, MA)
+- **Education & Career Guidance Blog**: ${SITE_URL}/ (${posts.length} published guides)
+
+## Primary Hubs & Archives
+
+- [All Articles Archive](${SITE_URL}/archive/): Chronological paginated index of all ${posts.length} published guides.
+${llmsCategoryList}
+- [120-Question FAQ Knowledge Base](${SITE_URL}/faqs.html): Centralized Q&A hub covering NIOS admissions, ODE, TOC, TMA, UGC-DEB recognition, and career pathways.
+
+## Featured & Recent Guides
+
+${llmsGuidesList}
+
+## Offices & Contact
+
+- **Surat Head Office**: C-1 Purnima Society, Near Kotak House, Ghod Dod Road, Surat - 395007 (+91 8866230077)
+- **Kamrej Branch Office**: 441, 4th Floor Kashi Plaza, Kamrej Char Rasta, Kamrej, Surat - 394180 (+91 8866230088)
+- **Email**: info@edyoucate.in
+`;
+  fs.writeFileSync(path.join(__dirname, 'llms.txt'), llmsTxt, 'utf-8');
+  console.log('✅ Generated llms.txt');
 
   console.log('🎉 Build completed successfully!');
 }

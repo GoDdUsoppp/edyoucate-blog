@@ -5,7 +5,7 @@ description: "Understand NIOS On-Demand Examination eligibility, registration, p
 image: "NIOS Photos/nios on demand examination.webp"
 og_image: "uploads/og/nios-on-demand-examination-guide.jpg"
 image_alt: "NIOS On-Demand Examination: Eligibility, Registration and Preparation Guide"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-10-28"
 category: "NIOS"
 featured: false
@@ -17,6 +17,7 @@ tags:
   - "NIOS"
   - "On-Demand Exam"
   - "Education"
+topic_cluster: "NIOS Exams, ODE, TOC & TMA"
 ---
 
 ## What is the NIOS On-Demand Examination?

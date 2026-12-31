@@ -5,7 +5,7 @@ description: "Compare online MBA admission eligibility, AICTE/UGC approvals, spe
 image: "NIOS Photos/Online MBA Admission.webp"
 og_image: "uploads/og/online-mba-admission-guide.jpg"
 image_alt: "Online MBA Admission: Eligibility, Fees and University Selection"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-10-17"
 category: "Distance Learning"
 featured: false
@@ -16,6 +16,7 @@ seo_description: "Compare online MBA admission eligibility, AICTE/UGC approvals,
 tags:
   - Distance Learning
   - Education
+topic_cluster: "Online & Distance Degree Admissions"
 ---
 
 ## What Is an Online MBA?

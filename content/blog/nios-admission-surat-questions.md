@@ -5,7 +5,7 @@ description: "Planning NIOS admission in Surat? Explore seven useful questions a
 image: "NIOS Photos/nios-admission-surat-questions.webp"
 og_image: "uploads/og/nios-admission-surat-questions.jpg"
 image_alt: "NIOS Admission in Surat: 7 Questions to Ask Before You Apply"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-19"
 category: "NIOS"
 featured: false
@@ -17,6 +17,7 @@ tags:
   - "NIOS"
   - "NIOS Surat"
   - "Admission Guidance"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 ## Why ask questions before applying?

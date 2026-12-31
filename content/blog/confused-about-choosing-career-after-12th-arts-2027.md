@@ -5,7 +5,7 @@ description: "Confused about choosing a career after 12th Arts in 2027? Explore 
 image: "uploads/confused-about-choosing-career-after-12th-arts-2027.webp"
 og_image: "uploads/og/confused-about-choosing-career-after-12th-arts-2027.jpg"
 image_alt: "Career Options After 12th Arts - Explore Your Future in 2027"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-29"
 category: "Career Guidance"
 featured: true
@@ -19,6 +19,7 @@ tags:
   - "Education Consultant Near me"
   - "Career guidance and counselling"
   - "Arts career options"
+topic_cluster: "Career Guidance After 10th & 12th"
 ---
 
 If you have just completed Class 12 in the Arts (Humanities) stream, you have probably heard comments like, *"Arts students only have teaching or government exam options."* Let's clear that myth right away: in 2027, that statement is completely untrue.

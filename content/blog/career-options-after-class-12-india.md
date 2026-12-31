@@ -5,7 +5,7 @@ description: "Explore career options after Class 12 across science, commerce and
 image: "uploads/career-options-after-class-12-india.webp"
 og_image: "uploads/og/career-options-after-class-12-india.jpg"
 image_alt: "Career Options After Class 12 in India: How to Choose the Right Course"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-13"
 category: "Distance Learning"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "Courses After 12th"
   - "Distance Learning"
   - "College Admission"
+topic_cluster: "Career Guidance After 10th & 12th"
 ---
 
 ## There is no single best course after Class 12

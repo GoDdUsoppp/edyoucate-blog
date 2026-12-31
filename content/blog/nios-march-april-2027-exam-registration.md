@@ -5,7 +5,7 @@ description: "Regular NIOS March-April 2027 exam registration closed on December
 image: "NIOS Photos/nios-march-april-2027-exam-registration.webp"
 og_image: "uploads/og/nios-march-april-2027-exam-registration.jpg"
 image_alt: "NIOS Class 10 and 12 March-April 2027 examination registration and late-fee schedule"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-05"
 modified_date: "2026-12-26"
 category: "NIOS"
@@ -19,6 +19,7 @@ tags:
   - "NIOS Exam Registration 2027"
   - "NIOS April 2027 Exam"
   - "NIOS Exam Fees 2027"
+topic_cluster: "NIOS Exams, ODE, TOC & TMA"
 ---
 
 The National Institute of Open Schooling (NIOS) announced the examination registration and fee payment schedule for the March-April 2027 public examinations for Class 10 and Class 12 students under Notification No. 78/2026 (dated November 18, 2026). **Update (December 26, 2026):** The regular-fee window (November 21 to December 20, 2026) has now **closed**. Eligible learners registering between **December 21 and December 31, 2026** must pay the applicable late fee, while a consolidated late-fee window runs from **January 1 to January 10, 2027**. Always confirm active portal status on [sdmis.nios.ac.in](https://sdmis.nios.ac.in/) before submitting fees.

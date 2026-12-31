@@ -5,7 +5,7 @@ description: "Learn how NIOS open schooling works, who may apply, what flexibili
 image: "NIOS Photos/nios open school admission.webp"
 og_image: "uploads/og/nios-open-school-admission.jpg"
 image_alt: "NIOS Open School Admission: What Students Should Know"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-10-16"
 category: "NIOS"
 featured: false
@@ -16,6 +16,7 @@ seo_description: "Learn how NIOS open schooling works, who may apply, what flexi
 tags:
   - NIOS
   - Education
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 ## What does open schooling really mean?

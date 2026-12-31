@@ -5,7 +5,7 @@ description: "Learn how to select NIOS Class 10 and 12 subjects based on future 
 image: "uploads/nios-class-10-12-subject-selection-guide.webp"
 og_image: "uploads/og/nios-class-10-12-subject-selection-guide.jpg"
 image_alt: "How to Choose the Right Subjects for NIOS Class 10 and Class 12"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-10"
 category: "NIOS"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "Subject Selection"
   - "Class 10"
   - "Class 12"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 ## Why subject selection deserves serious attention

@@ -5,7 +5,7 @@ description: "Considering NIOS Class 12 admission in Surat? Learn how to plan su
 image: "NIOS Photos/nios-class-12-surat-next-step-plan.webp"
 og_image: "uploads/og/nios-class-12-surat-next-step-plan.jpg"
 image_alt: "NIOS Class 12 Admission in Surat: How to Plan Your Next Step"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-20"
 category: "NIOS"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "NIOS Class 12"
   - "Surat Admissions"
   - "Career Planning"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 ## Think beyond Class 12

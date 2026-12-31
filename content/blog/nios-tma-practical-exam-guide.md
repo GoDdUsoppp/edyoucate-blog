@@ -5,7 +5,7 @@ description: "Learn how to prepare NIOS Tutor Marked Assignments and practical r
 image: "NIOS Photos/nios tma and practical exams.webp"
 og_image: "uploads/og/nios-tma-practical-exam-guide.jpg"
 image_alt: "NIOS TMA and Practical Exams: A Student Checklist"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-10-27"
 category: "NIOS"
 featured: false
@@ -17,6 +17,7 @@ tags:
   - "NIOS"
   - "TMA"
   - "Practical Exams"
+topic_cluster: "NIOS Exams, ODE, TOC & TMA"
 ---
 
 ## Why TMA and practical preparation deserve attention

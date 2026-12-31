@@ -5,7 +5,7 @@ description: "Understand NIOS Class 12 admission, eligibility, subject choices, 
 image: "NIOS Photos/nios class 12 admission.webp"
 og_image: "uploads/og/nios-class-12-admission-guide.jpg"
 image_alt: "NIOS Class 12 Admission: Eligibility, Subjects and Documents"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-10-17"
 category: "NIOS"
 featured: false
@@ -16,6 +16,7 @@ seo_description: "Understand NIOS Class 12 admission, eligibility, subject choic
 tags:
   - NIOS
   - Education
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 ## Plan for the qualification you need next

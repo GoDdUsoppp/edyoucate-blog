@@ -5,7 +5,7 @@ description: "Confused about choosing a career after 10th in 2027? Get clear car
 image: "uploads/confused-about-choosing-career-after-10th-2027.webp"
 og_image: "uploads/og/confused-about-choosing-career-after-10th-2027.jpg"
 image_alt: "Career Options After 10th - Choose the Right Career Path in 2027"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-30"
 category: "Career Guidance"
 featured: true
@@ -19,6 +19,7 @@ tags:
   - "Education Consultant Near me"
   - "Career guidance near me"
   - "Career guidance and counselling"
+topic_cluster: "Career Guidance After 10th & 12th"
 ---
 
 Passing your Class 10 board exams is a huge milestone. Suddenly, everyone around you—parents, relatives, neighbors, and teachers—starts asking one big question: *"Which stream are you taking in 11th?"*

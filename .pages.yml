@@ -48,14 +48,25 @@ content:
       - name: author
         label: Author
         type: string
-        default: The edYOUcate Team
-        description: Name of the author or team.
+        default: The edYOUcate Editorial Team
+        description: Name of the editorial author or team.
+
+      - name: reviewed_by
+        label: Reviewed By
+        type: string
+        default: edYOUcate Academic Counselling Desk
+        description: Counselling desk or reviewer verifying rules against official board/university portals.
 
       - name: date
         label: Publication Date
         type: date
         required: true
         description: Date published (used for chronological sorting on homepage and archive).
+
+      - name: modified_date
+        label: Last Reviewed / Updated Date
+        type: date
+        description: Date this article was last verified or meaningfully updated against official sources.
 
       - name: category
         label: Category
@@ -68,6 +79,41 @@ content:
         default: NIOS
         required: true
         description: Category where the article will be grouped (automatically kept isolated on its category page and included on Homepage & Archive).
+
+      - name: topic_cluster
+        label: Topic Cluster
+        type: select
+        options:
+          values:
+            - NIOS Admissions & Eligibility
+            - NIOS Exams, ODE, TOC & TMA
+            - Online & Distance Degree Admissions
+            - UGC-DEB Recognition & Costs
+            - Career Guidance After 10th & 12th
+        description: Primary topic cluster used for structured internal linking and cross-website pathways.
+
+      - name: summary
+        label: Key Summary (Direct Answer)
+        type: text
+        description: Optional 2-3 sentence direct answer or key takeaway displayed near the top of the article.
+
+      - name: service_url
+        label: Related Service Page URL
+        type: string
+        description: Optional canonical link to the matching service page on www.edyoucate.in or online.edyoucate.in.
+
+      - name: references
+        label: Official Sources & References
+        type: object
+        list: true
+        description: Official portal references cited in this guide (e.g. nios.ac.in, deb.ugc.ac.in, ugc.gov.in).
+        fields:
+          - name: label
+            label: Source Label
+            type: string
+          - name: url
+            label: Source URL
+            type: string
 
       - name: tags
         label: Tags

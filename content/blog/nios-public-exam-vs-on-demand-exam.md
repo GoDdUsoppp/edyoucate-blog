@@ -5,7 +5,7 @@ description: "Understand how NIOS public and on-demand exams differ, what to ver
 image: "uploads/nios-public-exam-vs-on-demand-exam.webp"
 og_image: "uploads/og/nios-public-exam-vs-on-demand-exam.jpg"
 image_alt: "NIOS Public Examination vs On-Demand Examination: What Students Should Know"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-15"
 category: "NIOS"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "On-Demand Exam"
   - "Public Examination"
   - "Exam Preparation"
+topic_cluster: "NIOS Exams, ODE, TOC & TMA"
 ---
 
 ## Why the examination route matters

@@ -5,7 +5,7 @@ description: "Compare online MBA and distance MBA programmes in India by learnin
 image: "uploads/online-mba-vs-distance-mba-india.webp"
 og_image: "uploads/og/online-mba-vs-distance-mba-india.jpg"
 image_alt: "Online MBA vs Distance MBA: Which Is Better for Working Professionals?"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-12"
 category: "Distance Learning"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "Online MBA"
   - "Distance MBA"
   - "Working Professionals"
+topic_cluster: "Online & Distance Degree Admissions"
 ---
 
 ## Why this comparison matters

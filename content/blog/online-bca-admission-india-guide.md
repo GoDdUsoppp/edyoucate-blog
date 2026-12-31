@@ -5,7 +5,7 @@ description: "Explore online BCA admission in India, eligibility, UGC-DEB checks
 image: "uploads/online-bca-admission-india-guide.webp"
 og_image: "uploads/og/online-bca-admission-india-guide.jpg"
 image_alt: "Online BCA Admission in India: Eligibility, Recognition and Career Planning"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-11-11"
 category: "Distance Learning"
 featured: false
@@ -18,6 +18,7 @@ tags:
   - "Online BCA"
   - "UGC DEB"
   - "Higher Education"
+topic_cluster: "Online & Distance Degree Admissions"
 ---
 
 ## What is an online BCA?

@@ -5,7 +5,7 @@ description: "NIOS Admission Guidance in Surat — Identify document mismatches,
 image: "uploads/nios-admission-document-mismatch.webp"
 og_image: "uploads/og/nios-admission-document-mismatch.jpg"
 image_alt: "NIOS Document Mismatch Checklist for students and parents in Surat"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-07"
 category: "NIOS"
 featured: false
@@ -20,6 +20,7 @@ tags:
   - "NIOS document correction"
   - "NIOS admission query"
   - "NIOS E-Services"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 A name or address mismatch needs genuine evidence, not a new application by default. If you are looking for [NIOS Admission Guidance in Surat](nios-admission-surat-guide.html), this guide explains the practical checks to make before your next education decision.

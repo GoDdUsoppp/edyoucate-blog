@@ -5,7 +5,7 @@ description: "Distance Education Consultant in Surat — Ask the right questions
 image: "uploads/distance-education-consultant-checklist.webp"
 og_image: "uploads/og/distance-education-consultant-checklist.jpg"
 image_alt: "Distance Education Counselling Checklist for learners in Surat and Kamrej"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-12"
 category: "Distance Learning"
 featured: false
@@ -20,6 +20,7 @@ tags:
   - "distance education admission guidance"
   - "university verification"
   - "counselling questions"
+topic_cluster: "UGC-DEB Recognition & Costs"
 ---
 
 A counselling meeting should help you verify the awarding university and programme independently. If you are looking for a [Distance Education Consultant in Surat](distance-education-in-surat.html), this guide explains the practical checks to make before your next education decision.

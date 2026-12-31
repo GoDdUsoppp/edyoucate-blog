@@ -5,7 +5,7 @@ description: "Explore distance education in Surat: course choices, eligibility, 
 image: "NIOS Photos/distance education in surat.webp"
 og_image: "uploads/og/distance-education-in-surat.jpg"
 image_alt: "Distance Education in Surat: A Student's Guide"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-10-18"
 category: "Distance Learning"
 featured: true
@@ -16,6 +16,7 @@ seo_description: "Explore distance education in Surat: course choices, eligibili
 tags:
   - Distance Learning
   - Education
+topic_cluster: "Online & Distance Degree Admissions"
 ---
 
 ## What Does Distance Education Mean?

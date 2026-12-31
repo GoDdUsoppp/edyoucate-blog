@@ -5,7 +5,7 @@ description: "NIOS Counselling in Surat — Prepare for your first NIOS counsell
 image: "uploads/first-nios-counselling-session.webp"
 og_image: "uploads/og/first-nios-counselling-session.jpg"
 image_alt: "NIOS Counselling Checklist for students and parents in Surat"
-author: "The edYOUcate Team"
+author: "The edYOUcate Editorial Team"
 date: "2026-12-06"
 category: "NIOS"
 featured: false
@@ -20,6 +20,7 @@ tags:
   - "NIOS counselling checklist"
   - "NIOS subject selection"
   - "NIOS admission preparation"
+topic_cluster: "NIOS Admissions & Eligibility"
 ---
 
 Bring your latest marksheet and a list of future course requirements to your first meeting. If you are looking for [NIOS Counselling in Surat](nios-admission-surat-guide.html), this guide explains the practical checks to make before your next education decision.
