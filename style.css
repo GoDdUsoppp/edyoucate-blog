@@ -3997,9 +3997,49 @@ select.form-control option {
     transform: translateX(2px);
 }
 
+/* Cross-Website Navigation */
+.footer-websites-section {
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-websites-title {
+    margin-bottom: 0.9rem;
+}
+
+.our-websites-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.our-website-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.55rem 1.05rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.our-website-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
 /* Bottom Bar */
 .footer-bottom-bar {
-    margin-top: 3.5rem;
+    margin-top: 1.75rem;
     padding-top: 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
@@ -4576,6 +4616,14 @@ input:focus-visible,
 select:focus-visible {
     outline: 2px solid #e60000;
     outline-offset: 2px;
+}
+
+.site-main-footer a:focus-visible,
+.site-main-footer button:focus-visible,
+.cookie-consent-banner a:focus-visible,
+.cookie-consent-banner button:focus-visible,
+.cookie-consent-banner input:focus-visible {
+    outline-color: #fbbf24;
 }
 
 .hero-nav-btn {

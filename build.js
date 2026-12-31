@@ -194,7 +194,7 @@ function buildCollectionJsonLd({ canonicalUrl, title, description, breadcrumbs }
         description,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         inLanguage: 'en-IN',
-        publisher: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': 'https://www.edyoucate.in/#organization' },
       },
       {
         '@type': 'BreadcrumbList',
@@ -691,6 +691,7 @@ async function build() {
       .replace(/{{DATE_FORMATTED}}/g, formatDate(post.date))
       .replace(/{{DATE_MODIFIED_LABEL}}/g, dateModifiedLabel)
       .replace(/{{COVER_IMAGE}}/g, coverImageHtml)
+      .replace(/{{COVER_IMAGE_PRELOAD}}/g, `<link rel="preload" as="image" href="${encodeURI(post.image)}" fetchpriority="high">`)
       .replace(/{{IMAGE}}/g, encodeURI(post.image))
       .replace(/{{IMAGE_ALT}}/g, escapeAttr(imageAlt))
       .replace(/{{TOC_DESKTOP}}/g, desktopTocHtml)
@@ -818,7 +819,12 @@ ${heroSlidesHtml}
     ...activeCategories.map(cfg => `                    <button class="filter-btn" type="button">${escapeAttr(cfg.label)}</button>`)
   ].join('\n');
 
+  const heroLcpPreload = heroPosts[0]
+    ? `    <link rel="preload" as="image" href="${encodeURI(heroPosts[0].image)}" fetchpriority="high">`
+    : '';
+
   let updatedIndex = indexTpl
+    .replace('<!-- INJECT:HERO_LCP_PRELOAD -->', heroLcpPreload)
     .replace('<!-- INJECT:HERO_SECTION -->', heroSectionHtml)
     .replace('<!-- INJECT:FILTER_TABS -->', filterTabsHtml)
     .replace('<!-- INJECT:FEATURED_LARGE -->', featuredLargeHtml)

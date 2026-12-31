@@ -1312,14 +1312,15 @@ Please connect with me with complete details and admission guidance. Thank you!`
 
             const waUrl = `https://wa.me/918866230077?text=${encodeURIComponent(waText)}`;
 
-            // Track non-PII lead event only after validation passes
-            emitAnalyticsEvent('generate_lead', {
+            // Track non-PII intent click only after validation passes (confirmed Lead requires CRM/backend webhook verification)
+            emitAnalyticsEvent('whatsapp_click', {
+                link_target: 'consultation_form',
                 service: serviceLabel,
                 requirement: requirement
             });
 
             if (window.__edyoucateConsent && window.__edyoucateConsent.marketing && typeof fbq === 'function') {
-                fbq('track', 'Lead', {
+                fbq('track', 'Contact', {
                     content_name: serviceLabel,
                     content_category: requirement
                 });
@@ -1343,16 +1344,22 @@ Please connect with me with complete details and admission guidance. Thank you!`
         });
     }
 
-    // Track outbound WhatsApp and phone intent clicks (PII-free)
+    // Track outbound WhatsApp and phone intent clicks (PII-free, debounced against double-clicks)
+    let lastOutboundEventAt = 0;
     document.addEventListener('click', (e) => {
         const anchor = e.target.closest('a[href]');
         if (!anchor) return;
         const href = anchor.getAttribute('href') || '';
+        const now = Date.now();
+        if (now - lastOutboundEventAt < 400) return;
+
         if (href.startsWith('https://wa.me/') || href.startsWith('https://whatsapp.com/')) {
+            lastOutboundEventAt = now;
             emitAnalyticsEvent('whatsapp_click', {
                 link_target: href.includes('whatsapp.com/channel') ? 'channel' : 'direct_chat'
             });
         } else if (href.startsWith('tel:')) {
+            lastOutboundEventAt = now;
             const office = href.includes('8866230088') ? 'kamrej' : 'surat';
             emitAnalyticsEvent('click_to_call', { office });
         }
