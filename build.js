@@ -120,7 +120,6 @@ function normalizeIsoDate(val, fallback = '2026-01-01') {
 }
 
 const DEFAULT_AUTHOR = 'The edYOUcate Editorial Team';
-const DEFAULT_REVIEWER = 'edYOUcate Academic Counselling Desk';
 
 const OFFICIAL_DOMAIN_LABELS = {
   'sdmis.nios.ac.in': 'NIOS Student Portal (SDMIS)',
@@ -867,7 +866,7 @@ async function build() {
     const publishedDate = post.date || '2026-10-18';
     const modifiedDate = post.modified_date || publishedDate;
     const authorName = post.author || DEFAULT_AUTHOR;
-    const reviewerName = post.reviewed_by || DEFAULT_REVIEWER;
+    const reviewerName = post.reviewed_by ? String(post.reviewed_by).trim() : '';
     const topicCluster = inferTopicCluster(post);
     const officialRefs = resolveOfficialReferences(post, finalBody);
     const serviceBridge = resolveServiceBridge(post);
@@ -937,13 +936,6 @@ async function build() {
           "@id": "https://www.edyoucate.in/#organization"
         }
       },
-      "reviewedBy": {
-        "@type": "Organization",
-        "name": reviewerName,
-        "parentOrganization": {
-          "@id": "https://www.edyoucate.in/#organization"
-        }
-      },
       "publisher": {
         "@id": "https://www.edyoucate.in/#organization"
       },
@@ -956,6 +948,16 @@ async function build() {
         "@id": `${SITE_URL}/#blog`
       }
     };
+
+    if (reviewerName) {
+      blogPostingNode.reviewedBy = {
+        "@type": "Organization",
+        "name": reviewerName,
+        "parentOrganization": {
+          "@id": "https://www.edyoucate.in/#organization"
+        }
+      };
+    }
 
     if (officialRefs.length > 0) {
       blogPostingNode.citation = officialRefs.map(r => r.url);
@@ -1024,6 +1026,13 @@ async function build() {
                     </div>
                 </a>`).join('\n');
 
+    const reviewedByBar = reviewerName
+      ? `\n                <span>REVIEWED BY ${escapeAttr(reviewerName.toUpperCase())}</span>`
+      : '';
+    const reviewedByNote = reviewerName
+      ? ` and reviewed by <strong>${escapeAttr(reviewerName)}</strong>`
+      : '';
+
     let outputHtml = articleTpl
       .replace(/{{SEO_TITLE}}/g, escapeAttr(seoTitle))
       .replace(/{{SEO_DESCRIPTION}}/g, escapeAttr(seoDesc))
@@ -1038,8 +1047,8 @@ async function build() {
       .replace(/{{TITLE}}/g, post.title)
       .replace(/{{SUBTITLE}}/g, post.description)
       .replace(/{{AUTHOR}}/g, authorName.toUpperCase())
-      .replace(/{{REVIEWED_BY}}/g, reviewerName.toUpperCase())
-      .replace(/{{REVIEWED_BY_LABEL}}/g, escapeAttr(reviewerName))
+      .replace(/{{REVIEWED_BY_BAR}}/g, reviewedByBar)
+      .replace(/{{REVIEWED_BY_NOTE}}/g, reviewedByNote)
       .replace(/{{DATE_FORMATTED}}/g, formatDate(post.date))
       .replace(/{{DATE_MODIFIED_LABEL}}/g, dateModifiedLabel)
       .replace(/{{COVER_IMAGE}}/g, coverImageHtml)
@@ -1479,7 +1488,6 @@ Sitemap: ${SITE_URL}/sitemap.xml
 **Important Disclosure**: edYOUcate is an independent education consultancy. It is not an official NIOS government study centre, examination board, or degree-awarding university. Official admissions, examinations, approvals, and certificates are governed strictly by NIOS and the respective UGC-DEB recognised universities.
 
 - **Editorial Authorship**: ${DEFAULT_AUTHOR}
-- **Academic Verification**: ${DEFAULT_REVIEWER}
 - **Editorial Standards & Corrections**: ${SITE_URL}/privacy-policy.html#editorial
 
 ## Connected edYOUcate Properties

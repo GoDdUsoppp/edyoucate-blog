@@ -52,10 +52,9 @@ content:
         description: Name of the editorial author or team.
 
       - name: reviewed_by
-        label: Reviewed By
+        label: Reviewed By (Optional)
         type: string
-        default: edYOUcate Academic Counselling Desk
-        description: Counselling desk or reviewer verifying rules against official board/university portals.
+        description: Optional confirmed reviewer or team name—leave blank unless a real reviewer verified this article.
 
       - name: date
         label: Publication Date
